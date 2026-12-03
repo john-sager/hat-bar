@@ -12,7 +12,7 @@
 
 export const siteConfig = {
   name: 'Branded Hat Bar',
-  tagline: 'A premier custom hat experience!',
+  tagline: 'Your Story, Branded. A Custom Hat Experience.',
   description:
     'Branded Hat Bar is a mobile custom hat bar based in Cypress, TX serving the Greater Houston metro and beyond — bringing custom felt, suede, wool, and straw hats, accessories, and live branding to private parties, pop-ups, and online builds.',
   location: {
