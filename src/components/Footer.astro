@@ -112,13 +112,22 @@ const year = new Date().getFullYear();
           </a>
         </div>
 
-        <a
-          href={getMailtoHref()}
-          class="mt-4 inline-flex items-center gap-2 font-ui text-sm text-ink-on-dark-muted underline decoration-current/35 underline-offset-4 transition-colors hover:text-brand-white"
-        >
-          <Icons name="mail" class="h-4 w-4 shrink-0 text-brand-terracotta" />
-          <span>{siteConfig.email}</span>
-        </a>
+        <div class="mt-4 flex flex-col items-start gap-2">
+          <a
+            href={getTelHref()}
+            class="inline-flex items-center gap-2 font-ui text-sm font-semibold text-brand-white underline decoration-current/35 underline-offset-4 transition-colors hover:text-brand-terracotta"
+          >
+            <Icons name="phone" class="h-4 w-4 shrink-0 text-brand-terracotta" />
+            <span>{siteConfig.phone.displayNumber}</span>
+          </a>
+          <a
+            href={getMailtoHref()}
+            class="inline-flex items-center gap-2 font-ui text-sm text-ink-on-dark-muted underline decoration-current/35 underline-offset-4 transition-colors hover:text-brand-white"
+          >
+            <Icons name="mail" class="h-4 w-4 shrink-0 text-brand-terracotta" />
+            <span>{siteConfig.email}</span>
+          </a>
+        </div>
       </div>
     </div>
 

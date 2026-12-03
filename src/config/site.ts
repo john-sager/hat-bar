@@ -23,18 +23,17 @@ export const siteConfig = {
 
   /**
    * --------------------------------------------------------------------------
-   * PHONE NUMBER CONFIGURATION (PLACEHOLDER — REPLACE BEFORE LAUNCH)
+   * PHONE NUMBER CONFIGURATION
    * --------------------------------------------------------------------------
-   * 1. Replace `e164` with your real US number in +1XXXXXXXXXX format.
-   * 2. Replace `displayNumber` with how you want it formatted.
-   * 3. Change `isPlaceholder` to `false` (and optionally `showNumberInline`
-   *    to `true` if you want digits shown right on the CTA buttons).
+   * To change the business phone number across the entire site:
+   * 1. Update `e164` in +1XXXXXXXXXX format (used for `tel:` and `sms:` links).
+   * 2. Update `displayNumber` with how you want it formatted on screen.
+   * 3. Toggle `showNumberInline` to show/hide the formatted number below CTAs.
    */
   phone: {
-    e164: '+15550192834',
-    displayNumber: '(555) 019-2834',
-    isPlaceholder: true,
-    showNumberInline: false,
+    e164: '+13465122920',
+    displayNumber: '(346) 512-2920',
+    showNumberInline: true,
     callLabel: 'Call Us',
     textLabel: 'Text Us',
     defaultSmsBody:

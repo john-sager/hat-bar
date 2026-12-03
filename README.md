@@ -20,16 +20,15 @@ npm run preview
 
 ## Quick Customization Guide
 
-### 1. Plug In the Real Phone Number (`src/config/site.ts`)
+### 1. Update the Business Phone Number (`src/config/site.ts`)
 
-All **Call Us** (`tel:`) and **Text Us** (`sms:`) buttons across the hero, page sections, header, footer, Contact page, and mobile sticky bottom bar pull from a single object in `src/config/site.ts`:
+All **Call Us** (`tel:`) and **Text Us** (`sms:`) buttons and displayed phone numbers across the hero, page sections, header, footer, Contact page, and mobile sticky bottom bar pull from a single object in `src/config/site.ts`:
 
 ```ts
 phone: {
-  e164: '+15550192834',            // Replace with your real +1XXXXXXXXXX number
-  displayNumber: '(555) 019-2834', // Formatted display number
-  isPlaceholder: true,             // Set to false once your real number is added
-  showNumberInline: false,         // Set to true to display digits on CTA buttons
+  e164: '+13465122920',            // US E.164 format for tel: and sms: links
+  displayNumber: '(346) 512-2920', // Formatted display number
+  showNumberInline: true,          // Set to false to hide digits below CTA buttons
   callLabel: 'Call Us',
   textLabel: 'Text Us',
   defaultSmsBody: "Hi Ann & Nicole! I'd love to chat about booking Branded Hat Bar.",

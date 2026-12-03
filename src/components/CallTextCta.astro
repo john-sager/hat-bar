@@ -35,11 +35,9 @@ const telHref = getTelHref();
 const smsHref = getSmsHref(smsMessage);
 const mailtoHref = getMailtoHref(emailSubject);
 
-const callLabel = siteConfig.phone.showNumberInline
-  ? `${siteConfig.phone.callLabel} · ${siteConfig.phone.displayNumber}`
-  : siteConfig.phone.callLabel;
-
+const callLabel = siteConfig.phone.callLabel;
 const textLabel = siteConfig.phone.textLabel;
+const showDisplayNumber = siteConfig.phone.showNumberInline && Boolean(siteConfig.phone.displayNumber);
 
 const callButtonClasses = {
   default:
@@ -95,17 +93,38 @@ const buttonRowAlignment = align === 'center' ? 'justify-center' : 'justify-star
     </a>
   </div>
 
-  {showEmail && (
-    <a
-      href={mailtoHref}
+  {(showDisplayNumber || showEmail) && (
+    <div
       class:list={[
-        'inline-flex items-center gap-1.5 font-ui text-sm transition-colors underline decoration-current/35 underline-offset-4 hover:decoration-current',
+        'flex flex-wrap items-center gap-x-4 gap-y-1.5 font-ui text-sm',
         align === 'center' ? 'justify-center' : 'justify-center sm:justify-start',
-        emailLinkClasses,
       ]}
     >
-      <Icons name="mail" class="w-4 h-4 shrink-0" />
-      <span>Or email {siteConfig.email}</span>
-    </a>
+      {showDisplayNumber && (
+        <a
+          href={telHref}
+          class:list={[
+            'inline-flex items-center gap-1.5 font-semibold transition-colors underline decoration-current/35 underline-offset-4 hover:decoration-current',
+            emailLinkClasses,
+          ]}
+        >
+          <Icons name="phone" class="w-4 h-4 shrink-0" />
+          <span>{siteConfig.phone.displayNumber}</span>
+        </a>
+      )}
+
+      {showEmail && (
+        <a
+          href={mailtoHref}
+          class:list={[
+            'inline-flex items-center gap-1.5 transition-colors underline decoration-current/35 underline-offset-4 hover:decoration-current',
+            emailLinkClasses,
+          ]}
+        >
+          <Icons name="mail" class="w-4 h-4 shrink-0" />
+          <span>{showDisplayNumber ? siteConfig.email : `Or email ${siteConfig.email}`}</span>
+        </a>
+      )}
+    </div>
   )}
 </div>
