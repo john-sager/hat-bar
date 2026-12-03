@@ -15,9 +15,10 @@
   --brand-ivory: #f8f6f2;           /* Warm Editorial Page Tint */
   --brand-logo-canvas: #f0efed;     /* Raster Logo Canvas Ivory (matches brand-logo-square.png) */
   --brand-sand: #dcd9d0;            /* Warm Sand / Oat Linen (Light Accent) */
-  --brand-terracotta: #d4967d;      /* Terracotta / Warm Desert Clay (Primary Accent) */
-  --brand-terracotta-deep: #9e5c42; /* Deepened Clay for AA-contrast hover states & accents */
-  --brand-sage: #495a58;            /* Muted Eucalyptus / Slate-Sage (Dark Accent) */
+  --brand-terracotta: #d4967d;        /* Terracotta / Warm Desert Clay (Primary Accent) */
+  --brand-terracotta-deep: #9e5c42;   /* Deep Terracotta for AA-contrast buttons & accents (5.17:1 w/ white) */
+  --brand-terracotta-darker: #874d36; /* Darker Terracotta for AA+ hover states (6.68:1 w/ white) */
+  --brand-sage: #495a58;              /* Muted Eucalyptus / Slate-Sage (Dark Accent) */
   --brand-pine: #3f4a49;            /* Deep Charcoal-Pine (Darkest Ink) */
 
   /* ------------------------------------------------------------------------
@@ -43,10 +44,10 @@
   --line-strong: color-mix(in srgb, var(--brand-pine) 24%, transparent);
   --line-on-dark: color-mix(in srgb, var(--brand-white) 22%, transparent);
 
-  /* Primary "Contact Us" CTA button (terracotta theme) */
-  --cta-contact-bg: var(--brand-terracotta);
-  --cta-contact-hover: var(--brand-terracotta-deep);
-  --cta-contact-text: var(--brand-pine);
+  /* Primary "Contact Us" CTA button (terracotta theme — WCAG AA 5.17:1 default, 6.68:1 hover) */
+  --cta-contact-bg: var(--brand-terracotta-deep);
+  --cta-contact-hover: var(--brand-terracotta-darker);
+  --cta-contact-text: var(--brand-white);
   --cta-contact-hover-text: var(--brand-white);
 
   /* Call & Text action button colors (used inside Contact dialog) */
@@ -54,9 +55,9 @@
   --cta-call-hover: var(--brand-sage);
   --cta-call-text: var(--brand-white);
 
-  --cta-text-bg: var(--brand-terracotta);
-  --cta-text-hover: var(--brand-terracotta-deep);
-  --cta-text-text: var(--brand-pine);
+  --cta-text-bg: var(--brand-terracotta-deep);
+  --cta-text-hover: var(--brand-terracotta-darker);
+  --cta-text-text: var(--brand-white);
 }
 
 /* ==========================================================================
@@ -72,6 +73,7 @@
   --color-brand-sand: var(--brand-sand);
   --color-brand-terracotta: var(--brand-terracotta);
   --color-brand-terracotta-deep: var(--brand-terracotta-deep);
+  --color-brand-terracotta-darker: var(--brand-terracotta-darker);
   --color-brand-sage: var(--brand-sage);
   --color-brand-pine: var(--brand-pine);
 
