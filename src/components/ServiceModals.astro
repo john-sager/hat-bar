@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import { siteConfig } from '../config/site';
+import Icons from './Icons.astro';
+
+import privatePartyImg from '../assets/images/services-private-party-indoor-setup.jpg';
+import popupImg from '../assets/images/services-popup-outdoor-booth-setup.jpg';
+import onlineImg from '../assets/images/services-online-hats-accessories-table.jpg';
+
+const serviceModals = [
+  {
+    id: 'service-modal-private-party',
+    eyebrow: 'Private Gatherings · 8-Hat Minimum',
+    title: 'Private Party',
+    image: privatePartyImg,
+    imageAlt:
+      'Indoor private party hat bar setup with wooden hat rack, colorful wide-brim hats, and table of scarves, feathers, ribbons, and branding tools',
+    intro:
+      'Add a hat bar to your next celebration — weddings, bachelorettes, birthdays, baby showers, holiday or company parties, team building, or a girls’ night out! You provide the space and we bring the full bar, accessories, branding tools, and fun.',
+    whatToExpect: [
+      'Full mobile bar setup brought directly to your home, ranch, clubhouse, or event venue.',
+      'Guided 1-on-1 styling with Ann & Nicole across felt, suede, wool, straw, and trucker hats plus scarves, bands, feathers, brooches, and live custom branding.',
+      'Every base hat build includes 3 bands, 2 feathers, 1 brooch, and a simple custom brand.',
+    ],
+    placeholderHeading: 'Sample Setup & Timeline (Placeholder)',
+    placeholderNotes: [
+      'Arrival & setup window: e.g., ~45–60 minutes before guests arrive (confirm exact timing with Ann & Nicole).',
+      'Typical party flow: e.g., 2–3 hours of relaxed hat picking, accessorizing, and live branding depending on group size.',
+      'Recommended space: e.g., a living room, covered patio, or venue corner with room for tables, hat shelf, and mirror.',
+    ],
+    goodToKnow: [
+      '8-hat minimum required to book a private party.',
+      '$200 deposit reserves your calendar date and applies directly toward your final hat total.',
+      'Because we use open flame and heat tools for branding, hosts provide access to electricity and good ventilation.',
+    ],
+    ctaHint: 'Ready to check a date or ask about your guest count?',
+  },
+  {
+    id: 'service-modal-popup',
+    eyebrow: 'Boutiques & Markets · Houston & Beyond',
+    title: 'Pop-up Events',
+    image: popupImg,
+    imageAlt:
+      'Outdoor pop-up market booth stocked with straw, suede, and wool hats alongside ribbons and lace bands',
+    intro:
+      'We can add a hat bar to any vendor event, boutique trunk show, or community gathering. We would love to provide a memorable, interactive experience for your clientele to enjoy — serving the Greater Houston area and available to travel further.',
+    whatToExpect: [
+      'Eye-catching boutique or market setup stocked with curated hats, silk scarves, feathers, charms, and live pyrography branding.',
+      'Guests browse, customize, and watch their hat get branded on the spot for an unforgettable draw at your store or event.',
+      'Ideal for retail boutiques, sip-and-shops, vendor markets, country clubs, and neighborhood festivals.',
+    ],
+    placeholderHeading: 'Booth Footprint & Event Logistics (Placeholder)',
+    placeholderNotes: [
+      'Typical footprint: e.g., 10×10 outdoor booth or dedicated indoor boutique display area (swap in final dimensions).',
+      'Booking & co-promotion: e.g., collaborative Instagram/Facebook event graphics with @brandedhatbar ahead of event day.',
+      'Walk-in & pre-booked spots: e.g., optional guest pre-signups or open walk-in styling flow tailored to your crowd.',
+    ],
+    goodToKnow: [
+      'Serving Cypress and the Greater Houston metro; travel further is available — contact us to discuss travel fee.',
+      'Requires access to standard electricity and ventilated indoor or outdoor space for live branding.',
+      'Walk-ins are always welcome at public pop-ups; reservations are preferred when offered to minimize wait times.',
+    ],
+    ctaHint: 'Hosting a boutique event or market and want Branded Hat Bar there?',
+  },
+  {
+    id: 'service-modal-online',
+    eyebrow: 'FaceTime or Zoom · Nationwide Shipping',
+    title: 'Online Hat Build',
+    image: onlineImg,
+    imageAlt:
+      'Curated table of wide-brim felt hats, silk scarves, feathers, brooches, and hat bands ready for an online build',
+    intro:
+      'Not local? Have a time constraint? No worries! We can build your hat online with you live via FaceTime or Zoom and mail, deliver, or schedule pick-up locally. You get all the same great hat and accessory choices plus the luxury of time.',
+    whatToExpect: [
+      'Live 1-on-1 video styling session with Ann & Nicole over FaceTime or Zoom from anywhere in the country.',
+      'Pick your hat silhouette, color, bands, scarves, feathers, brooch, and custom brand live on camera before we finalize it.',
+      'Finished custom hat can be mailed straight to your door, delivered locally, or picked up in Cypress, TX.',
+    ],
+    placeholderHeading: 'How Your Online Session Flows (Placeholder)',
+    placeholderNotes: [
+      'Step 1 — Quick text or call to pick your FaceTime/Zoom time slot and share inspiration photos or hat size.',
+      'Step 2 — ~30–45 minute live styling & branding review session (update with preferred session length).',
+      'Step 3 — Finishing & shipping window: e.g., ships within ~5–7 business days (swap in exact turnaround & shipping details).',
+    ],
+    goodToKnow: [
+      '$50 deposit gets your custom online build started and applies toward your final hat cost.',
+      'Available nationwide via shipping, plus local delivery or scheduled pick-up in Greater Houston.',
+      'Need a specific fitted hat size? Special-order fitted hats can be arranged with ~2 weeks’ notice.',
+    ],
+    ctaHint: 'Want to schedule your FaceTime or Zoom custom hat build?',
+  },
+] as const;
+---
+
+{serviceModals.map((service) => (
+  <div
+    id={service.id}
+    popover="auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby={`${service.id}-title`}
+    class="service-popover"
+  >
+    <div class="relative">
+      <!-- Close Button -->
+      <button
+        type="button"
+        popovertarget={service.id}
+        popovertargetaction="hide"
+        aria-label={`Close ${service.title} details`}
+        class="absolute right-4 top-4 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-brand-pine/20 bg-surface/95 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-surface-sand"
+      >
+        <Icons name="close" class="h-4 w-4" />
+      </button>
+
+      <!-- Hero Photo Header -->
+      <div class="relative aspect-[16/9] w-full overflow-hidden bg-surface-sand">
+        <Image
+          src={service.image}
+          alt={service.imageAlt}
+          widths={[480, 760]}
+          sizes="(max-width: 640px) 100vw, 608px"
+          class="h-full w-full object-cover"
+        />
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-brand-pine/35 to-transparent" />
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-7">
+        <p class="font-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
+          {service.eyebrow}
+        </p>
+        <h2
+          id={`${service.id}-title`}
+          class="mt-1.5 font-display text-3xl font-semibold text-ink sm:text-4xl"
+        >
+          {service.title}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+          {service.intro}
+        </p>
+
+        <!-- What to Expect -->
+        <div class="mt-6 border-t border-line pt-5">
+          <h3 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-ink">
+            What to Expect
+          </h3>
+          <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+            {service.whatToExpect.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <Icons name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand-terracotta-deep" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Placeholder Logistics / Timeline Section -->
+        <div class="mt-5 rounded-2xl border border-dashed border-line-strong bg-surface-soft p-4 sm:p-5">
+          <h3 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
+            {service.placeholderHeading}
+          </h3>
+          <ul class="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+            {service.placeholderNotes.map((note) => (
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-terracotta-deep" />
+                <span>{note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Good to Know -->
+        <div class="mt-5 rounded-2xl border border-line bg-surface px-4 py-4 sm:px-5">
+          <h3 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-ink">
+            Good to Know
+          </h3>
+          <ul class="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+            {service.goodToKnow.map((detail) => (
+              <li class="flex items-start gap-2">
+                <Icons name="sparkles" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-terracotta-deep" />
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Jump straight to Contact Dialog (native popover="auto" transitions cleanly) -->
+        <div class="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs leading-relaxed text-ink-secondary sm:max-w-[16rem] sm:text-sm">
+            {service.ctaHint}
+          </p>
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              popovertarget="contact-dialog"
+              class="inline-flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-6 py-2.5 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text sm:flex-initial"
+            >
+              <Icons name="phone" class="h-4 w-4 shrink-0" />
+              <span>{siteConfig.phone.contactLabel}</span>
+            </button>
+            <button
+              type="button"
+              popovertarget={service.id}
+              popovertargetaction="hide"
+              class="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border border-line-strong bg-surface-soft px-4 py-2.5 font-ui text-xs font-semibold text-ink-secondary transition-colors hover:bg-surface-sand hover:text-ink"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+))}
