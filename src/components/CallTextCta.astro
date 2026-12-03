@@ -1,0 +1,111 @@
+---
+import {
+  siteConfig,
+  getTelHref,
+  getSmsHref,
+  getMailtoHref,
+} from '../config/site';
+import Icons from './Icons.astro';
+
+interface Props {
+  /** Surface context to preserve strong contrast across light, dark, and terracotta bands */
+  variant?: 'default' | 'onDark' | 'onAccent';
+  /** Optional custom pre-filled SMS message for page-specific booking prompts */
+  smsMessage?: string;
+  /** Optional subject line when email secondary link is shown */
+  emailSubject?: string;
+  /** Show secondary mailto link below the primary Call & Text buttons */
+  showEmail?: boolean;
+  /** Center-align button group */
+  align?: 'left' | 'center';
+  /** Full-width stacked buttons on tiny screens, side-by-side from sm+ */
+  class?: string;
+}
+
+const {
+  variant = 'default',
+  smsMessage,
+  emailSubject = 'Branded Hat Bar Inquiry',
+  showEmail = true,
+  align = 'left',
+  class: className = '',
+} = Astro.props;
+
+const telHref = getTelHref();
+const smsHref = getSmsHref(smsMessage);
+const mailtoHref = getMailtoHref(emailSubject);
+
+const callLabel = siteConfig.phone.showNumberInline
+  ? `${siteConfig.phone.callLabel} · ${siteConfig.phone.displayNumber}`
+  : siteConfig.phone.callLabel;
+
+const textLabel = siteConfig.phone.textLabel;
+
+const callButtonClasses = {
+  default:
+    'bg-cta-call text-cta-call-text hover:bg-cta-call-hover shadow-sm',
+  onDark:
+    'bg-brand-white text-brand-pine hover:bg-brand-sand shadow-sm',
+  onAccent:
+    'bg-brand-pine text-brand-white hover:bg-brand-sage shadow-sm',
+}[variant];
+
+const textButtonClasses = {
+  default:
+    'bg-cta-text text-cta-text-text hover:bg-cta-text-hover hover:text-brand-white border border-brand-terracotta-deep/20',
+  onDark:
+    'bg-brand-terracotta text-brand-pine hover:bg-brand-terracotta-deep hover:text-brand-white',
+  onAccent:
+    'bg-brand-white text-brand-pine hover:bg-brand-ivory border border-brand-pine/15',
+}[variant];
+
+const emailLinkClasses = {
+  default: 'text-ink-secondary hover:text-ink',
+  onDark: 'text-ink-on-dark-muted hover:text-brand-white',
+  onAccent: 'text-brand-pine/90 hover:text-brand-pine',
+}[variant];
+
+const alignmentClasses =
+  align === 'center' ? 'items-center text-center' : 'items-stretch sm:items-start';
+const buttonRowAlignment = align === 'center' ? 'justify-center' : 'justify-start';
+---
+
+<div class:list={['flex flex-col gap-3', alignmentClasses, className]}>
+  <div class:list={['grid grid-cols-2 sm:flex sm:flex-wrap gap-3 w-full sm:w-auto', buttonRowAlignment]}>
+    <a
+      href={telHref}
+      class:list={[
+        'inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-ui text-sm font-semibold tracking-wide transition-colors duration-200 min-h-[48px]',
+        callButtonClasses,
+      ]}
+    >
+      <Icons name="phone" class="w-4 h-4 shrink-0" />
+      <span>{callLabel}</span>
+    </a>
+
+    <a
+      href={smsHref}
+      class:list={[
+        'inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-ui text-sm font-semibold tracking-wide transition-colors duration-200 min-h-[48px]',
+        textButtonClasses,
+      ]}
+    >
+      <Icons name="message" class="w-4 h-4 shrink-0" />
+      <span>{textLabel}</span>
+    </a>
+  </div>
+
+  {showEmail && (
+    <a
+      href={mailtoHref}
+      class:list={[
+        'inline-flex items-center gap-1.5 font-ui text-sm transition-colors underline decoration-current/35 underline-offset-4 hover:decoration-current',
+        align === 'center' ? 'justify-center' : 'justify-center sm:justify-start',
+        emailLinkClasses,
+      ]}
+    >
+      <Icons name="mail" class="w-4 h-4 shrink-0" />
+      <span>Or email {siteConfig.email}</span>
+    </a>
+  )}
+</div>

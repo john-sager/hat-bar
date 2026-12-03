@@ -1,0 +1,31 @@
+---
+import { siteConfig, getTelHref, getSmsHref } from '../config/site';
+import Icons from './Icons.astro';
+
+const telHref = getTelHref();
+const smsHref = getSmsHref();
+---
+
+<aside
+  aria-label="Quick call or text Branded Hat Bar"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-surface/95 backdrop-blur-md shadow-[var(--shadow-bar)] md:hidden"
+  style="padding-bottom: env(safe-area-inset-bottom, 0px);"
+>
+  <div class="mx-auto grid max-w-lg grid-cols-2 gap-2.5 px-4 py-2.5">
+    <a
+      href={telHref}
+      class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-cta-call px-4 py-2.5 font-ui text-sm font-semibold text-cta-call-text transition-colors active:bg-cta-call-hover"
+    >
+      <Icons name="phone" class="h-4 w-4 shrink-0" />
+      <span>{siteConfig.phone.callLabel}</span>
+    </a>
+
+    <a
+      href={smsHref}
+      class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-cta-text px-4 py-2.5 font-ui text-sm font-semibold text-cta-text-text transition-colors active:bg-cta-text-hover active:text-brand-white"
+    >
+      <Icons name="message" class="h-4 w-4 shrink-0" />
+      <span>{siteConfig.phone.textLabel}</span>
+    </a>
+  </div>
+</aside>
