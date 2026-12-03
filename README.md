@@ -22,13 +22,14 @@ npm run preview
 
 ### 1. Update the Business Phone Number (`src/config/site.ts`)
 
-All **Call Us** (`tel:`) and **Text Us** (`sms:`) buttons and displayed phone numbers across the hero, page sections, header, footer, Contact page, and mobile sticky bottom bar pull from a single object in `src/config/site.ts`:
+All **Contact Us** triggers (hero, page sections, header, footer, Contact page, and mobile sticky bottom bar) open a zero-JS Call / Text popup (`src/components/ContactDialog.astro`) whose `tel:` and `sms:` links pull from a single object in `src/config/site.ts`:
 
 ```ts
 phone: {
   e164: '+13465122920',            // US E.164 format for tel: and sms: links
   displayNumber: '(346) 512-2920', // Formatted display number
   showNumberInline: true,          // Set to false to hide digits below CTA buttons
+  contactLabel: 'Contact Us',
   callLabel: 'Call Us',
   textLabel: 'Text Us',
   defaultSmsBody: "Hi Ann & Nicole! I'd love to chat about booking Branded Hat Bar.",

@@ -16,7 +16,7 @@
   --brand-logo-canvas: #f0efed;     /* Raster Logo Canvas Ivory (matches brand-logo-square.png) */
   --brand-sand: #dcd9d0;            /* Warm Sand / Oat Linen (Light Accent) */
   --brand-terracotta: #d4967d;      /* Terracotta / Warm Desert Clay (Primary Accent) */
-  --brand-terracotta-deep: #b87458; /* Deepened Clay for hover states & accessible accents */
+  --brand-terracotta-deep: #9e5c42; /* Deepened Clay for AA-contrast hover states & accents */
   --brand-sage: #495a58;            /* Muted Eucalyptus / Slate-Sage (Dark Accent) */
   --brand-pine: #3f4a49;            /* Deep Charcoal-Pine (Darkest Ink) */
 
@@ -43,7 +43,13 @@
   --line-strong: color-mix(in srgb, var(--brand-pine) 24%, transparent);
   --line-on-dark: color-mix(in srgb, var(--brand-white) 22%, transparent);
 
-  /* Primary & Secondary CTA button colors */
+  /* Primary "Contact Us" CTA button (terracotta theme) */
+  --cta-contact-bg: var(--brand-terracotta);
+  --cta-contact-hover: var(--brand-terracotta-deep);
+  --cta-contact-text: var(--brand-pine);
+  --cta-contact-hover-text: var(--brand-white);
+
+  /* Call & Text action button colors (used inside Contact dialog) */
   --cta-call-bg: var(--brand-pine);
   --cta-call-hover: var(--brand-sage);
   --cta-call-text: var(--brand-white);
@@ -92,6 +98,10 @@
   --color-line-on-dark: var(--line-on-dark);
 
   /* CTA Button Tokens */
+  --color-cta-contact: var(--cta-contact-bg);
+  --color-cta-contact-hover: var(--cta-contact-hover);
+  --color-cta-contact-text: var(--cta-contact-text);
+  --color-cta-contact-hover-text: var(--cta-contact-hover-text);
   --color-cta-call: var(--cta-call-bg);
   --color-cta-call-hover: var(--cta-call-hover);
   --color-cta-call-text: var(--cta-call-text);

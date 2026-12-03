@@ -34,6 +34,7 @@ export const siteConfig = {
     e164: '+13465122920',
     displayNumber: '(346) 512-2920',
     showNumberInline: true,
+    contactLabel: 'Contact Us',
     callLabel: 'Call Us',
     textLabel: 'Text Us',
     defaultSmsBody:
