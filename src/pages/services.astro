@@ -1,0 +1,362 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CallTextCta from '../components/CallTextCta.astro';
+import Icons from '../components/Icons.astro';
+import { hatPricingTiers } from '../config/site';
+
+import privatePartyImg from '../assets/images/services-private-party-indoor-setup.jpg';
+import popupImg from '../assets/images/services-popup-outdoor-booth-setup.jpg';
+import onlineImg from '../assets/images/services-online-hats-accessories-table.jpg';
+---
+
+<BaseLayout
+  title="Services & Pricing"
+  description="Explore Branded Hat Bar's mobile hat bar experiences — private parties, boutique pop-ups, and online hat builds — plus transparent hat pricing from $75 to $250+ and BYOH rates."
+>
+  <!-- Page Hero -->
+  <section class="bg-surface-soft">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+      <div class="max-w-3xl">
+        <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
+          Mobile Hat Bar
+        </p>
+        <h1 class="mt-3 font-display text-4xl font-semibold text-ink sm:text-5xl lg:text-6xl">
+          Services &amp; Pricing
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
+          Whether we are setting up inside your living room, popping up at a boutique, or styling your hat live over FaceTime, we bring the full custom hat bar experience to you.
+        </p>
+
+        <!-- Mobile-friendly Section Jump Pills -->
+        <nav aria-label="Services sections" class="mt-6 flex flex-wrap gap-2">
+          <a
+            href="#experiences"
+            class="rounded-full border border-line-strong bg-surface px-4 py-2 font-ui text-xs font-semibold text-ink transition-colors hover:bg-surface-sand"
+          >
+            Experiences
+          </a>
+          <a
+            href="#pricing"
+            class="rounded-full border border-line-strong bg-surface px-4 py-2 font-ui text-xs font-semibold text-ink transition-colors hover:bg-surface-sand"
+          >
+            Hat Pricing
+          </a>
+          <a
+            href="#byoh"
+            class="rounded-full border border-line-strong bg-surface px-4 py-2 font-ui text-xs font-semibold text-ink transition-colors hover:bg-surface-sand"
+          >
+            BYOH &amp; Leather
+          </a>
+          <a
+            href="#party-essentials"
+            class="rounded-full border border-line-strong bg-surface px-4 py-2 font-ui text-xs font-semibold text-ink transition-colors hover:bg-surface-sand"
+          >
+            Party Basics
+          </a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Mobile Hat Bar Experiences -->
+  <section id="experiences" class="scroll-mt-24 bg-surface">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-ui text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
+            Choose Your Setting
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
+            Mobile Hat Bar Experiences
+          </h2>
+        </div>
+        <p class="max-w-sm text-sm text-ink-secondary">
+          Serving Cypress and the Greater Houston metro, with travel options and nationwide online builds.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-3">
+        <!-- Card 1: Private Party -->
+        <article
+          id="private-party"
+          class="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface-soft shadow-[var(--shadow-card)]"
+        >
+          <div class="overflow-hidden">
+            <Image
+              src={privatePartyImg}
+              alt="Indoor private party hat bar setup with wooden hat rack, colorful wide-brim hats, and table of scarves, feathers, ribbons, and branding tools"
+              widths={[400, 720]}
+              sizes="(max-width: 1024px) 100vw, 360px"
+              class="aspect-[4/3] w-full object-cover"
+              loading="eager"
+            />
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-3xl font-semibold text-ink">Private Party</h3>
+              <span class="rounded-full bg-surface-sand px-3 py-1 font-ui text-[11px] font-semibold text-ink">
+                8-hat min
+              </span>
+            </div>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Add a hat bar to your next celebration; weddings, bachelorette, birthday, baby shower, holiday or company parties and team building, or even just a girl’s night out! You provide the space and we bring the fun!
+            </p>
+            <p class="mt-4 border-t border-line pt-4 font-ui text-xs text-ink-muted">
+              $200 deposit reserves your calendar date and goes toward your final hat total.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2: Pop-up -->
+        <article
+          id="pop-up"
+          class="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface-soft shadow-[var(--shadow-card)]"
+        >
+          <div class="overflow-hidden">
+            <Image
+              src={popupImg}
+              alt="Outdoor pop-up market booth stocked with straw, suede, and wool hats alongside ribbons and lace bands"
+              widths={[400, 720]}
+              sizes="(max-width: 1024px) 100vw, 360px"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-3xl font-semibold text-ink">Pop-up</h3>
+              <span class="rounded-full bg-surface-sand px-3 py-1 font-ui text-[11px] font-semibold text-ink">
+                Houston &amp; travel
+              </span>
+            </div>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              We can add a hat bar to any vendor event or boutique. We would love to provide a unique experience for your clientele to enjoy! We serve the greater Houston area and can travel further, contact us to discuss travel fee.
+            </p>
+            <p class="mt-4 border-t border-line pt-4 font-ui text-xs text-ink-muted">
+              Ideal for boutiques, markets, trunk shows &amp; local gatherings.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Online -->
+        <article
+          id="online"
+          class="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface-soft shadow-[var(--shadow-card)]"
+        >
+          <div class="overflow-hidden">
+            <Image
+              src={onlineImg}
+              alt="Curated table of wide-brim felt hats, silk scarves, feathers, brooches, and hat bands ready for an online build"
+              widths={[400, 720]}
+              sizes="(max-width: 1024px) 100vw, 360px"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-3xl font-semibold text-ink">Online</h3>
+              <span class="rounded-full bg-surface-sand px-3 py-1 font-ui text-[11px] font-semibold text-ink">
+                $50 deposit
+              </span>
+            </div>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Not local? Have a time constraint? No worries! We can build your hat online with you via FaceTime or Zoom and mail, deliver, or schedule pick-up locally! You will have all the same great choices plus the luxury of time!
+            </p>
+            <p class="mt-4 border-t border-line pt-4 font-ui text-xs text-ink-muted">
+              $50 deposit gets your build started and applies toward your final hat cost.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hat Pricing Menu -->
+  <section id="pricing" class="scroll-mt-24 bg-surface-sand">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
+      <div class="max-w-2xl">
+        <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-ink-secondary">
+          Transparent Menu
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl">
+          Custom Hat Pricing
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+          Every hat tier comes with curated styling accessories and a simple custom brand included — no surprise add-ons to build a finished look.
+        </p>
+      </div>
+
+      <!-- Included in Every Hat Callout -->
+      <div class="mt-8 rounded-[var(--radius-card)] border border-line-strong bg-surface p-6 shadow-sm">
+        <p class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
+          Included With Every Hat Build
+        </p>
+        <ul class="mt-4 grid gap-3 font-ui text-sm font-medium text-ink sm:grid-cols-2 lg:grid-cols-5">
+          {['1 Base Hat', '3 Hat Bands', '2 Feathers', '1 Brooch / Pin', '1 Simple Custom Brand'].map((perk) => (
+            <li class="flex items-center gap-2">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-terracotta/30 text-brand-pine">
+                <Icons name="check" class="h-3.5 w-3.5" />
+              </span>
+              <span>{perk}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-xs text-ink-muted">
+          * Additional charge applies for extra embellishments or extensive/intricate custom branding.
+        </p>
+      </div>
+
+      <!-- 4 Pricing Cards -->
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {hatPricingTiers.map((tier) => {
+          const isPopular = tier.name === 'Wool Hats';
+          return (
+            <div
+              class:list={[
+                'flex flex-col justify-between rounded-[var(--radius-card)] border p-6 transition-shadow',
+                isPopular
+                  ? 'border-brand-pine bg-brand-pine text-brand-white shadow-[var(--shadow-card)]'
+                  : 'border-line bg-surface text-ink',
+              ]}
+            >
+              <div>
+                <span
+                  class:list={[
+                    'inline-block rounded-full px-3 py-1 font-ui text-[11px] font-semibold uppercase tracking-[0.14em]',
+                    isPopular
+                      ? 'bg-brand-terracotta text-brand-pine'
+                      : 'bg-surface-soft text-ink-secondary',
+                  ]}
+                >
+                  {tier.badge}
+                </span>
+                <h3 class="mt-4 font-display text-2xl font-semibold">{tier.name}</h3>
+                <p class="mt-1 font-display text-4xl font-semibold">{tier.price}</p>
+                <p
+                  class:list={[
+                    'mt-4 text-sm leading-relaxed',
+                    isPopular ? 'text-ink-on-dark-muted' : 'text-ink-secondary',
+                  ]}
+                >
+                  {tier.description}
+                </p>
+              </div>
+              <p
+                class:list={[
+                  'mt-5 border-t pt-4 font-ui text-xs leading-relaxed',
+                  isPopular
+                    ? 'border-line-on-dark text-ink-on-dark-muted'
+                    : 'border-line text-ink-muted',
+                ]}
+              >
+                {tier.fitNote}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      <!-- Hat Styles & Fit Note -->
+      <div class="mt-8 rounded-2xl border border-line bg-surface/85 p-5 sm:p-6">
+        <h3 class="font-display text-2xl font-semibold text-ink">Styles, Materials &amp; Sizing</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+          We carry wide-brim, cowboy, and straw hats across 100% wool/felt, suede, and straw — plus women’s trucker hats with feather embellishments and men’s trucker hats with blank leather patches ready for custom branding. Foam hat band adjusters are available for a dialed-in fit, and special-order fitted hats can be arranged with about 2 weeks’ notice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BYOH & Leather Branding -->
+  <section id="byoh" class="scroll-mt-24 bg-surface">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-[var(--radius-card)] border border-line bg-surface-soft p-6 sm:p-8">
+          <div class="inline-flex items-center gap-2 font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
+            <Icons name="sparkles" class="h-4 w-4" />
+            <span>Personal Hats</span>
+          </div>
+          <h2 class="mt-3 font-display text-3xl font-semibold text-ink">
+            Bring Your Own Hat (BYOH)
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            Already have a favorite hat at home? Bring it along and we’ll dress it up and brand it for you.
+          </p>
+
+          <dl class="mt-6 space-y-3 border-t border-line pt-5 font-ui text-sm">
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-ink-secondary">Personal Hat Decorating Fee</dt>
+              <dd class="font-semibold text-ink">$50</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-ink-secondary">Added Embellishments</dt>
+              <dd class="font-semibold text-ink">$5 per item</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-ink-secondary">Custom Branding</dt>
+              <dd class="font-semibold text-ink">$5 – $100 (by intricacy)</dd>
+            </div>
+          </dl>
+
+          <p class="mt-5 rounded-xl bg-surface-sand/65 px-4 py-3 font-ui text-xs leading-relaxed text-ink">
+            <strong>Material note:</strong> Only 100% wool, suede, and select straw hats can be branded. Polyester-blend hats cannot be branded.
+          </p>
+        </div>
+
+        <div class="rounded-[var(--radius-card)] border border-line bg-surface-soft p-6 sm:p-8">
+          <div class="inline-flex items-center gap-2 font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
+            <Icons name="flame" class="h-4 w-4" />
+            <span>Beyond Hats</span>
+          </div>
+          <h2 class="mt-3 font-display text-3xl font-semibold text-ink">
+            Custom Leather Branding
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            We love getting creative! In addition to hats, we can brand genuine leather pieces — bring them to your next event and we would be happy to work with them.
+          </p>
+
+          <ul class="mt-6 grid grid-cols-2 gap-3 border-t border-line pt-5 font-ui text-sm font-medium text-ink">
+            {['Cowboy & Leather Boots', 'Baseball Gloves', 'Leather Wallets', 'Leather Purses & Totes'].map((item) => (
+              <li class="flex items-center gap-2">
+                <Icons name="check" class="h-4 w-4 shrink-0 text-brand-terracotta-deep" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <p class="mt-6 text-sm text-ink-secondary">
+            Have a special design, monogram, or custom logo in mind? Call or text us before your event so we can plan it together.
+          </p>
+        </div>
+      </div>
+
+      <!-- Party Essentials Strip -->
+      <div id="party-essentials" class="mt-8 scroll-mt-24 rounded-[var(--radius-card)] border border-line-strong bg-surface-accent/25 p-6 sm:p-8">
+        <h3 class="font-display text-2xl font-semibold text-ink sm:text-3xl">
+          What Hosts Need to Provide
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+          Just your friends and a spot to gather — we bring the hats, accessories, tables, mirror, hat shelf, and branding tools. Because we use open flame and heat tools for branding, we require <strong>access to electricity</strong> and <strong>good ventilation</strong> (branding produces a temporary toasted/burning scent).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="bg-surface-dark text-ink-on-dark">
+    <div class="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 lg:py-18">
+      <h2 class="font-display text-3xl font-semibold text-brand-white sm:text-4xl">
+        Ready to book your custom hat bar?
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-base text-ink-on-dark-muted">
+        Call or text us with your date ideas, location, and estimated headcount — we’ll walk you through the rest.
+      </p>
+      <div class="mt-7">
+        <CallTextCta
+          variant="onDark"
+          align="center"
+          smsMessage="Hi Ann & Nicole! I checked out your services & pricing and would love to book."
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

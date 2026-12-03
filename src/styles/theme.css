@@ -1,0 +1,118 @@
+/* ==========================================================================
+   BRANDED HAT BAR — CENTRALIZED THEME TOKENS
+   ==========================================================================
+   Edit the Brand Palette values below to re-theme the entire site in one
+   place. Every section surface, button, border, and text color derives from
+   these tokens via Tailwind CSS v4's @theme directive.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. BRAND CORE PALETTE (Official Branded Hat Bar Swatches)
+     Swap these hex codes to update the whole site's visual palette.
+     ------------------------------------------------------------------------ */
+  --brand-white: #ffffff;           /* Pure White */
+  --brand-ivory: #f8f6f2;           /* Warm Editorial Page Tint */
+  --brand-logo-canvas: #f0efed;     /* Raster Logo Canvas Ivory (matches brand-logo-square.png) */
+  --brand-sand: #dcd9d0;            /* Warm Sand / Oat Linen (Light Accent) */
+  --brand-terracotta: #d4967d;      /* Terracotta / Warm Desert Clay (Primary Accent) */
+  --brand-terracotta-deep: #b87458; /* Deepened Clay for hover states & accessible accents */
+  --brand-sage: #495a58;            /* Muted Eucalyptus / Slate-Sage (Dark Accent) */
+  --brand-pine: #3f4a49;            /* Deep Charcoal-Pine (Darkest Ink) */
+
+  /* ------------------------------------------------------------------------
+     2. SEMANTIC TOKENS (Automatically derived from Brand Core Palette)
+     Adjust these if you want to remap roles without changing core swatches.
+     ------------------------------------------------------------------------ */
+  --surface-page: var(--brand-white);
+  --surface-soft: var(--brand-ivory);
+  --surface-logo: var(--brand-logo-canvas);
+  --surface-sand: var(--brand-sand);
+  --surface-accent: var(--brand-terracotta);
+  --surface-dark: var(--brand-sage);
+  --surface-darker: var(--brand-pine);
+
+  --ink-primary: var(--brand-pine);
+  --ink-secondary: var(--brand-sage);
+  --ink-muted: #5c6b69;
+  --ink-on-dark: var(--brand-white);
+  --ink-on-dark-muted: #e9e6de;
+  --ink-on-accent: var(--brand-pine);
+
+  --line-subtle: color-mix(in srgb, var(--brand-pine) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--brand-pine) 24%, transparent);
+  --line-on-dark: color-mix(in srgb, var(--brand-white) 22%, transparent);
+
+  /* Primary & Secondary CTA button colors */
+  --cta-call-bg: var(--brand-pine);
+  --cta-call-hover: var(--brand-sage);
+  --cta-call-text: var(--brand-white);
+
+  --cta-text-bg: var(--brand-terracotta);
+  --cta-text-hover: var(--brand-terracotta-deep);
+  --cta-text-text: var(--brand-pine);
+}
+
+/* ==========================================================================
+   3. TAILWIND CSS v4 @theme MAPPING
+   Exposes every token as Tailwind utilities (e.g. bg-brand-sand, text-ink,
+   font-display, rounded-arch, etc.).
+   ========================================================================== */
+@theme {
+  /* Core Brand Swatches */
+  --color-brand-white: var(--brand-white);
+  --color-brand-ivory: var(--brand-ivory);
+  --color-brand-logo: var(--brand-logo-canvas);
+  --color-brand-sand: var(--brand-sand);
+  --color-brand-terracotta: var(--brand-terracotta);
+  --color-brand-terracotta-deep: var(--brand-terracotta-deep);
+  --color-brand-sage: var(--brand-sage);
+  --color-brand-pine: var(--brand-pine);
+
+  /* Semantic Surfaces */
+  --color-surface: var(--surface-page);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-logo: var(--surface-logo);
+  --color-surface-sand: var(--surface-sand);
+  --color-surface-accent: var(--surface-accent);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-darker: var(--surface-darker);
+
+  /* Semantic Text */
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-on-dark: var(--ink-on-dark);
+  --color-ink-on-dark-muted: var(--ink-on-dark-muted);
+  --color-ink-on-accent: var(--ink-on-accent);
+
+  /* Semantic Borders */
+  --color-line: var(--line-subtle);
+  --color-line-strong: var(--line-strong);
+  --color-line-on-dark: var(--line-on-dark);
+
+  /* CTA Button Tokens */
+  --color-cta-call: var(--cta-call-bg);
+  --color-cta-call-hover: var(--cta-call-hover);
+  --color-cta-call-text: var(--cta-call-text);
+  --color-cta-text: var(--cta-text-bg);
+  --color-cta-text-hover: var(--cta-text-hover);
+  --color-cta-text-text: var(--cta-text-text);
+
+  /* Typography — Free Google Font pairings echoing IvyMode + Athelas */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Editorial Radii & Spacing */
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+  --radius-arch: 9999px 9999px 1.25rem 1.25rem;
+
+  --spacing-section: 4.5rem;
+  --spacing-section-lg: 6.5rem;
+
+  /* Soft Editorial Shadows */
+  --shadow-card: 0 12px 32px -12px color-mix(in srgb, var(--brand-pine) 14%, transparent);
+  --shadow-bar: 0 -8px 24px -8px color-mix(in srgb, var(--brand-pine) 22%, transparent);
+}

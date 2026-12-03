@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import logoSquare from '../assets/images/brand-logo-square.png';
+import {
+  siteConfig,
+  getTelHref,
+  getSmsHref,
+  getMailtoHref,
+} from '../config/site';
+import Icons from './Icons.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto bg-surface-darker text-ink-on-dark">
+  <div class="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:py-16">
+    <div class="grid gap-10 md:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3.5">
+          <div class="h-14 w-14 overflow-hidden rounded-full border border-line-on-dark bg-surface-logo p-1 shrink-0">
+            <Image
+              src={logoSquare}
+              alt="Branded Hat Bar logo"
+              width={112}
+              height={112}
+              class="h-full w-full object-contain"
+            />
+          </div>
+          <div>
+            <p class="font-display text-2xl font-semibold tracking-tight text-brand-white">
+              BRANDED HAT BAR
+            </p>
+            <p class="font-ui text-xs uppercase tracking-[0.18em] text-brand-terracotta">
+              {siteConfig.location.shortArea}
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-on-dark-muted">
+          A mobile custom hat bar bringing stylish felt, suede, wool, and straw hats,
+          curated accessories, and live custom branding straight to your celebration.
+        </p>
+
+        <div class="mt-5 flex items-center gap-3">
+          <a
+            href={siteConfig.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Branded Hat Bar on Instagram"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-on-dark text-ink-on-dark-muted transition-colors hover:border-brand-terracotta hover:text-brand-terracotta"
+          >
+            <Icons name="instagram" class="h-4 w-4" />
+          </a>
+          <a
+            href={siteConfig.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Branded Hat Bar on Facebook"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-on-dark text-ink-on-dark-muted transition-colors hover:border-brand-terracotta hover:text-brand-terracotta"
+          >
+            <Icons name="facebook" class="h-4 w-4" />
+          </a>
+          <span class="font-ui text-xs tracking-wide text-ink-on-dark-muted">
+            {siteConfig.social.handle}
+          </span>
+        </div>
+      </div>
+
+      <!-- Explore Links -->
+      <div class="md:col-span-3">
+        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.2em] text-brand-terracotta">
+          Explore
+        </h2>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 md:grid-cols-1">
+          {siteConfig.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="font-ui text-sm text-ink-on-dark-muted transition-colors hover:text-brand-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Direct Contact Column -->
+      <div class="md:col-span-4">
+        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.2em] text-brand-terracotta">
+          Book or Say Hello
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-ink-on-dark-muted">
+          Call or text Ann &amp; Nicole directly to check party dates, pop-up availability, or online hat builds.
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <a
+            href={getTelHref()}
+            class="inline-flex items-center gap-2 rounded-full bg-brand-white px-4 py-2.5 font-ui text-xs font-semibold tracking-wide text-brand-pine transition-colors hover:bg-brand-sand"
+          >
+            <Icons name="phone" class="h-3.5 w-3.5" />
+            <span>{siteConfig.phone.callLabel}</span>
+          </a>
+          <a
+            href={getSmsHref()}
+            class="inline-flex items-center gap-2 rounded-full bg-brand-terracotta px-4 py-2.5 font-ui text-xs font-semibold tracking-wide text-brand-pine transition-colors hover:bg-brand-terracotta-deep hover:text-brand-white"
+          >
+            <Icons name="message" class="h-3.5 w-3.5" />
+            <span>{siteConfig.phone.textLabel}</span>
+          </a>
+        </div>
+
+        <div class="mt-4 flex flex-col items-start gap-2">
+          <a
+            href={getTelHref()}
+            class="inline-flex items-center gap-2 font-ui text-sm font-semibold text-brand-white underline decoration-current/35 underline-offset-4 transition-colors hover:text-brand-terracotta"
+          >
+            <Icons name="phone" class="h-4 w-4 shrink-0 text-brand-terracotta" />
+            <span>{siteConfig.phone.displayNumber}</span>
+          </a>
+          <a
+            href={getMailtoHref()}
+            class="inline-flex items-center gap-2 font-ui text-sm text-ink-on-dark-muted underline decoration-current/35 underline-offset-4 transition-colors hover:text-brand-white"
+          >
+            <Icons name="mail" class="h-4 w-4 shrink-0 text-brand-terracotta" />
+            <span>{siteConfig.email}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line-on-dark pt-6 font-ui text-xs text-ink-on-dark-muted sm:flex-row sm:items-center">
+      <p>&copy; {year} {siteConfig.name}. All rights reserved.</p>
+      <p>Cypress, TX &middot; Serving Greater Houston &amp; Online Nationwide</p>
+    </div>
+  </div>
+</footer>
