@@ -2,7 +2,6 @@
 import {
   siteConfig,
   getTelHref,
-  getSmsHref,
   getMailtoHref,
 } from '../config/site';
 import Icons from './Icons.astro';
@@ -10,21 +9,20 @@ import Icons from './Icons.astro';
 interface Props {
   /** Surface context to preserve strong contrast across light, dark, and terracotta bands */
   variant?: 'default' | 'onDark' | 'onAccent';
-  /** Optional custom pre-filled SMS message for page-specific booking prompts */
+  /** Optional custom pre-filled SMS message (reserved for direct links) */
   smsMessage?: string;
   /** Optional subject line when email secondary link is shown */
   emailSubject?: string;
-  /** Show secondary mailto link below the primary Call & Text buttons */
+  /** Show secondary mailto link below the primary Contact Us button */
   showEmail?: boolean;
   /** Center-align button group */
   align?: 'left' | 'center';
-  /** Full-width stacked buttons on tiny screens, side-by-side from sm+ */
+  /** Optional extra classes on wrapper */
   class?: string;
 }
 
 const {
   variant = 'default',
-  smsMessage,
   emailSubject = 'Branded Hat Bar Inquiry',
   showEmail = true,
   align = 'left',
@@ -32,29 +30,17 @@ const {
 } = Astro.props;
 
 const telHref = getTelHref();
-const smsHref = getSmsHref(smsMessage);
 const mailtoHref = getMailtoHref(emailSubject);
-
-const callLabel = siteConfig.phone.callLabel;
-const textLabel = siteConfig.phone.textLabel;
+const contactLabel = siteConfig.phone.contactLabel;
 const showDisplayNumber = siteConfig.phone.showNumberInline && Boolean(siteConfig.phone.displayNumber);
 
-const callButtonClasses = {
+const contactButtonClasses = {
   default:
-    'bg-cta-call text-cta-call-text hover:bg-cta-call-hover shadow-sm',
+    'bg-cta-contact text-cta-contact-text border border-brand-terracotta-darker/35 hover:bg-cta-contact-hover hover:text-cta-contact-hover-text hover:border-brand-terracotta-darker shadow-sm',
   onDark:
-    'bg-brand-white text-brand-pine hover:bg-brand-sand shadow-sm',
+    'bg-cta-contact text-cta-contact-text border border-brand-white/40 hover:bg-cta-contact-hover hover:text-cta-contact-hover-text hover:border-brand-white/65 shadow-sm',
   onAccent:
-    'bg-brand-pine text-brand-white hover:bg-brand-sage shadow-sm',
-}[variant];
-
-const textButtonClasses = {
-  default:
-    'bg-cta-text text-cta-text-text hover:bg-cta-text-hover hover:text-brand-white border border-brand-terracotta-deep/20',
-  onDark:
-    'bg-brand-terracotta text-brand-pine hover:bg-brand-terracotta-deep hover:text-brand-white',
-  onAccent:
-    'bg-brand-white text-brand-pine hover:bg-brand-ivory border border-brand-pine/15',
+    'bg-brand-pine text-brand-white border border-brand-pine/30 hover:bg-brand-sage hover:text-brand-white shadow-sm',
 }[variant];
 
 const emailLinkClasses = {
@@ -69,28 +55,18 @@ const buttonRowAlignment = align === 'center' ? 'justify-center' : 'justify-star
 ---
 
 <div class:list={['flex flex-col gap-3', alignmentClasses, className]}>
-  <div class:list={['grid grid-cols-2 sm:flex sm:flex-wrap gap-3 w-full sm:w-auto', buttonRowAlignment]}>
-    <a
-      href={telHref}
+  <div class:list={['flex w-full sm:w-auto', buttonRowAlignment]}>
+    <button
+      type="button"
+      popovertarget="contact-dialog"
       class:list={[
-        'inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-ui text-sm font-semibold tracking-wide transition-colors duration-200 min-h-[48px]',
-        callButtonClasses,
+        'inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-ui text-sm font-semibold tracking-wide transition-colors duration-200 min-h-[48px]',
+        contactButtonClasses,
       ]}
     >
       <Icons name="phone" class="w-4 h-4 shrink-0" />
-      <span>{callLabel}</span>
-    </a>
-
-    <a
-      href={smsHref}
-      class:list={[
-        'inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-ui text-sm font-semibold tracking-wide transition-colors duration-200 min-h-[48px]',
-        textButtonClasses,
-      ]}
-    >
-      <Icons name="message" class="w-4 h-4 shrink-0" />
-      <span>{textLabel}</span>
-    </a>
+      <span>{contactLabel}</span>
+    </button>
   </div>
 
   {(showDisplayNumber || showEmail) && (

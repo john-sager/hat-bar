@@ -22,13 +22,14 @@ npm run preview
 
 ### 1. Update the Business Phone Number (`src/config/site.ts`)
 
-All **Call Us** (`tel:`) and **Text Us** (`sms:`) buttons and displayed phone numbers across the hero, page sections, header, footer, Contact page, and mobile sticky bottom bar pull from a single object in `src/config/site.ts`:
+All **Contact Us** triggers (hero, page sections, header, footer, Contact page, and mobile sticky bottom bar) open a zero-JS Call / Text popup (`src/components/ContactDialog.astro`) whose `tel:` and `sms:` links pull from a single object in `src/config/site.ts`:
 
 ```ts
 phone: {
   e164: '+13465122920',            // US E.164 format for tel: and sms: links
   displayNumber: '(346) 512-2920', // Formatted display number
   showNumberInline: true,          // Set to false to hide digits below CTA buttons
+  contactLabel: 'Contact Us',
   callLabel: 'Call Us',
   textLabel: 'Text Us',
   defaultSmsBody: "Hi Ann & Nicole! I'd love to chat about booking Branded Hat Bar.",
@@ -55,10 +56,9 @@ All colors, semantic tokens, typography, and radii live in **`src/styles/theme.c
 - **Individual Founder Portraits:** Ann and Nicole's bios on `/about` are clean, accessible HTML cards (replacing the old 7–8 MB Canva PNGs). Look for the `PORTRAIT SWAP SLOT` comment in `src/pages/about.astro` to swap in clean individual portraits when ready.
 - **Amazon Storefront Link:** Set `amazonStorefrontUrl` in `src/config/site.ts` to automatically link "our Amazon storefront" on `/policies`.
 
-## Routes Included (v1)
+## Routes Included
 
-- `/` — Home (Hero with Call/Text CTA, Welcome, Brand It, Experiences & Pricing glance)
-- `/services` — Mobile Hat Bar experiences, transparent hat pricing, BYOH & leather branding
+- `/` — Home (Hero with Contact Us popup CTA, Mobile Hat Bar experiences with zero-JS detail modals, Welcome, Brand It, and Hat Pricing / BYOH / Leather Branding)
 - `/events` — Private parties, pop-ups, and Online Hat Build booking guide
 - `/about` — Founders story & accessible HTML bio cards for Ann and Nicole
 - `/faqs` — Zero-JS native `<details>` FAQ accordion

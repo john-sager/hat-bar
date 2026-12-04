@@ -4,7 +4,6 @@ import logoSquare from '../assets/images/brand-logo-square.png';
 import {
   siteConfig,
   getTelHref,
-  getSmsHref,
   getMailtoHref,
 } from '../config/site';
 import Icons from './Icons.astro';
@@ -95,21 +94,15 @@ const year = new Date().getFullYear();
           Call or text Ann &amp; Nicole directly to check party dates, pop-up availability, or online hat builds.
         </p>
 
-        <div class="mt-5 flex flex-wrap gap-2.5">
-          <a
-            href={getTelHref()}
-            class="inline-flex items-center gap-2 rounded-full bg-brand-white px-4 py-2.5 font-ui text-xs font-semibold tracking-wide text-brand-pine transition-colors hover:bg-brand-sand"
+        <div class="mt-5">
+          <button
+            type="button"
+            popovertarget="contact-dialog"
+            class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-brand-white/40 bg-cta-contact px-5 py-2.5 font-ui text-xs font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:border-brand-white/65 hover:bg-cta-contact-hover hover:text-cta-contact-hover-text"
           >
             <Icons name="phone" class="h-3.5 w-3.5" />
-            <span>{siteConfig.phone.callLabel}</span>
-          </a>
-          <a
-            href={getSmsHref()}
-            class="inline-flex items-center gap-2 rounded-full bg-brand-terracotta px-4 py-2.5 font-ui text-xs font-semibold tracking-wide text-brand-pine transition-colors hover:bg-brand-terracotta-deep hover:text-brand-white"
-          >
-            <Icons name="message" class="h-3.5 w-3.5" />
-            <span>{siteConfig.phone.textLabel}</span>
-          </a>
+            <span>{siteConfig.phone.contactLabel}</span>
+          </button>
         </div>
 
         <div class="mt-4 flex flex-col items-start gap-2">

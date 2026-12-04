@@ -81,3 +81,72 @@ summary::-webkit-details-marker {
     transparent
   );
 }
+
+/* Native HTML Popover API dialogs (top-layer, zero client JS) */
+.contact-popover,
+.service-popover {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  box-shadow: 0 24px 60px -16px color-mix(in srgb, var(--brand-pine) 36%, transparent);
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    overlay 180ms ease allow-discrete,
+    display 180ms ease allow-discrete;
+}
+
+.contact-popover {
+  width: min(calc(100vw - 2rem), 25rem);
+}
+
+.service-popover {
+  width: min(calc(100vw - 1.5rem), 38rem);
+}
+
+.contact-popover:popover-open,
+.service-popover:popover-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .contact-popover:popover-open,
+  .service-popover:popover-open {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.contact-popover::backdrop,
+.service-popover::backdrop {
+  background-color: color-mix(in srgb, var(--brand-pine) 54%, transparent);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition:
+    opacity 180ms ease,
+    overlay 180ms ease allow-discrete,
+    display 180ms ease allow-discrete;
+}
+
+.contact-popover:popover-open::backdrop,
+.service-popover:popover-open::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .contact-popover:popover-open::backdrop,
+  .service-popover:popover-open::backdrop {
+    opacity: 0;
+  }
+}
