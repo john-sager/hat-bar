@@ -368,6 +368,35 @@ summary::-webkit-details-marker {
  * 3 slides × ~5s = 15s loop. Dissolves overlap ~1.2s so frames never dip to flat pine.
  * prefers-reduced-motion: first slide only, no animation.
  */
+/*
+ * Hero brand mark — warmer accent + tight tracking + feather underline
+ * (logo-inspired plume strokes; CSS/SVG only, 0 client JS).
+ */
+.hero-brand-mark {
+  display: inline-flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  /* Creamy terracotta so it reads on dark pine without competing with the white H1 */
+  color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.hero-brand-mark__name {
+  display: block;
+}
+
+.hero-brand-mark__flourish {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-inline-start: 0.05rem;
+  opacity: 0.88;
+}
+
 /* Mobile full-bleed hero height — svh fallback, dvh when supported */
 .hero-viewport {
   min-height: 100svh;
