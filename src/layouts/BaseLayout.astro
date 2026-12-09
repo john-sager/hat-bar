@@ -9,9 +9,15 @@ import { siteConfig } from '../config/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Full-bleed under the floating brand (homepage hero). Interior pages keep top clearance. */
+  overlayBrand?: boolean;
 }
 
-const { title, description = siteConfig.description } = Astro.props;
+const {
+  title,
+  description = siteConfig.description,
+  overlayBrand = false,
+} = Astro.props;
 const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name} — Custom Mobile Hat Bar in Cypress & Houston, TX`;
 ---
 
@@ -26,7 +32,10 @@ const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#3f4a49" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Google Fonts: Editorial pairing echoing IvyMode (Cormorant Garamond) & Athelas (Lora) + DM Sans UI -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +56,7 @@ const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name
 
     <Header />
 
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class:list={['flex-1', !overlayBrand && 'pt-[4.75rem]']}>
       <slot />
     </main>
 

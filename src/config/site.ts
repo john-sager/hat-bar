@@ -5,7 +5,7 @@
  * QUICK EDIT — PHONE NUMBER:
  * Update the `phone` object below to plug in your real business number.
  * Every "Call Us" and "Text Us" button across the entire website (hero, page
- * sections, Contact page, header, and sticky mobile bottom bar) reads from
+ * sections, Contact page, and sticky mobile bottom bar) reads from
  * this single config file.
  * ============================================================================
  */
@@ -55,7 +55,7 @@ export const siteConfig = {
    */
   amazonStorefrontUrl: null as string | null,
 
-  /** Top bar is logo + Contact Us only — no secondary page links. */
+  /** Top chrome is floating brand + Follow Us only — no secondary page links. */
   nav: [] as readonly { label: string; href: string }[],
 
   /** Footer-only destinations (brochure homepage + light utility pages). */

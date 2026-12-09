@@ -23,7 +23,7 @@ npm run preview
 
 ### 1. Update the Business Phone Number (`src/config/site.ts`)
 
-All **Contact Us** triggers (hero, page sections, header, footer, Contact page, and mobile sticky bottom bar) open a zero-JS Call / Text popup (`src/components/ContactDialog.astro`) whose `tel:` and `sms:` links pull from a single object in `src/config/site.ts`:
+All **Contact Us** triggers (hero, page sections, footer, Contact page, and mobile sticky bottom bar) open a zero-JS Call / Text popup (`src/components/ContactDialog.astro`) whose `tel:` and `sms:` links pull from a single object in `src/config/site.ts`:
 
 ```ts
 phone: {
@@ -46,7 +46,7 @@ All colors, semantic tokens, typography, and radii live in **`src/styles/theme.c
 ### 3. Photos & Future Asset Swaps
 
 - **Homepage / service photos:** Ann’s labeled catalog lives under `public/images/` (see `public/images/README.md`).
-- **Transparent SVG Logo:** Currently uses `src/assets/images/brand-logo-square.png`. When a transparent SVG is available, swap the import in `Header.astro` and `Footer.astro`.
+- **Circular logo:** Transparent mark at `public/images/brand/logo-circle.png` (+ `@2x`). Used in Header, Footer, Contact dialog, and favicons (`favicon.ico` / 16 / 32 / apple-touch).
 - **Individual Founder Portraits:** Look for the `PORTRAIT SWAP SLOT` comment in `src/pages/about.astro`.
 - **Amazon Storefront Link:** Set `amazonStorefrontUrl` in `src/config/site.ts` to link “our Amazon storefront” on `/faqs` (Policies section).
 

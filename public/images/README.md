@@ -8,6 +8,7 @@ repo under `public/images/` so Astro can serve them as static assets
 
 | Folder | Use |
 |---|---|
+| `brand/` | Circular transparent logo + icon sizes |
 | `home/` | Hero + homepage extras |
 | `about/` | Founders / About / story band |
 | `services/private/` | Private Events tile |

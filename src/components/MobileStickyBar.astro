@@ -3,19 +3,80 @@ import { siteConfig } from '../config/site';
 import Icons from './Icons.astro';
 ---
 
+<!--
+  Mobile-only sticky footer:
+  Left cluster — small non-clickable circular logo + Contact Us
+  Right — bare IG/FB (space-between). Floating brand chip is desktop-only.
+-->
 <aside
-  aria-label="Quick contact Branded Hat Bar"
+  aria-label="Quick contact and social"
   class="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-surface/95 backdrop-blur-md shadow-[var(--shadow-bar)] md:hidden"
   style="padding-bottom: env(safe-area-inset-bottom, 0px);"
 >
-  <div class="mx-auto max-w-lg px-4 py-2.5">
-    <button
-      type="button"
-      popovertarget="contact-dialog"
-      class="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-5 py-2.5 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text active:bg-cta-contact-hover active:text-cta-contact-hover-text"
-    >
-      <Icons name="phone" class="h-4 w-4 shrink-0" />
-      <span>{siteConfig.phone.contactLabel}</span>
-    </button>
+  <div class="mx-auto flex max-w-lg items-center justify-between gap-3 px-4 py-2.5">
+    <div class="flex min-w-0 flex-1 items-center gap-2.5">
+      <img
+        src="/images/brand/logo-circle.png"
+        srcset="/images/brand/logo-circle.png 1x, /images/brand/logo-circle@2x.png 2x"
+        width="40"
+        height="40"
+        alt=""
+        aria-hidden="true"
+        class="h-10 w-10 shrink-0 rounded-full object-contain"
+        loading="eager"
+        decoding="async"
+      />
+      <button
+        type="button"
+        popovertarget="contact-dialog"
+        class="inline-flex min-h-[48px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-4 py-2.5 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text active:bg-cta-contact-hover active:text-cta-contact-hover-text"
+      >
+        <Icons name="phone" class="h-4 w-4 shrink-0" />
+        <span>{siteConfig.phone.contactLabel}</span>
+      </button>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <a
+        href={siteConfig.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Instagram ${siteConfig.social.handle}`}
+        class="sticky-social"
+      >
+        <!-- Filled Instagram glyph with brand gradient -->
+        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="sticky-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f09433"></stop>
+              <stop offset="25%" stop-color="#e6683c"></stop>
+              <stop offset="50%" stop-color="#dc2743"></stop>
+              <stop offset="75%" stop-color="#cc2366"></stop>
+              <stop offset="100%" stop-color="#bc1888"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#sticky-ig-grad)"
+            d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+          ></path>
+        </svg>
+      </a>
+
+      <a
+        href={siteConfig.social.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Branded Hat Bar on Facebook"
+        class="sticky-social"
+      >
+        <!-- Filled Facebook glyph in official blue -->
+        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="#1877F2"
+            d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.17 2.09 15.92 2 14.6 2 11.6 2 9.5 3.79 9.5 7.15V9.5H7v4h2.5V22h4.5v-8.5z"
+          ></path>
+        </svg>
+      </a>
+    </div>
   </div>
 </aside>
