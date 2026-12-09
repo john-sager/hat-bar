@@ -387,8 +387,8 @@ summary::-webkit-details-marker {
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
   /* Cancel vertical growth from 2× size (h-28 vs prior h-14 → ±1.75rem) */
   margin-block: -1.75rem;
-  /* Tuck into square PNG padding; brim of right hat overlaps the “B” */
-  margin-inline-end: -1.5rem;
+  /* Tuck into PNG padding so brim can meet the “B”, with a few px clear of the face */
+  margin-inline-end: -0.8rem;
   /* Lift so the right brim arcs across the “B” (title stays above via z-index) */
   transform: translateY(-1.15rem);
 }
@@ -402,7 +402,7 @@ summary::-webkit-details-marker {
   .hero-brand-lockup__logo {
     /* sm: h-32 vs prior h-16 */
     margin-block: -2rem;
-    margin-inline-end: -1.7rem;
+    margin-inline-end: -0.95rem;
     transform: translateY(-1.35rem);
   }
 }
@@ -411,7 +411,7 @@ summary::-webkit-details-marker {
   .hero-brand-lockup__logo {
     /* lg: h-36 vs prior 4.5rem */
     margin-block: -2.25rem;
-    margin-inline-end: -1.9rem;
+    margin-inline-end: -1.1rem;
     transform: translateY(-1.5rem);
   }
 }
