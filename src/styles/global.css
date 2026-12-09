@@ -369,7 +369,7 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand lockup — women-only white strokes beside Cormorant title (mobile-first).
+ * Hero brand lockup — women-only terracotta strokes beside Cormorant title (mobile-first).
  * Mark is ~2× prior size; negative block margins keep the title-row height so the
  * logo can overflow into the photo / tagline while John tunes alignment.
  */
@@ -383,7 +383,7 @@ summary::-webkit-details-marker {
 .hero-brand-lockup__logo {
   position: relative;
   z-index: 0;
-  /* Transparent white line art — light drop so strokes hold on busy photo highlights */
+  /* Transparent terracotta line art — light drop so strokes hold on busy photo highlights */
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
   /* Cancel vertical growth from 2× size (h-28 vs prior h-14 → ±1.75rem) */
   margin-block: -1.75rem;
