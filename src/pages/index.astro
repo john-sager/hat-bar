@@ -70,16 +70,23 @@ const heroSlides = [
     src: '/images/home/hero-party-branding.jpg',
     width: 1024,
     height: 682,
+    /* Nicole on the right — object-position + mobile zoom origin keep her in frame */
+    objectPosition: 'object-[82%_center] md:object-[68%_45%]',
+    focusClass: 'hero-slide-focus--nicole',
   },
   {
     src: '/images/home/hero-current-ribbon-table.webp',
     width: 2106,
     height: 1579,
+    objectPosition: 'object-[center_42%] md:object-center',
+    focusClass: 'hero-slide-focus--ribbon',
   },
   {
     src: '/images/home/vineyard-hat-post.jpg',
     width: 768,
     height: 1024,
+    objectPosition: 'object-[center_35%] md:object-center',
+    focusClass: 'hero-slide-focus--vineyard',
   },
 ] as const;
 ---
@@ -99,6 +106,8 @@ const heroSlides = [
           height={slide.height}
           class:list={[
             'hero-slideshow__slide absolute inset-0 h-full w-full object-cover',
+            slide.objectPosition,
+            slide.focusClass,
             index === 0 && 'hero-slideshow__slide--primary',
           ]}
           loading="eager"
@@ -110,7 +119,7 @@ const heroSlides = [
 
     <!-- Deepened overlays so headline + Contact Us stay readable across all slides -->
     <div
-      class="absolute inset-0 bg-gradient-to-t from-brand-pine/92 via-brand-pine/60 to-brand-pine/35"
+      class="absolute inset-0 bg-gradient-to-t from-brand-pine/92 via-brand-pine/55 to-brand-pine/45 md:via-brand-pine/60 md:to-brand-pine/35"
       aria-hidden="true"
     ></div>
     <div
@@ -119,7 +128,12 @@ const heroSlides = [
     ></div>
     <div class="absolute inset-0 bg-brand-pine/15" aria-hidden="true"></div>
 
-    <div class="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-20 sm:px-6 sm:pb-16 lg:pb-20">
+    <!--
+      Mobile: brand/headline/copy at top (fills space left by removed nav);
+      CTA+dots sit at bottom via mt-auto so mid-frame subjects stay clear.
+      Desktop: whole stack bottom-anchored (md:justify-end).
+    -->
+    <div class="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-start px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-[max(1.25rem,env(safe-area-inset-top,0px))] sm:px-6 sm:pb-16 md:justify-end md:pt-20 lg:pb-20">
       <p class="font-display text-3xl font-semibold tracking-tight text-brand-white sm:text-4xl lg:text-5xl">
         {siteConfig.name}
       </p>
@@ -129,19 +143,18 @@ const heroSlides = [
       <p class="mt-4 max-w-lg text-base leading-relaxed text-ink-on-dark-muted sm:text-lg">
         A mobile custom hat bar for celebrations big and small in Cypress &amp; Greater Houston. You bring the guests — we bring the style and the fire.
       </p>
-      <div class="mt-7">
+      <div class="mt-auto pt-8 md:mt-7 md:pt-0">
         <CallTextCta
           variant="onDark"
           showEmail={false}
           smsMessage="Hi Ann & Nicole! I'd love to check availability for Branded Hat Bar."
         />
-      </div>
-
-      <!-- Subtle progress dots (decorative; CSS-synced to the slideshow) -->
-      <div class="hero-slideshow__dots mt-8 flex items-center gap-2" aria-hidden="true">
-        {heroSlides.map((_, index) => (
-          <span class:list={['hero-slideshow__dot', index === 0 && 'hero-slideshow__dot--primary']}></span>
-        ))}
+        <!-- Subtle progress dots (decorative; CSS-synced to the slideshow) -->
+        <div class="hero-slideshow__dots mt-8 flex items-center gap-2" aria-hidden="true">
+          {heroSlides.map((_, index) => (
+            <span class:list={['hero-slideshow__dot', index === 0 && 'hero-slideshow__dot--primary']}></span>
+          ))}
+        </div>
       </div>
     </div>
   </section>

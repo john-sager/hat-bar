@@ -374,6 +374,29 @@ summary::-webkit-details-marker {
   animation: hero-slideshow-crossfade 15s linear infinite;
 }
 
+/*
+ * Mobile: light zoom + pan. Landscape slides only crop horizontally in a tall
+ * phone frame unless scaled. Nicole biases right; ribbon/vineyard bias up so
+ * product sits in the mid band between top copy and bottom CTA.
+ */
+@media (max-width: 767px) {
+  .hero-slideshow__slide.hero-slide-focus--nicole {
+    transform: scale(1.12);
+    transform-origin: 88% 40%;
+  }
+
+  .hero-slideshow__slide.hero-slide-focus--ribbon {
+    transform: scale(1.14);
+    transform-origin: 50% 35%;
+  }
+
+  .hero-slideshow__slide.hero-slide-focus--vineyard {
+    transform: scale(1.08);
+    transform-origin: 50% 30%;
+  }
+}
+
+
 .hero-slideshow__slide:nth-child(1) {
   animation-name: hero-slideshow-crossfade-primary;
   animation-delay: 0s;
