@@ -382,21 +382,24 @@ summary::-webkit-details-marker {
   display: block;
   /* Transparent white line art — light drop so strokes hold on busy photo highlights */
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
-  /* h-28 (7rem): ~0.76rem transparent pad → leave ~3px optical gap */
-  margin-bottom: -0.55rem;
+  /*
+   * PNG ~11% transparent pad + heading ascent metrics leave a large optical
+   * gap at gap-0. Pull hard so mark feet sit a few px above the caps.
+   */
+  margin-bottom: -1.35rem;
 }
 
 @media (min-width: 640px) {
   .hero-brand-lockup__logo {
     /* sm: h-32 */
-    margin-bottom: -0.65rem;
+    margin-bottom: -1.55rem;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-brand-lockup__logo {
     /* lg: h-36 */
-    margin-bottom: -0.75rem;
+    margin-bottom: -1.75rem;
   }
 }
 
