@@ -375,9 +375,9 @@ summary::-webkit-details-marker {
  */
 .hero-brand-lockup {
   align-self: flex-start;
-  /* Wider-than-tall frame matches recomposed mark (type-forward) */
-  width: min(52vw, 14rem);
-  height: min(42vw, 11.25rem);
+  /* Ann pick: whole lockup smaller in the hero; type-forward asset */
+  width: min(42vw, 11.25rem);
+  height: min(34vw, 9rem);
   overflow: hidden;
 }
 
@@ -385,33 +385,33 @@ summary::-webkit-details-marker {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
+  object-fit: contain;
+  object-position: left bottom;
   /* White face strokes — light pine drop so edges hold on busy photo highlights */
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
-  /* Pull tagline hard under “hat bar” */
-  margin-bottom: -0.85rem;
+  /* Keep tagline snug under “hat bar” after shrink */
+  margin-bottom: -0.55rem;
 }
 
 @media (min-width: 640px) {
   .hero-brand-lockup {
-    width: 16rem;
-    height: 12.75rem;
+    width: 12.75rem;
+    height: 10.25rem;
   }
 
   .hero-brand-lockup__logo {
-    margin-bottom: -1rem;
+    margin-bottom: -0.65rem;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-brand-lockup {
-    width: 18rem;
-    height: 14.25rem;
+    width: 14.25rem;
+    height: 11.5rem;
   }
 
   .hero-brand-lockup__logo {
-    margin-bottom: -1.15rem;
+    margin-bottom: -0.75rem;
   }
 }
 
