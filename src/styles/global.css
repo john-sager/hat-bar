@@ -369,7 +369,7 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand lockup — circular mark beside Cormorant title (mobile-first).
+ * Hero brand lockup — women-only white strokes beside Cormorant title (mobile-first).
  * Tagline keeps Great Vibes only on lowercase “branded”.
  */
 .hero-brand-lockup {
@@ -377,8 +377,8 @@ summary::-webkit-details-marker {
 }
 
 .hero-brand-lockup__logo {
-  /* Soft lift so the white disc reads on busy hero photos */
-  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--brand-pine) 55%, transparent);
+  /* Transparent white line art — light drop so strokes hold on busy photo highlights */
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
 }
 
 .hero-brand-mark {
