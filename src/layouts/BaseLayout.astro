@@ -9,9 +9,15 @@ import { siteConfig } from '../config/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Full-bleed under the floating brand (homepage hero). Interior pages keep top clearance. */
+  overlayBrand?: boolean;
 }
 
-const { title, description = siteConfig.description } = Astro.props;
+const {
+  title,
+  description = siteConfig.description,
+  overlayBrand = false,
+} = Astro.props;
 const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name} — Custom Mobile Hat Bar in Cypress & Houston, TX`;
 ---
 
@@ -47,7 +53,7 @@ const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name
 
     <Header />
 
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class:list={['flex-1', !overlayBrand && 'pt-[4.75rem]']}>
       <slot />
     </main>
 

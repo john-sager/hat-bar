@@ -5,58 +5,44 @@ import { siteConfig } from '../config/site';
 import Icons from './Icons.astro';
 ---
 
-<!-- Social Announcement Strip -->
-<div class="bg-surface-darker text-ink-on-dark">
-  <div class="mx-auto flex max-w-6xl items-center justify-center px-4 py-2 text-center">
-    <a
-      href={siteConfig.social.instagram}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex items-center gap-2 font-ui text-xs tracking-wide text-ink-on-dark-muted transition-colors hover:text-brand-white"
-    >
-      <Icons name="instagram" class="h-3.5 w-3.5 shrink-0 text-brand-terracotta" />
-      <span>Follow {siteConfig.social.handle} for event updates, pop-ups &amp; hat inspiration</span>
-    </a>
-  </div>
-</div>
+<!--
+  Floating chrome (site-wide) — no header bar / announcement strip / Contact Us.
+  - Top-left brand collapses to logo-only on scroll
+  - Top-right Follow Us → Instagram fades away on scroll
+  Contact lives in the hero (desktop) and MobileStickyBar (mobile).
+  CSS scroll-driven animation only (0 client JS).
+  NOTE: Replace `logoSquare` with a transparent SVG when available.
+-->
+<header class="site-chrome" aria-label="Site">
+  <a
+    href="/"
+    class="site-brand"
+    aria-label={`${siteConfig.name} — Home`}
+  >
+    <span class="site-brand__mark">
+      <Image
+        src={logoSquare}
+        alt=""
+        width={80}
+        height={80}
+        class="h-full w-full object-contain"
+        loading="eager"
+      />
+    </span>
+    <span class="site-brand__text">
+      <span class="site-brand__name">{siteConfig.name}</span>
+      <span class="site-brand__place">Cypress &amp; Houston</span>
+    </span>
+  </a>
 
-<header class="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-    <!-- Brand Mark + Wordmark
-         NOTE: Replace `logoSquare` with a transparent SVG logo file when available. -->
-    <a
-      href="/"
-      class="group flex shrink-0 items-center gap-2.5"
-      aria-label={`${siteConfig.name} — Home`}
-    >
-      <span class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-line bg-surface-logo p-0.5 transition-transform duration-200 group-hover:scale-105">
-        <Image
-          src={logoSquare}
-          alt="Branded Hat Bar logo"
-          width={80}
-          height={80}
-          class="h-full w-full object-contain"
-          loading="eager"
-        />
-      </span>
-      <span class="flex flex-col leading-none">
-        <span class="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-          Branded Hat Bar
-        </span>
-        <span class="font-ui text-[10px] uppercase tracking-[0.2em] text-ink-muted">
-          Cypress &amp; Houston
-        </span>
-      </span>
-    </a>
-
-    <!-- Primary action only (brochure nav lives in the footer) -->
-    <button
-      type="button"
-      popovertarget="contact-dialog"
-      class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-4 py-2.5 font-ui text-xs font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text"
-    >
-      <Icons name="phone" class="h-3.5 w-3.5" />
-      <span>{siteConfig.phone.contactLabel}</span>
-    </button>
-  </div>
+  <a
+    href={siteConfig.social.instagram}
+    class="site-follow"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Follow ${siteConfig.name} on Instagram (${siteConfig.social.handle})`}
+  >
+    <Icons name="instagram" class="site-follow__icon h-3.5 w-3.5 shrink-0" />
+    <span class="site-follow__label">Follow Us</span>
+  </a>
 </header>

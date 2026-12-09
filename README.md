@@ -23,7 +23,7 @@ npm run preview
 
 ### 1. Update the Business Phone Number (`src/config/site.ts`)
 
-All **Contact Us** triggers (hero, page sections, header, footer, Contact page, and mobile sticky bottom bar) open a zero-JS Call / Text popup (`src/components/ContactDialog.astro`) whose `tel:` and `sms:` links pull from a single object in `src/config/site.ts`:
+All **Contact Us** triggers (hero, page sections, footer, Contact page, and mobile sticky bottom bar) open a zero-JS Call / Text popup (`src/components/ContactDialog.astro`) whose `tel:` and `sms:` links pull from a single object in `src/config/site.ts`:
 
 ```ts
 phone: {

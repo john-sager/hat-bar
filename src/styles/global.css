@@ -44,6 +44,179 @@
   }
 }
 
+/*
+ * Floating chrome — no header bar / announcement strip.
+ * Top-left brand collapses to logo-only; top-right Follow Us fades away.
+ * CSS scroll-driven animation only (0 client JS).
+ * Browsers without animation-timeline keep the expanded / visible state.
+ */
+.site-chrome {
+  pointer-events: none;
+}
+
+.site-brand,
+.site-follow {
+  pointer-events: auto;
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-subtle);
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--surface-page) 88%, transparent);
+  color: var(--ink-primary);
+  box-shadow: 0 10px 28px -16px color-mix(in srgb, var(--brand-pine) 42%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+.site-brand:hover,
+.site-follow:hover {
+  border-color: var(--line-strong);
+  background-color: color-mix(in srgb, var(--surface-page) 96%, transparent);
+}
+
+.site-brand {
+  left: max(0.75rem, env(safe-area-inset-left, 0px));
+  max-width: min(16.5rem, calc(100vw - 8.5rem));
+  gap: 0.65rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+}
+
+.site-brand__mark {
+  display: flex;
+  height: 2.35rem;
+  width: 2.35rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--line-subtle);
+  border-radius: 9999px;
+  background-color: var(--surface-logo);
+  padding: 0.1rem;
+}
+
+.site-brand__text {
+  display: flex;
+  min-width: 0;
+  max-width: 12.5rem;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.05;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.site-brand__name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.site-brand__place {
+  margin-top: 0.12rem;
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.site-follow {
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  min-height: 2.95rem;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.site-follow__icon {
+  color: var(--brand-terracotta-deep);
+}
+
+.site-follow:hover .site-follow__icon {
+  color: var(--brand-terracotta-darker);
+}
+
+/*
+ * Use animation longhands only — bundlers can merge `animation` +
+ * `animation-timeline` into an invalid shorthand that browsers drop.
+ */
+@supports (animation-timeline: scroll()) {
+  .site-brand {
+    animation-name: site-brand-compact;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll();
+    animation-range: 0 4.5rem;
+  }
+
+  .site-brand__text {
+    animation-name: site-brand-text-collapse;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll();
+    animation-range: 0 4.5rem;
+  }
+
+  .site-follow {
+    animation-name: site-follow-exit;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll();
+    animation-range: 0 4.5rem;
+  }
+}
+
+@keyframes site-brand-compact {
+  to {
+    gap: 0;
+    padding-right: 0.3rem;
+  }
+}
+
+@keyframes site-brand-text-collapse {
+  to {
+    max-width: 0;
+    opacity: 0;
+    margin: 0;
+  }
+}
+
+@keyframes site-follow-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-0.35rem) scale(0.96);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-brand,
+  .site-brand__text,
+  .site-follow {
+    animation: none !important;
+  }
+}
+
 /* Native HTML <details> helpers (zero client JS) */
 summary {
   list-style: none;
