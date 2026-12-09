@@ -4,8 +4,8 @@ import Icons from './Icons.astro';
 ---
 
 <!--
-  Mobile-only sticky footer prototype: Contact Us (primary) + Follow Us (secondary).
-  Desktop unchanged. Floating top Follow Us remains for comparison.
+  Mobile-only sticky footer: Contact Us (primary) + ghost IG/FB (opens social popover).
+  Desktop social UX unchanged this pass — floating top Follow Us stays on md+.
 -->
 <aside
   aria-label="Quick contact and social"
@@ -22,15 +22,71 @@ import Icons from './Icons.astro';
       <span>{siteConfig.phone.contactLabel}</span>
     </button>
 
-    <a
-      href={siteConfig.social.instagram}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Follow ${siteConfig.name} on Instagram (${siteConfig.social.handle})`}
-      class="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line-strong bg-surface-soft px-3.5 py-2.5 font-ui text-xs font-semibold tracking-wide text-ink-secondary shadow-none transition-colors hover:border-line-strong hover:bg-surface-sand hover:text-ink active:bg-surface-sand"
+    <button
+      type="button"
+      popovertarget="social-dialog"
+      aria-haspopup="dialog"
+      aria-label="Follow us on social media"
+      class="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center gap-0.5 rounded-full border border-line-strong bg-surface/80 text-ink-secondary shadow-none transition-colors hover:border-line-strong hover:bg-surface-sand hover:text-ink active:bg-surface-sand"
     >
-      <Icons name="instagram" class="h-3.5 w-3.5 shrink-0 text-brand-terracotta-deep" />
-      <span>Follow</span>
-    </a>
+      <Icons name="instagram" class="h-3.5 w-3.5 shrink-0" />
+      <Icons name="facebook" class="h-3.5 w-3.5 shrink-0" />
+    </button>
   </div>
 </aside>
+
+<!-- Native Popover API — zero client JS (same pattern as Contact dialog) -->
+<div
+  id="social-dialog"
+  popover="auto"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="social-dialog-title"
+  class="social-popover"
+>
+  <div class="relative p-5 sm:p-6">
+    <button
+      type="button"
+      popovertarget="social-dialog"
+      popovertargetaction="hide"
+      aria-label="Close social links"
+      class="absolute right-3 top-3 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface-soft text-ink-secondary transition-colors hover:border-line-strong hover:bg-surface-sand hover:text-ink"
+    >
+      <Icons name="close" class="h-4 w-4" />
+    </button>
+
+    <p class="font-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
+      {siteConfig.social.handle}
+    </p>
+    <h2
+      id="social-dialog-title"
+      class="mt-1 font-display text-2xl font-semibold text-ink"
+    >
+      Follow Us
+    </h2>
+    <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+      Event updates, pop-ups, and hat inspiration.
+    </p>
+
+    <div class="mt-5 grid gap-2.5">
+      <a
+        href={siteConfig.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-line-strong bg-surface-soft px-5 py-3 font-ui text-sm font-semibold tracking-wide text-ink transition-colors hover:bg-surface-sand"
+      >
+        <Icons name="instagram" class="h-4 w-4 shrink-0 text-brand-terracotta-deep" />
+        <span>Instagram</span>
+      </a>
+      <a
+        href={siteConfig.social.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-line-strong bg-surface-soft px-5 py-3 font-ui text-sm font-semibold tracking-wide text-ink transition-colors hover:bg-surface-sand"
+      >
+        <Icons name="facebook" class="h-4 w-4 shrink-0 text-brand-terracotta-deep" />
+        <span>Facebook</span>
+      </a>
+    </div>
+  </div>
+</div>
