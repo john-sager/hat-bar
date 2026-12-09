@@ -21,6 +21,18 @@ Two faces/hats-only circle variants. Later sub-variants derive from these only.
 | `women-only-circle-overflow.png` (+ `@2x`) | **overflow** — equal small brim clip both sides (former D″) |
 | `women-only-circle-overflow-on-cream.png` (+ `@2x`) | Cream disc of overflow |
 
+
+## Transparent stroke sub-variants (from full / overflow)
+
+No white disc. Same ink geometry as the circle masters; color via alpha.
+
+| File | Notes |
+|---|---|
+| `women-only-full-dark.png` (+ `@2x`) | full, dark strokes `#121212`, transparent bg |
+| `women-only-full-white.png` (+ `@2x`) | full, white strokes, transparent bg |
+| `women-only-overflow-dark.png` (+ `@2x`) | overflow, dark strokes, transparent bg |
+| `women-only-overflow-white.png` (+ `@2x`) | overflow, white strokes, transparent bg |
+
 ## Extraction masters (optional)
 
 | File | Notes |
