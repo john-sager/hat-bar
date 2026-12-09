@@ -370,15 +370,37 @@ summary::-webkit-details-marker {
  */
 /*
  * Hero brand lockup — women-only white strokes beside Cormorant title (mobile-first).
- * Tagline keeps Great Vibes only on lowercase “branded”.
+ * Mark is ~2× prior size; negative block margins keep the title-row height so the
+ * logo can overflow into the photo / tagline while John tunes alignment.
  */
 .hero-brand-lockup {
   align-self: flex-start;
+  overflow: visible;
 }
 
 .hero-brand-lockup__logo {
   /* Transparent white line art — light drop so strokes hold on busy photo highlights */
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
+  /* Cancel vertical growth from 2× size (h-28 vs prior h-14 → ±1.75rem) */
+  margin-block: -1.75rem;
+  /* Tuck into square PNG padding so title sits flush against the strokes */
+  margin-inline-end: -0.65rem;
+}
+
+@media (min-width: 640px) {
+  .hero-brand-lockup__logo {
+    /* sm: h-32 vs prior h-16 */
+    margin-block: -2rem;
+    margin-inline-end: -0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-brand-lockup__logo {
+    /* lg: h-36 vs prior 4.5rem */
+    margin-block: -2.25rem;
+    margin-inline-end: -0.85rem;
+  }
 }
 
 .hero-brand-mark {
