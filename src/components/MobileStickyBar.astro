@@ -5,8 +5,9 @@ import Icons from './Icons.astro';
 
 <!--
   Mobile-only sticky footer:
-  Left cluster — small non-clickable circular logo + Contact Us
-  Right — bare IG/FB (space-between). Floating brand chip is desktop-only.
+  Left — Contact Us; Right — bare IG/FB (space-between).
+  Circular logo lives beside the hero title (not in footer chrome).
+  Floating brand chip remains desktop-only in Header.
 -->
 <aside
   aria-label="Quick contact and social"
@@ -14,18 +15,7 @@ import Icons from './Icons.astro';
   style="padding-bottom: env(safe-area-inset-bottom, 0px);"
 >
   <div class="mx-auto flex max-w-lg items-center justify-between gap-3 px-4 py-2.5">
-    <div class="flex min-w-0 flex-1 items-center gap-2.5">
-      <img
-        src="/images/brand/logo-circle.png"
-        srcset="/images/brand/logo-circle.png 1x, /images/brand/logo-circle@2x.png 2x"
-        width="40"
-        height="40"
-        alt=""
-        aria-hidden="true"
-        class="h-10 w-10 shrink-0 rounded-full object-contain"
-        loading="eager"
-        decoding="async"
-      />
+    <div class="flex min-w-0 flex-1 items-center">
       <button
         type="button"
         popovertarget="contact-dialog"
