@@ -1,38 +1,31 @@
 # Brand mark assets
 
-## Current (wired in site chrome)
-
-Circular logo from Ann’s arched BRANDED hat bar mark. **Transparent** outside the white disc — no gray square padding.
+## Live (wired in site chrome)
 
 | File | Use |
 |---|---|
-| `logo-circle.png` | Primary 256×256 transparent circle (header / UI) |
-| `logo-circle@2x.png` | 512×512 retina companion (`srcset` 2x) |
+| `logo-circle.png` | Primary 256×256 transparent circle (header / UI) — **includes BRANDED / hat bar text** |
+| `logo-circle@2x.png` | 512×512 retina companion |
 | `logo-circle-on-cream.png` | Optional cream-backed circle for busy photo backgrounds |
 
 Favicons live in `public/`: `favicon.ico`, `favicon-32.png`, `favicon-16.png`, `favicon.png` (32), `apple-touch-icon.png` (cream 180).
 
-## Women-only variants (review / swap candidates)
+## Canonical women-only circle marks (not wired yet)
 
-Extracted from the same source mark (crop + mask, not redrawn). Lettering removed. See Library board under `media/demos/logo-variants/` for side-by-side mocks.
+Two faces/hats-only circle variants. Later sub-variants derive from these only.
 
 | File | Notes |
 |---|---|
-| `women-only-circle-tight-faces-d2.png` (+ `@2x`) | **D″** — from D′, left + slight downscale, equal small brim clip |
-| `women-only-circle-d-double-prime.png` (+ `@2x`) | Alias of D″ |
-| `women-only-circle-tight-faces-d2-on-cream.png` (+ `@2x`) | Cream disc of D″ |
-| `women-only-circle-tight-faces-e-nudge-noclip.png` (+ `@2x`) | **E** — from original D, slight right+down, no scale, no clip |
-| `women-only-circle-e-nudge-noclip.png` (+ `@2x`) | Alias of E |
-| `women-only-circle-tight-faces-e-nudge-noclip-on-cream.png` (+ `@2x`) | Cream disc of E |
-| `women-only-circle-tight-faces-nudge-large.png` (+ `@2x`) | **D′** — nudged down/right, scaled larger |
-| `women-only-circle-d-refined.png` (+ `@2x`) | Alias of D′ |
-| `women-only-circle-tight-faces-nudge-large-on-cream.png` (+ `@2x`) | Cream disc of D′ |
-| `women-only-circle-optical-large.png` (+ `@2x`) | Earlier optical-large candidate (centered) |
-| `women-only-circle-optical-large-on-cream.png` (+ `@2x`) | Cream disc of optical-large |
-| `women-only-circle-tight-faces.png` (+ `@2x`) | Original D tight crop (left brim tighter to edge) |
-| `women-only-circle-balanced.png` (+ `@2x`) | Mid scale with more margin |
-| `women-only-circle-empty-lower.png` (+ `@2x`) | Original art placement; empty lower where text was |
+| `women-only-circle-full.png` (+ `@2x`) | **full** — women-only, no brim clip (former E) |
+| `women-only-circle-full-on-cream.png` (+ `@2x`) | Cream disc `#FAF6EF` of full |
+| `women-only-circle-overflow.png` (+ `@2x`) | **overflow** — equal small brim clip both sides (former D″) |
+| `women-only-circle-overflow-on-cream.png` (+ `@2x`) | Cream disc of overflow |
+
+## Extraction masters (optional)
+
+| File | Notes |
+|---|---|
 | `women-only-transparent.png` / `-512` / `-256` / `-hires` | Line art only, no disc |
 | `women-only-mark.svg` / `women-only-mark-tight.svg` | Traced SVG from cleaned bitmap |
 
-Site components still point at `logo-circle.png` until a variant is chosen.
+Site components still point at `logo-circle.png` until a women-only variant is chosen.
