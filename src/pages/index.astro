@@ -148,11 +148,10 @@ const heroSlides = [
           variant="onDark"
           showEmail={false}
           showNumber={false}
-          showSocial
           smsMessage="Hi Ann & Nicole! I'd love to check availability for Branded Hat Bar."
         />
-        <!-- Subtle progress dots (decorative; CSS-synced to the slideshow) -->
-        <div class="hero-slideshow__dots mt-8 flex items-center gap-2" aria-hidden="true">
+        <!-- Progress dots — bottom-right on mobile; left-aligned with copy on md+ -->
+        <div class="hero-slideshow__dots mt-8 flex items-center justify-end gap-2 md:justify-start" aria-hidden="true">
           {heroSlides.map((_, index) => (
             <span class:list={['hero-slideshow__dot', index === 0 && 'hero-slideshow__dot--primary']}></span>
           ))}
