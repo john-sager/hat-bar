@@ -341,11 +341,11 @@ summary::-webkit-details-marker {
 /* Mobile sticky bare social icons — no chrome until hover */
 .sticky-social {
   display: inline-flex;
-  min-height: 48px;
-  /* Vertical pad for tap height; no horizontal pad so parent gaps = visible glyph gaps */
+  /* Tall tap target; no min-width/pad so parent gap (~8px) = glyph gap */
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 0;
+  padding: 0;
   border-radius: 9999px;
   border: 1px solid transparent;
   background-color: transparent;

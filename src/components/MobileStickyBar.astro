@@ -4,26 +4,26 @@ import Icons from './Icons.astro';
 ---
 
 <!--
-  Mobile-only sticky footer: Contact Us (primary, ~62% width) + bare IG / FB.
-  Spacing: ~12px before icon pair, ~8px between icons. Shared vertical align.
-  No button chrome by default; subtle hover only. Desktop social unchanged.
+  Mobile-only sticky footer: Contact Us left (flex fill) + IG/FB flush right.
+  justify-between; larger glyphs with minimal hit padding; ~8px between icons.
+  Bare brand colors; no default chrome. Desktop social unchanged.
 -->
 <aside
   aria-label="Quick contact and social"
   class="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-surface/95 backdrop-blur-md shadow-[var(--shadow-bar)] md:hidden"
   style="padding-bottom: env(safe-area-inset-bottom, 0px);"
 >
-  <div class="mx-auto flex max-w-lg items-center gap-3 px-4 py-2.5">
+  <div class="mx-auto flex max-w-lg items-center justify-between gap-3 px-4 py-2.5">
     <button
       type="button"
       popovertarget="contact-dialog"
-      class="inline-flex min-h-[48px] w-[62%] max-w-[65%] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-4 py-2.5 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text active:bg-cta-contact-hover active:text-cta-contact-hover-text"
+      class="inline-flex min-h-[48px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-4 py-2.5 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text active:bg-cta-contact-hover active:text-cta-contact-hover-text"
     >
       <Icons name="phone" class="h-4 w-4 shrink-0" />
       <span>{siteConfig.phone.contactLabel}</span>
     </button>
 
-    <div class="flex min-h-[48px] shrink-0 items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
       <a
         href={siteConfig.social.instagram}
         target="_blank"
@@ -32,7 +32,7 @@ import Icons from './Icons.astro';
         class="sticky-social"
       >
         <!-- Filled Instagram glyph with brand gradient -->
-        <svg class="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="sticky-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#f09433"></stop>
@@ -57,7 +57,7 @@ import Icons from './Icons.astro';
         class="sticky-social"
       >
         <!-- Filled Facebook glyph in official blue -->
-        <svg class="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
           <path
             fill="#1877F2"
             d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.17 2.09 15.92 2 14.6 2 11.6 2 9.5 3.79 9.5 7.15V9.5H7v4h2.5V22h4.5v-8.5z"
