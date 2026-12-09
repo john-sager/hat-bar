@@ -63,33 +63,62 @@ const howItWorks = [
     copy: 'Watch us fire up the tools for initials, western motifs, or a signature burned finish.',
   },
 ] as const;
+
+/** Hero slideshow — CSS-only soft crossfade (~5s/slide, ~1.2s dissolve). Decorative; order intentional. */
+const heroSlides = [
+  {
+    src: '/images/home/hero-party-branding.jpg',
+    width: 1024,
+    height: 682,
+  },
+  {
+    src: '/images/home/hero-current-ribbon-table.webp',
+    width: 2106,
+    height: 1579,
+  },
+  {
+    src: '/images/home/vineyard-hat-post.jpg',
+    width: 768,
+    height: 1024,
+  },
+] as const;
 ---
 
 <BaseLayout
   description="Branded Hat Bar is a mobile custom hat bar for celebrations in Cypress & Greater Houston, TX — private parties, pop-ups, online hat builds, and transparent custom hat pricing."
 >
-  <!-- 1. FULL-BLEED HERO -->
+  <!-- 1. FULL-BLEED HERO (CSS-only soft crossfade; 0 client JS) -->
   <section class="relative isolate min-h-[88svh] overflow-hidden bg-brand-pine text-ink-on-dark">
-    <img
-      src="/images/home/hero-party-branding.jpg"
-      alt="Guests gathered at a Branded Hat Bar party while a custom hat is branded live"
-      width={1600}
-      height={1067}
-      class="absolute inset-0 h-full w-full object-cover"
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-    <div
-      class="absolute inset-0 bg-gradient-to-t from-brand-pine/90 via-brand-pine/55 to-brand-pine/25"
-      aria-hidden="true"
-    ></div>
-    <div
-      class="absolute inset-0 bg-gradient-to-r from-brand-pine/50 via-transparent to-transparent"
-      aria-hidden="true"
-    ></div>
+    <div class="hero-slideshow absolute inset-0" aria-hidden="true">
+      {heroSlides.map((slide, index) => (
+        <img
+          src={slide.src}
+          alt=""
+          width={slide.width}
+          height={slide.height}
+          class:list={[
+            'hero-slideshow__slide absolute inset-0 h-full w-full object-cover',
+            index === 0 && 'hero-slideshow__slide--primary',
+          ]}
+          loading="eager"
+          fetchpriority={index === 0 ? 'high' : 'low'}
+          decoding="async"
+        />
+      ))}
+    </div>
 
-    <div class="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:px-6 sm:pb-16 lg:pb-20">
+    <!-- Deepened overlays so headline + Contact Us stay readable across all slides -->
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-brand-pine/92 via-brand-pine/60 to-brand-pine/35"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-brand-pine/55 via-brand-pine/20 to-transparent"
+      aria-hidden="true"
+    ></div>
+    <div class="absolute inset-0 bg-brand-pine/15" aria-hidden="true"></div>
+
+    <div class="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-28 sm:px-6 sm:pb-16 lg:pb-20">
       <p class="font-display text-3xl font-semibold tracking-tight text-brand-white sm:text-4xl lg:text-5xl">
         {siteConfig.name}
       </p>
@@ -105,6 +134,13 @@ const howItWorks = [
           showEmail={false}
           smsMessage="Hi Ann & Nicole! I'd love to check availability for Branded Hat Bar."
         />
+      </div>
+
+      <!-- Subtle progress dots (decorative; CSS-synced to the slideshow) -->
+      <div class="hero-slideshow__dots mt-8 flex items-center gap-2" aria-hidden="true">
+        {heroSlides.map((_, index) => (
+          <span class:list={['hero-slideshow__dot', index === 0 && 'hero-slideshow__dot--primary']}></span>
+        ))}
       </div>
     </div>
   </section>
