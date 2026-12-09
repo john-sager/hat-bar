@@ -370,8 +370,8 @@ summary::-webkit-details-marker {
  */
 /*
  * Hero brand lockup — women-only white strokes stacked above Cormorant title
- * (mobile-first). Mark sits left-justified with a 0.25rem gap (Tailwind gap-1);
- * no side-tuck / translate — vertical stack only.
+ * (mobile-first). Left-justified column; flex gap is 0 and a negative
+ * margin-bottom eats the PNG’s ~11% transparent pad so art↔type sits ~2–4px.
  */
 .hero-brand-lockup {
   align-self: flex-start;
@@ -382,6 +382,22 @@ summary::-webkit-details-marker {
   display: block;
   /* Transparent white line art — light drop so strokes hold on busy photo highlights */
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
+  /* h-28 (7rem): ~0.76rem transparent pad → leave ~3px optical gap */
+  margin-bottom: -0.55rem;
+}
+
+@media (min-width: 640px) {
+  .hero-brand-lockup__logo {
+    /* sm: h-32 */
+    margin-bottom: -0.65rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-brand-lockup__logo {
+    /* lg: h-36 */
+    margin-bottom: -0.75rem;
+  }
 }
 
 .hero-brand-mark {
