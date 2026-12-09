@@ -111,10 +111,11 @@
   --color-cta-text-hover: var(--cta-text-hover);
   --color-cta-text-text: var(--cta-text-text);
 
-  /* Typography — Free Google Font pairings echoing IvyMode + Athelas */
+  /* Typography — Free Google Font pairings echoing IvyMode + Athelas + Great Vibes script */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Lora', Georgia, 'Times New Roman', serif;
   --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-script: 'Great Vibes', 'Segoe Script', 'Apple Chancery', cursive;
 
   /* Editorial Radii & Spacing */
   --radius-card: 1.25rem;

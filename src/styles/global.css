@@ -369,8 +369,8 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand mark — creamy terracotta + tight tracking.
- * Feather underline removed; type flourish deferred pending John.
+ * Hero brand mark — option 4 mixed lockup:
+ * upright Cormorant “Branded” / “Bar” + Great Vibes “Hat” only.
  */
 .hero-brand-mark {
   display: inline-block;
@@ -379,6 +379,20 @@ summary::-webkit-details-marker {
   color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
   letter-spacing: -0.035em;
   line-height: 1.05;
+}
+
+.hero-brand-mark__script {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  /* Script reads smaller at the same px — bump size & ease tracking */
+  font-size: 1.28em;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  padding-inline: 0.14em 0.18em;
+  vertical-align: baseline;
+  transform: translateY(0.04em);
 }
 
 /* Mobile full-bleed hero height — svh fallback, dvh when supported */
