@@ -134,17 +134,32 @@ const heroSlides = [
       Desktop: whole stack bottom-anchored (md:justify-end).
     -->
     <div class="hero-viewport relative mx-auto flex max-w-6xl flex-col justify-start px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-[max(0.5rem,env(safe-area-inset-top,0px))] sm:px-6 sm:pb-16 md:justify-end md:pt-12 lg:pb-20">
-      <!-- Shared original lockup (women + lettering) — source face:type ratio; CSS scales whole mark -->
-      <div class="hero-brand-lockup">
+      <!--
+        Mobile: raster wordmark only (BRANDED / hat bar extract, no drawing).
+        sm+: full logo with women + lettering at source face:type ratio.
+      -->
+      <div class="hero-brand-lockup" role="img" aria-label="Branded Hat Bar">
+        <img
+          src="/images/brand/logo-wordmark-transparent.png"
+          srcset="/images/brand/logo-wordmark-transparent.png 1x, /images/brand/logo-wordmark-transparent@2x.png 2x"
+          alt=""
+          width="640"
+          height="278"
+          class="hero-brand-lockup__wordmark"
+          loading="eager"
+          decoding="async"
+          aria-hidden="true"
+        />
         <img
           src="/images/brand/logo-circle-transparent.png"
           srcset="/images/brand/logo-circle-transparent.png 1x, /images/brand/logo-circle-transparent@2x.png 2x"
-          alt="Branded Hat Bar"
+          alt=""
           width="512"
           height="533"
           class="hero-brand-lockup__logo"
           loading="eager"
           decoding="async"
+          aria-hidden="true"
         />
       </div>
       <h1 class="hero-tagline max-w-2xl font-display text-4xl font-semibold tracking-tight text-brand-white sm:text-5xl lg:text-[3.35rem]">
