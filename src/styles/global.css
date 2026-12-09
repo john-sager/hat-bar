@@ -372,12 +372,17 @@ summary::-webkit-details-marker {
  * Hero brand lockup — split women flanking Cormorant title (mobile-first).
  * Left + right marks are equal size; negative block margins keep title-row height
  * so faces/brims can overflow the photo / tagline like the single left lockup.
+ * Horizontal: each mark sits on the outer edge of its square (face out); CSS
+ * eats the empty title-facing side so ink meets the letters. Whole lockup
+ * pulls left so the left woman nearly overflows the hero-viewport padding.
  */
 .hero-brand-lockup {
   align-self: flex-start;
   overflow: visible;
   /* Title paints above overlapping mark strokes */
   isolation: isolate;
+  /* Past hero-viewport px-4 so leftmost ink clearly enters the gutter */
+  margin-inline-start: -0.75rem;
 }
 
 .hero-brand-lockup__logo {
@@ -394,13 +399,13 @@ summary::-webkit-details-marker {
 }
 
 .hero-brand-lockup__logo--left {
-  /* Tuck into PNG padding so right brim can meet the “B”, face clears a few px */
-  margin-inline-end: -0.55rem;
+  /* Eat empty title-side pad (~2.3rem at h-20) + nest backs under “B” */
+  margin-inline-end: -3.1rem;
 }
 
 .hero-brand-lockup__logo--right {
-  /* Mirror tuck into the end of “Bar” */
-  margin-inline-start: -0.55rem;
+  /* Eat empty title-side pad + nest backs under end of “Bar” */
+  margin-inline-start: -3.1rem;
 }
 
 .hero-brand-lockup .hero-brand-mark {
@@ -409,6 +414,11 @@ summary::-webkit-details-marker {
 }
 
 @media (min-width: 640px) {
+  .hero-brand-lockup {
+    /* Past hero-viewport sm:px-6 so leftmost ink clearly enters the gutter */
+    margin-inline-start: -1rem;
+  }
+
   .hero-brand-lockup__logo {
     /* sm: h-24 */
     margin-block: -1.5rem;
@@ -416,11 +426,11 @@ summary::-webkit-details-marker {
   }
 
   .hero-brand-lockup__logo--left {
-    margin-inline-end: -0.65rem;
+    margin-inline-end: -3.7rem;
   }
 
   .hero-brand-lockup__logo--right {
-    margin-inline-start: -0.65rem;
+    margin-inline-start: -3.7rem;
   }
 }
 
@@ -432,11 +442,11 @@ summary::-webkit-details-marker {
   }
 
   .hero-brand-lockup__logo--left {
-    margin-inline-end: -0.8rem;
+    margin-inline-end: -4.3rem;
   }
 
   .hero-brand-lockup__logo--right {
-    margin-inline-start: -0.8rem;
+    margin-inline-start: -4.3rem;
   }
 }
 
