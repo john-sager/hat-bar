@@ -133,24 +133,21 @@ const heroSlides = [
       CTA+dots sit at bottom via mt-auto so mid-frame subjects stay clear.
       Desktop: whole stack bottom-anchored (md:justify-end).
     -->
-    <div class="hero-viewport relative mx-auto flex max-w-6xl flex-col justify-start px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-[max(1.25rem,env(safe-area-inset-top,0px))] sm:px-6 sm:pb-16 md:justify-end md:pt-20 lg:pb-20">
-      <!-- Brand mark beside hero title — oversized white strokes; row height stays on the title -->
-      <div class="hero-brand-lockup flex max-w-full items-center gap-0">
+    <div class="hero-viewport relative mx-auto flex max-w-6xl flex-col justify-start px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-[max(0.75rem,env(safe-area-inset-top,0px))] sm:px-6 sm:pb-16 md:justify-end md:pt-16 lg:pb-20">
+      <!-- Original circular lockup (ink + terracotta wordmark) — brand name lives in the logo -->
+      <div class="hero-brand-lockup">
         <img
-          src="/images/brand/women-only-full-white.png"
-          srcset="/images/brand/women-only-full-white.png 1x, /images/brand/women-only-full-white@2x.png 2x"
-          alt=""
-          width="224"
-          height="224"
-          class="hero-brand-lockup__logo h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32 lg:h-36 lg:w-36"
+          src="/images/brand/logo-circle-transparent.png"
+          srcset="/images/brand/logo-circle-transparent.png 1x, /images/brand/logo-circle-transparent@2x.png 2x"
+          alt="Branded Hat Bar"
+          width="487"
+          height="512"
+          class="hero-brand-lockup__logo"
           loading="eager"
           decoding="async"
         />
-        <p class="hero-brand-mark font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
-          Branded Hat Bar
-        </p>
       </div>
-      <h1 class="hero-tagline mt-3 max-w-2xl font-display text-4xl font-semibold tracking-tight text-brand-white sm:text-5xl lg:text-[3.35rem]">
+      <h1 class="hero-tagline max-w-2xl font-display text-4xl font-semibold tracking-tight text-brand-white sm:text-5xl lg:text-[3.35rem]">
         <span>Your story, </span><span class="hero-script hero-tagline__branded">branded</span><span class="hero-tagline__period">.</span>
       </h1>
       <p class="mt-4 max-w-lg text-base leading-relaxed text-ink-on-dark-muted sm:text-lg">
