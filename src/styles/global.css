@@ -153,13 +153,13 @@ summary::-webkit-details-marker {
 
 /*
  * Hero slideshow — CSS-only soft crossfade (0 client JS).
- * 3 slides × ~7s = 21s loop. Crossfade ~1.6s for a quiet, brand-fit dissolve.
+ * 3 slides × ~7s = 21s loop. Dissolves overlap ~1.6s so frames never dip to flat pine.
  * prefers-reduced-motion: first slide only, no animation.
  */
 .hero-slideshow__slide {
   opacity: 0;
   will-change: opacity;
-  animation: hero-slideshow-crossfade 21s ease-in-out infinite;
+  animation: hero-slideshow-crossfade 21s linear infinite;
 }
 
 .hero-slideshow__slide:nth-child(1) {
@@ -176,7 +176,10 @@ summary::-webkit-details-marker {
   animation-delay: 14s;
 }
 
-/* Soft dissolve: ~1.6s in/out of a 21s cycle (~7.6%). Hold fills the rest of each 7s slot. */
+/*
+ * Soft overlapping dissolve (~1.6s ≈ 7.6% of 21s).
+ * Fade-out starts at the next slide’s delay (33.333%) so both opacities blend.
+ */
 @keyframes hero-slideshow-crossfade {
   0% {
     opacity: 0;
@@ -184,10 +187,10 @@ summary::-webkit-details-marker {
   7.6% {
     opacity: 1;
   }
-  25.7% {
+  33.333% {
     opacity: 1;
   }
-  33.333% {
+  40.95% {
     opacity: 0;
   }
   100% {
@@ -195,15 +198,15 @@ summary::-webkit-details-marker {
   }
 }
 
-/* Primary slide starts visible (no blank first paint) and soft-returns as slide 3 fades out. */
+/* Primary starts opaque (no blank first paint) and soft-returns under slide 3’s fade-out. */
 @keyframes hero-slideshow-crossfade-primary {
   0% {
     opacity: 1;
   }
-  25.7% {
+  33.333% {
     opacity: 1;
   }
-  33.333% {
+  40.95% {
     opacity: 0;
   }
   92.4% {
@@ -220,7 +223,7 @@ summary::-webkit-details-marker {
   height: 0.375rem;
   border-radius: 9999px;
   background-color: color-mix(in srgb, var(--brand-white) 38%, transparent);
-  animation: hero-slideshow-dot 21s ease-in-out infinite;
+  animation: hero-slideshow-dot 21s linear infinite;
 }
 
 .hero-slideshow__dot:nth-child(1) {
@@ -239,10 +242,10 @@ summary::-webkit-details-marker {
 
 @keyframes hero-slideshow-dot {
   0%,
-  33.332% {
+  33.333% {
     background-color: color-mix(in srgb, var(--brand-white) 88%, transparent);
   }
-  33.333%,
+  40.95%,
   100% {
     background-color: color-mix(in srgb, var(--brand-white) 38%, transparent);
   }
@@ -250,10 +253,10 @@ summary::-webkit-details-marker {
 
 @keyframes hero-slideshow-dot-primary {
   0%,
-  33.332% {
+  33.333% {
     background-color: color-mix(in srgb, var(--brand-white) 88%, transparent);
   }
-  33.333%,
+  40.95%,
   92.4% {
     background-color: color-mix(in srgb, var(--brand-white) 38%, transparent);
   }
