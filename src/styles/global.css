@@ -369,12 +369,9 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand lockup — split women flanking Cormorant title (mobile-first).
- * Left + right marks are equal size; negative block margins keep title-row height
- * so faces/brims can overflow the photo / tagline like the single left lockup.
- * Horizontal: each mark sits on the outer edge of its square (face out); CSS
- * eats the empty title-facing side so ink meets the letters. Whole lockup
- * pulls left so the left woman nearly overflows the hero-viewport padding.
+ * Hero brand lockup — split women flanking stacked title (mobile-first):
+ * Cormorant “Branded” over Great Vibes “hat bar”, almost no vertical gap.
+ * Marks equal size; light letter nest; lockup pulled left into the gutter.
  */
 .hero-brand-lockup {
   align-self: flex-start;
@@ -399,13 +396,12 @@ summary::-webkit-details-marker {
 }
 
 .hero-brand-lockup__logo--left {
-  /* Eat empty title-side pad (~2.3rem at h-20) + nest backs under “B” */
-  margin-inline-end: -3.1rem;
+  /* Eat empty title-side pad; light nest toward letters (less than prior pass) */
+  margin-inline-end: -2.55rem;
 }
 
 .hero-brand-lockup__logo--right {
-  /* Eat empty title-side pad + nest backs under end of “Bar” */
-  margin-inline-start: -3.1rem;
+  margin-inline-start: -2.55rem;
 }
 
 .hero-brand-lockup .hero-brand-mark {
@@ -426,11 +422,11 @@ summary::-webkit-details-marker {
   }
 
   .hero-brand-lockup__logo--left {
-    margin-inline-end: -3.7rem;
+    margin-inline-end: -3.05rem;
   }
 
   .hero-brand-lockup__logo--right {
-    margin-inline-start: -3.7rem;
+    margin-inline-start: -3.05rem;
   }
 }
 
@@ -442,29 +438,69 @@ summary::-webkit-details-marker {
   }
 
   .hero-brand-lockup__logo--left {
-    margin-inline-end: -4.3rem;
+    margin-inline-end: -3.55rem;
   }
 
   .hero-brand-lockup__logo--right {
-    margin-inline-start: -4.3rem;
+    margin-inline-start: -3.55rem;
   }
 }
 
 .hero-brand-mark {
-  /* Same Great Vibes flourish as tagline “branded.” */
-  display: inline-block;
+  /* Stacked like the circle logo: Cormorant “Branded” over Great Vibes “hat bar” */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-width: 0;
   max-width: 100%;
+  gap: 0;
+  line-height: 1;
+  color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-brand-mark__branded {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.875rem; /* text-3xl */
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-transform: none;
+}
+
+.hero-brand-mark__hatbar {
   font-family: var(--font-script);
   font-weight: 400;
   font-style: normal;
   font-synthesis: none;
-  text-transform: none;
-  color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
+  font-size: 1.85rem;
   letter-spacing: -0.01em;
-  line-height: 1;
-  padding-inline: 0.02em 0.03em;
-  -webkit-font-smoothing: antialiased;
+  line-height: 0.75;
+  /* Almost no air under “Branded” — pull script up into the serif descent */
+  margin-block-start: -0.28em;
+  padding-inline: 0.02em 0.04em;
+}
+
+@media (min-width: 640px) {
+  .hero-brand-mark__branded {
+    font-size: 2.25rem; /* text-4xl */
+  }
+
+  .hero-brand-mark__hatbar {
+    font-size: 2.15rem;
+    margin-block-start: -0.3em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-brand-mark__branded {
+    font-size: 3rem; /* text-5xl */
+  }
+
+  .hero-brand-mark__hatbar {
+    font-size: 2.75rem;
+    margin-block-start: -0.32em;
+  }
 }
 
 /* Tagline accent — lowercase “branded” only */
