@@ -386,7 +386,7 @@ summary::-webkit-details-marker {
   line-height: 1.05;
 }
 
-/* Shared Great Vibes accent — “Hat” + tagline “branded” only */
+/* Shared Great Vibes accent — mark “Hat” + tagline “Branded” only */
 .hero-script {
   display: inline-block;
   font-family: var(--font-script);
@@ -413,13 +413,14 @@ summary::-webkit-details-marker {
 }
 
 .hero-tagline__branded {
-  /* Only lowercase “branded” — creamy terracotta Great Vibes */
+  /* Capital “Branded” — creamy terracotta Great Vibes */
   color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
-  font-size: 1.18em;
-  letter-spacing: -0.01em;
+  font-size: 1.12em;
+  letter-spacing: -0.02em;
   padding-inline: 0.02em 0.03em;
   margin-inline: 0;
-  transform: translateY(0.03em);
+  transform: scaleX(0.94) translateY(0.03em);
+  transform-origin: 50% 60%;
 }
 
 .hero-tagline__period {
