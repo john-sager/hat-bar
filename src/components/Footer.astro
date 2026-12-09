@@ -12,29 +12,15 @@ const year = new Date().getFullYear();
 <footer class="mt-auto bg-surface-darker text-ink-on-dark">
   <div class="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:py-16">
     <div class="grid gap-10 md:grid-cols-12">
-      <!-- Brand Column -->
+      <!-- Brand Column (wordmark only — circular logo lives in the hero) -->
       <div class="md:col-span-5">
-        <div class="flex items-center gap-3.5">
-          <div class="h-14 w-14 shrink-0 overflow-hidden rounded-full">
-            <img
-              src="/images/brand/logo-circle.png"
-              srcset="/images/brand/logo-circle.png 1x, /images/brand/logo-circle@2x.png 2x"
-              alt="Branded Hat Bar logo"
-              width="112"
-              height="112"
-              class="h-full w-full object-contain"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div>
-            <p class="font-display text-2xl font-semibold tracking-tight text-brand-white">
-              BRANDED HAT BAR
-            </p>
-            <p class="font-ui text-xs uppercase tracking-[0.18em] text-brand-terracotta">
-              {siteConfig.location.shortArea}
-            </p>
-          </div>
+        <div>
+          <p class="font-display text-2xl font-semibold tracking-tight text-brand-white">
+            BRANDED HAT BAR
+          </p>
+          <p class="font-ui text-xs uppercase tracking-[0.18em] text-brand-terracotta">
+            {siteConfig.location.shortArea}
+          </p>
         </div>
 
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-on-dark-muted">

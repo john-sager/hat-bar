@@ -83,7 +83,7 @@
 }
 
 .site-brand {
-  /* Mobile: brand mark lives in sticky footer; floating chip is desktop-only */
+  /* Mobile: circular logo lives in the hero; floating chip is desktop-only */
   left: max(0.75rem, env(safe-area-inset-left, 0px));
   display: none;
   max-width: min(16.5rem, calc(100vw - 1.5rem));
@@ -369,12 +369,21 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand mark — full Cormorant lockup, title case (not all-caps).
+ * Hero brand lockup — circular mark beside Cormorant title (mobile-first).
  * Tagline keeps Great Vibes only on lowercase “branded”.
  */
+.hero-brand-lockup {
+  align-self: flex-start;
+}
+
+.hero-brand-lockup__logo {
+  /* Soft lift so the white disc reads on busy hero photos */
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--brand-pine) 55%, transparent);
+}
+
 .hero-brand-mark {
   display: inline-block;
-  align-self: flex-start;
+  min-width: 0;
   max-width: 100%;
   font-family: var(--font-display);
   text-transform: none;
