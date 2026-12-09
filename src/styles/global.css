@@ -392,10 +392,10 @@ summary::-webkit-details-marker {
  * product sits in the mid band between top copy and bottom CTA.
  */
 @media (max-width: 767px) {
-  /* Mild zoom — keep Ann + Nicole + hats/customers in frame */
+  /* Slight zoom-out vs prior 1.06; origin keeps founders + work band */
   .hero-slideshow__slide.hero-slide-focus--nicole {
-    transform: scale(1.06);
-    transform-origin: 58% 42%;
+    transform: scale(1.02);
+    transform-origin: 55% 52%;
   }
 
   .hero-slideshow__slide.hero-slide-focus--ribbon {
