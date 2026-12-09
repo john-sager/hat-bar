@@ -1,6 +1,6 @@
 # Branded Hat Bar
 
-Mobile-first brochure website for **Branded Hat Bar** (Cypress & Greater Houston, TX), built with **Astro** and **Tailwind CSS v4** — shipping **0 KB of client-side JavaScript** and optimized responsive images via `astro:assets`.
+Mobile-first brochure website for **Branded Hat Bar** (Cypress & Greater Houston, TX), built with **Astro** and **Tailwind CSS v4** — shipping **0 KB of client-side JavaScript** and a photo-first homepage.
 
 ## Local Development
 
@@ -14,6 +14,7 @@ Open `http://localhost:4321` in your browser.
 ### Production Build & Preview
 
 ```bash
+npm install
 npm run build
 npm run preview
 ```
@@ -36,31 +37,24 @@ phone: {
 },
 ```
 
-Email (`brandedhatbar@gmail.com`), social links (`@brandedhatbar`), navigation items, pricing tiers, founder bios, and FAQs are also centralized in `src/config/site.ts`.
+Email (`brandedhatbar@gmail.com`), social links (`@brandedhatbar`), footer navigation, pricing tiers, founder bios, and FAQs are also centralized in `src/config/site.ts`.
 
 ### 2. Swap the Color Palette or Fonts (`src/styles/theme.css`)
 
-All colors, semantic tokens, typography, and radii live in **`src/styles/theme.css`** and are wired into Tailwind via `@theme`. Update the Brand Core Palette hex values at the top of `src/styles/theme.css` to re-theme the entire site in one edit:
+All colors, semantic tokens, typography, and radii live in **`src/styles/theme.css`** and are wired into Tailwind via `@theme`. Update the Brand Core Palette hex values at the top of `src/styles/theme.css` to re-theme the entire site in one edit.
 
-- `--brand-white` (`#ffffff`)
-- `--brand-ivory` (`#f8f6f2`)
-- `--brand-logo-canvas` (`#f0efed`)
-- `--brand-sand` (`#dcd9d0`)
-- `--brand-terracotta` (`#d4967d`)
-- `--brand-sage` (`#495a58`)
-- `--brand-pine` (`#3f4a49`)
+### 3. Photos & Future Asset Swaps
 
-### 3. Future Asset Swaps (Logo & Founder Portraits)
-
-- **Transparent SVG Logo:** Currently uses the optimized raster logo `src/assets/images/brand-logo-square.png` inside a matching `#f0efed` frame. When a transparent SVG logo is available, drop it into `src/assets/images/` and swap the import in `src/components/Header.astro`, `src/components/Footer.astro`, and `src/pages/index.astro`.
-- **Individual Founder Portraits:** Ann and Nicole's bios on `/about` are clean, accessible HTML cards (replacing the old 7–8 MB Canva PNGs). Look for the `PORTRAIT SWAP SLOT` comment in `src/pages/about.astro` to swap in clean individual portraits when ready.
-- **Amazon Storefront Link:** Set `amazonStorefrontUrl` in `src/config/site.ts` to automatically link "our Amazon storefront" on `/policies`.
+- **Homepage / service photos:** Ann’s labeled catalog lives under `public/images/` (see `public/images/README.md`).
+- **Transparent SVG Logo:** Currently uses `src/assets/images/brand-logo-square.png`. When a transparent SVG is available, swap the import in `Header.astro` and `Footer.astro`.
+- **Individual Founder Portraits:** Look for the `PORTRAIT SWAP SLOT` comment in `src/pages/about.astro`.
+- **Amazon Storefront Link:** Set `amazonStorefrontUrl` in `src/config/site.ts` to link “our Amazon storefront” on `/faqs` (Policies section).
 
 ## Routes Included
 
-- `/` — Home (Hero with Contact Us popup CTA, Mobile Hat Bar experiences with zero-JS detail modals, Welcome, Brand It, and Hat Pricing / BYOH / Leather Branding)
-- `/events` — Private parties, pop-ups, and Online Hat Build booking guide
-- `/about` — Founders story & accessible HTML bio cards for Ann and Nicole
-- `/faqs` — Zero-JS native `<details>` FAQ accordion
-- `/contact` — Direct Call, Text, Email & social booking hub (no contact form barrier)
-- `/policies` — Affiliate disclosure, brand collaborations & deposit guidelines
+- `/` — Photo-first brochure home (hero, services modals, how-it-works, story, pricing, book strip, closing CTA)
+- `/about` — Founders story & bio cards (footer-linked)
+- `/faqs` — FAQs + Policies (affiliates, collaborations, booking guidelines)
+- `/contact` — Direct Call, Text, Email & social hub (footer-linked)
+- `/events` → 301 redirect to `/#book`
+- `/policies` → 301 redirect to `/faqs`

@@ -1,20 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CallTextCta from '../components/CallTextCta.astro';
 import ServiceModals from '../components/ServiceModals.astro';
 import Icons from '../components/Icons.astro';
-import { hatPricingTiers } from '../config/site';
-
-import logoSquare from '../assets/images/brand-logo-square.png';
-import heroHats from '../assets/images/home-hero-styled-hats-trio.jpg';
-import privatePartyImg from '../assets/images/services-private-party-indoor-setup.jpg';
-import popupImg from '../assets/images/services-popup-outdoor-booth-setup.jpg';
-import onlineImg from '../assets/images/services-online-hats-accessories-table.jpg';
-import welcomeGroup from '../assets/images/home-welcome-group-women-hats.jpg';
-import welcomeCloseup from '../assets/images/home-welcome-custom-branded-hat-closeup.jpg';
-import brandItAction from '../assets/images/home-brand-it-burning-feather-action.jpg';
-import brandItMen from '../assets/images/home-brand-it-men-custom-hats.jpg';
+import { hatPricingTiers, siteConfig } from '../config/site';
 
 const serviceCards = [
   {
@@ -22,168 +11,150 @@ const serviceCards = [
     modalId: 'service-modal-private-party',
     tag: 'Private Gatherings',
     title: 'Private Party',
-    image: privatePartyImg,
+    image: '/images/services/private/private-party-table.jpg',
     imageAlt:
-      'Indoor private party hat bar setup with wooden hat rack, colorful wide-brim hats, and table of scarves, feathers, ribbons, and branding tools',
+      'Guests gathered around an indoor private party hat bar with styled wide-brim hats and accessories',
     summary:
-      'Weddings, bachelorettes, birthdays, baby showers, company parties, or girls’ night out — you provide the space and we bring the full bar and the fun.',
+      'We bring the full mobile hat bar to your celebration — you provide the space and the guests.',
   },
   {
     id: 'pop-up',
     modalId: 'service-modal-popup',
     tag: 'Houston & Travel',
     title: 'Pop-up',
-    image: popupImg,
+    image: '/images/services/popup/popup-boutique-booth.jpg',
     imageAlt:
-      'Outdoor pop-up market booth stocked with straw, suede, and wool hats alongside ribbons and lace bands',
+      'Branded Hat Bar boutique pop-up booth with banner, hat displays, and styling table',
     summary:
-      'Elevate your boutique, vendor market, or community event with an interactive custom hat bar experience across Greater Houston and beyond.',
+      'An interactive branded booth for boutiques, markets, and community events across Greater Houston.',
   },
   {
     id: 'online',
     modalId: 'service-modal-online',
     tag: 'FaceTime or Zoom',
     title: 'Online',
-    image: onlineImg,
-    imageAlt:
-      'Curated table of wide-brim felt hats, silk scarves, feathers, brooches, and hat bands ready for an online build',
+    image: '/images/services/online/online-shipping-box.jpg',
+    imageAlt: 'Branded Hat Bar shipping box ready for a finished custom hat',
     summary:
-      'Not local or short on time? Style your custom hat live with us over FaceTime or Zoom and have it shipped nationwide, delivered, or picked up locally.',
+      'Style live over FaceTime or Zoom, then we ship nationwide, deliver, or arrange local pick-up.',
+  },
+] as const;
+
+const howItWorks = [
+  {
+    step: '01',
+    title: 'Pick Your Hat',
+    image: '/images/how-it-works/step-01-pick.jpg',
+    imageAlt: 'Curated row of felt and straw hats lined on the hat bar ready to choose',
+    copy: 'Find your silhouette, color, and feel from our curated bar of felt, suede, wool, and straw.',
+  },
+  {
+    step: '02',
+    title: 'Style & Accessorize',
+    image: '/images/how-it-works/step-02-style.jpg',
+    imageAlt: 'Hands styling feathers and accessories onto a custom hat',
+    copy: 'Layer silk scarves, braided bands, feathers, and brooches with hands-on help from Ann & Nicole.',
+  },
+  {
+    step: '03',
+    title: 'Brand It Live',
+    image: '/images/how-it-works/step-03-brand.jpg',
+    imageAlt: 'Live custom branding on a hat with visible smoke from the branding tool',
+    copy: 'Watch us fire up the tools for initials, western motifs, or a signature burned finish.',
   },
 ] as const;
 ---
 
 <BaseLayout
-  description="Branded Hat Bar is a mobile custom hat bar for celebrations big and small in Cypress & Greater Houston, TX. Explore private parties, pop-ups, online hat builds, and custom hat pricing."
+  description="Branded Hat Bar is a mobile custom hat bar for celebrations in Cypress & Greater Houston, TX — private parties, pop-ups, online hat builds, and transparent custom hat pricing."
 >
-  <!-- 1. HERO SECTION (Mobile-First Above-the-Fold Contact CTA) -->
-  <section class="relative overflow-hidden bg-surface-soft">
-    <div class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 md:py-16 lg:py-20">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <!-- Editorial Copy + Primary Contact CTA -->
-        <div class="order-1 lg:col-span-6">
-          <div class="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 py-1.5 font-ui text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-secondary">
-            <Icons name="pin" class="h-3.5 w-3.5 text-brand-terracotta-deep" />
-            <span>Cypress &amp; Greater Houston, TX</span>
-          </div>
+  <!-- 1. FULL-BLEED HERO -->
+  <section class="relative isolate min-h-[88svh] overflow-hidden bg-brand-pine text-ink-on-dark">
+    <img
+      src="/images/home/hero-party-branding.jpg"
+      alt="Guests gathered at a Branded Hat Bar party while a custom hat is branded live"
+      width={1600}
+      height={1067}
+      class="absolute inset-0 h-full w-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-brand-pine/90 via-brand-pine/55 to-brand-pine/25"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-brand-pine/50 via-transparent to-transparent"
+      aria-hidden="true"
+    ></div>
 
-          <h1 class="mt-5 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]">
-            Your Story, <span class="italic text-brand-terracotta-deep">Branded.</span>{' '}
-            <span class="block">A Custom Hat Experience.</span>
-          </h1>
-
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
-            A mobile custom hat bar for celebrations big and small. You bring the guests, we bring the style and the fire.
-          </p>
-
-          <div class="mt-7">
-            <CallTextCta
-              variant="default"
-              smsMessage="Hi Ann & Nicole! I'd love to check availability for Branded Hat Bar."
-            />
-          </div>
-
-          <!-- Quick Experience Highlights -->
-          <dl class="mt-8 grid grid-cols-3 gap-3 border-t border-line pt-6 font-ui">
-            <div>
-              <dt class="text-[11px] uppercase tracking-[0.14em] text-ink-muted">We Come to You</dt>
-              <dd class="mt-1 font-display text-xl font-semibold leading-tight text-ink sm:text-2xl">Mobile Bar</dd>
-            </div>
-            <div>
-              <dt class="text-[11px] uppercase tracking-[0.14em] text-ink-muted">For Everyone</dt>
-              <dd class="mt-1 font-display text-xl font-semibold leading-tight text-ink sm:text-2xl">Women, Men &amp; Kids</dd>
-            </div>
-            <div>
-              <dt class="text-[11px] uppercase tracking-[0.14em] text-ink-muted">Anywhere</dt>
-              <dd class="mt-1 font-display text-xl font-semibold leading-tight text-ink sm:text-2xl">Online Builds</dd>
-            </div>
-          </dl>
-        </div>
-
-        <!-- Hero Photography + Seamless Brand Logo Medallion -->
-        <div class="order-2 lg:col-span-6">
-          <div class="relative mx-auto max-w-lg lg:max-w-none">
-            <div class="overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)]">
-              <Image
-                src={heroHats}
-                alt="Three custom-styled felt wide-brim hats embellished with silk scarves, feathers, braided hat bands, and brooches"
-                widths={[480, 760, 1100]}
-                sizes="(max-width: 1024px) 100vw, 540px"
-                class="aspect-[4/3] w-full object-cover"
-                loading="eager"
-                fetchpriority="high"
-              />
-            </div>
-
-            <!-- Branded Hat Bar Square Logo Medallion (seamless on #F0EFED logo canvas)
-                 NOTE: Swap `logoSquare` with a transparent SVG logo when available. -->
-            <div class="absolute -bottom-5 left-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-surface-soft bg-surface-logo p-1.5 shadow-md sm:-bottom-6 sm:left-6 sm:h-28 sm:w-28">
-              <Image
-                src={logoSquare}
-                alt="Branded Hat Bar emblem"
-                width={200}
-                height={200}
-                class="h-full w-full object-contain"
-                loading="eager"
-              />
-            </div>
-
-            <div class="absolute -bottom-4 right-4 rounded-full border border-line bg-surface px-4 py-2 font-ui text-xs font-medium text-ink shadow-sm sm:right-6">
-              Hats &middot; Scarves &middot; Feathers &middot; Live Branding
-            </div>
-          </div>
-        </div>
+    <div class="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:px-6 sm:pb-16 lg:pb-20">
+      <p class="font-display text-3xl font-semibold tracking-tight text-brand-white sm:text-4xl lg:text-5xl">
+        {siteConfig.name}
+      </p>
+      <h1 class="mt-3 max-w-2xl font-display text-4xl font-semibold tracking-tight text-brand-white sm:text-5xl lg:text-[3.35rem]">
+        Your story, branded.
+      </h1>
+      <p class="mt-4 max-w-lg text-base leading-relaxed text-ink-on-dark-muted sm:text-lg">
+        A mobile custom hat bar for celebrations big and small in Cypress &amp; Greater Houston. You bring the guests — we bring the style and the fire.
+      </p>
+      <div class="mt-7">
+        <CallTextCta
+          variant="onDark"
+          showEmail={false}
+          smsMessage="Hi Ann & Nicole! I'd love to check availability for Branded Hat Bar."
+        />
       </div>
     </div>
   </section>
 
-  <!-- 2. MOBILE HAT BAR EXPERIENCES (Prominent Photo Cards + Zero-JS Detail Modals + 3-Step Flow) -->
+  <!-- 2. SERVICES -->
   <section id="services" class="scroll-mt-24 bg-surface">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div class="mx-auto max-w-2xl text-center">
         <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
-          Mobile Hat Bar Experiences
+          Experiences
         </p>
-        <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl">
-          Three Ways to Experience the Hat Bar
+        <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
+          Three ways to wear the bar
         </h2>
         <p class="mt-3 text-base leading-relaxed text-ink-secondary">
-          Whether we roll up to your celebration, pop up in the community, or style with you online, tap any experience below for full details.
+          Tap a tile for details — private parties, pop-ups, or online builds.
         </p>
       </div>
 
-      <!-- 3 Photo-Rich Interactive Service Cards -->
-      <div class="mt-10 grid gap-6 lg:grid-cols-3 lg:gap-8">
+      <div class="mt-10 grid gap-6 lg:grid-cols-3 lg:gap-7">
         {serviceCards.map((card, index) => (
           <button
             id={card.id}
             type="button"
             popovertarget={card.modalId}
             aria-haspopup="dialog"
-            class="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface-soft text-left shadow-[var(--shadow-card)] transition-all duration-300 md:hover:-translate-y-1.5 md:hover:scale-[1.03] md:hover:border-line-strong md:hover:shadow-[0_24px_48px_-14px_rgba(63,74,73,0.28)]"
+            class="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface-soft text-left shadow-[var(--shadow-card)] transition-all duration-300 md:hover:-translate-y-1 md:hover:border-line-strong md:hover:shadow-[0_24px_48px_-14px_rgba(63,74,73,0.28)]"
           >
             <div class="w-full overflow-hidden bg-surface-sand">
-              <Image
+              <img
                 src={card.image}
                 alt={card.imageAlt}
-                widths={[400, 720]}
-                sizes="(max-width: 1024px) 100vw, 360px"
-                class="aspect-[4/3] w-full object-cover transition-transform duration-300 md:group-hover:scale-105"
+                width={720}
+                height={540}
+                class="aspect-[4/3] w-full object-cover transition-transform duration-500 md:group-hover:scale-105"
                 loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
               />
             </div>
-
-            <div class="flex flex-1 flex-col p-6">
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
               <span class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
                 {card.tag}
               </span>
-              <h3 class="mt-2 font-display text-3xl font-semibold text-ink">
+              <h3 class="mt-2 font-display text-2xl font-semibold text-ink sm:text-3xl">
                 {card.title}
               </h3>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
                 {card.summary}
               </p>
-              <span class="mt-5 inline-flex items-center gap-1.5 border-t border-line pt-4 font-ui text-xs font-semibold uppercase tracking-wider text-ink transition-colors group-hover:text-brand-terracotta-deep">
+              <span class="mt-4 inline-flex items-center gap-1.5 border-t border-line pt-4 font-ui text-xs font-semibold uppercase tracking-wider text-ink transition-colors group-hover:text-brand-terracotta-deep">
                 <span>View details</span>
                 <Icons name="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
@@ -191,245 +162,131 @@ const serviceCards = [
           </button>
         ))}
       </div>
+    </div>
+  </section>
 
-      <!-- How the Experience Works (3-Step Strip) -->
-      <div class="mt-10 rounded-[var(--radius-card)] border border-line bg-surface-soft p-6 sm:p-8">
-        <p class="text-center font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
-          How the Experience Works
+  <!-- 3. HOW IT WORKS -->
+  <section class="bg-surface-soft">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
+          The Experience
         </p>
-
-        <ol class="mt-6 grid gap-6 md:grid-cols-3 md:gap-8">
-          <li class="flex flex-col border-t border-line pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0 first:border-0 first:pl-0 first:pt-0">
-            <span class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-              01 &middot; Pick Your Hat
-            </span>
-            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-              Find your favorite silhouette, color, and feel from our curated bar of felt, suede, wool, and straw hats.
-            </p>
-          </li>
-
-          <li class="flex flex-col border-t border-line pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-            <span class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-              02 &middot; Style &amp; Accessorize
-            </span>
-            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-              Layer on silk scarves, braided bands, feathers, and brooches with hands-on styling from Ann &amp; Nicole.
-            </p>
-          </li>
-
-          <li class="flex flex-col border-t border-line pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-            <span class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-              03 &middot; Brand It Live
-            </span>
-            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-              Watch us fire up the branding tools for custom initials, western motifs, or a signature burned finish that makes it yours.
-            </p>
-          </li>
-        </ol>
+        <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
+          How it works
+        </h2>
       </div>
+
+      <ol class="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
+        {howItWorks.map((item) => (
+          <li class="flex flex-col">
+            <div class="overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                width={640}
+                height={800}
+                class="aspect-[4/5] w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <span class="mt-4 font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
+              {item.step} &middot; {item.title}
+            </span>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              {item.copy}
+            </p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <!-- 3. WELCOME SECTION (Terracotta Brand Accent Band — High-Contrast Pine Ink) -->
+  <!-- 4. STORY BAND (Welcome + Brand it merged) -->
   <section class="bg-surface-accent text-ink-on-accent">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-5">
+        <div class="overflow-hidden rounded-[var(--radius-card)] border border-brand-pine/15 bg-brand-white/20 shadow-[var(--shadow-card)] lg:col-span-6">
+          <img
+            src="/images/about/founders-bar-torch.jpg"
+            alt="Ann and Nicole at the hat bar with a branding torch during a live custom branding moment"
+            width={900}
+            height={675}
+            class="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="lg:col-span-6">
           <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-pine/80">
-            Mobile Hat Bar Experience
+            Meet Ann &amp; Nicole
           </p>
-          <h2 class="mt-3 font-display text-3xl font-semibold text-brand-pine sm:text-4xl lg:text-5xl">
-            Welcome to Branded Hat Bar
+          <h2 class="mt-3 font-display text-3xl font-semibold text-brand-pine sm:text-4xl">
+            Your story in a hat
           </h2>
-
-          <p class="mt-5 font-display text-2xl italic text-brand-pine">
-            A premier custom hat experience!
-          </p>
-
           <p class="mt-4 text-base leading-relaxed text-brand-pine/90">
-            We are a mobile hat bar that offers stylish hats and unique accents to create a one-of-a-kind look that fits your style. We are the icing on the cake for your next event; from birthday parties and bachelorettes to corporate parties and girl’s night out.
+            We’re a mobile hat bar that rolls stylish felt, suede, wool, and straw hats — plus scarves, feathers, and live custom branding — straight to your celebration.
           </p>
-
-          <p class="mt-4 font-medium text-brand-pine">
-            An event with us is always a celebration!
+          <p class="mt-4 text-base leading-relaxed text-brand-pine/90">
+            You provide the space; we walk guests through picking, styling, and branding so every hat turns out uniquely theirs.
           </p>
-
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a
-              href="#pricing"
-              class="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-brand-pine px-5 py-3 font-ui text-sm font-semibold text-brand-white transition-colors hover:bg-brand-sage"
-            >
-              <span>View Hat Pricing</span>
-              <Icons name="arrow-right" class="h-4 w-4" />
-            </a>
-            <a
-              href="/events"
-              class="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-brand-pine/30 bg-brand-white/85 px-5 py-3 font-ui text-sm font-semibold text-brand-pine transition-colors hover:bg-brand-white"
-            >
-              <span>Plan a Hat Party</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-12 items-end gap-4 sm:gap-6 lg:col-span-7">
-          <div class="col-span-7 overflow-hidden rounded-[var(--radius-card)] border border-brand-pine/15 bg-brand-white/25 shadow-[var(--shadow-card)]">
-            <Image
-              src={welcomeGroup}
-              alt="Six women smiling outdoors at a sunny Branded Hat Bar party wearing custom felt and feathered trucker hats"
-              widths={[400, 700]}
-              sizes="(max-width: 1024px) 58vw, 380px"
-              class="aspect-square w-full object-cover"
-            />
-          </div>
-          <div class="col-span-5 overflow-hidden arch-frame border border-brand-pine/15 bg-brand-white/25 shadow-[var(--shadow-card)]">
-            <Image
-              src={welcomeCloseup}
-              alt="Close-up of a camel felt wide-brim hat decorated with a colorful silk bandana scarf, feathers, lightning pin, and burnt floral monogram"
-              widths={[320, 560]}
-              sizes="(max-width: 1024px) 40vw, 260px"
-              class="aspect-[4/5] w-full object-cover"
-            />
-          </div>
+          <a
+            href="/about"
+            class="mt-7 inline-flex items-center gap-2 font-ui text-sm font-semibold text-brand-pine underline decoration-brand-pine/35 underline-offset-4 transition-colors hover:decoration-brand-pine"
+          >
+            <span>Meet the founders</span>
+            <Icons name="arrow-right" class="h-4 w-4" />
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. BRAND IT SECTION (Warm Sand Band) -->
-  <section class="bg-surface-sand">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <!-- Craft & Community Visuals -->
-        <div class="order-2 grid grid-cols-12 items-center gap-4 sm:gap-6 lg:order-1 lg:col-span-6">
-          <div class="col-span-7 overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)]">
-            <Image
-              src={brandItAction}
-              alt="Hands using a wood-burning tool to custom brand a feather design onto a tan felt wide-brim hat"
-              widths={[400, 720]}
-              sizes="(max-width: 1024px) 58vw, 340px"
-              class="aspect-square w-full object-cover"
-            />
-          </div>
-          <div class="col-span-5 overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)]">
-            <Image
-              src={brandItMen}
-              alt="Two men smiling outdoors wearing custom brown felt cowboy and wide-brim hats with feather bands"
-              widths={[320, 500]}
-              sizes="(max-width: 1024px) 40vw, 240px"
-              class="aspect-[2/3] w-full object-cover object-top"
-            />
-          </div>
-        </div>
-
-        <!-- Brand It Copy -->
-        <div class="order-1 lg:order-2 lg:col-span-6">
-          <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-ink-secondary">
-            Custom Styling &amp; Live Pyrography
-          </p>
-          <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl">
-            Brand it
-          </h2>
-
-          <p class="mt-4 font-display text-2xl text-ink">
-            We have something for everyone; women, men and kids!
-          </p>
-
-          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
-            You provide the space and we bring the experience! Our creative team will walk you through picking out a hat and adding accessories from silk scarves to feathers and brooches. The best part is saved for last adding a customizable brand!
-          </p>
-
-          <blockquote class="mt-6 rounded-2xl border-l-4 border-brand-terracotta-deep bg-surface/80 px-5 py-4 font-display text-xl italic text-ink sm:text-2xl">
-            “Every hat turns out unique, it’s your story in a hat!”
-          </blockquote>
-
-          <div class="mt-7">
-            <CallTextCta
-              variant="default"
-              showEmail={false}
-              smsMessage="Hi Ann & Nicole! I want to plan a custom hat bar experience."
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. HAT PRICING, BYOH & LEATHER BRANDING (Crisp White Editorial Band) -->
+  <!-- 5. PRICING (compact) -->
   <section id="pricing" class="scroll-mt-24 bg-surface">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div class="max-w-2xl">
         <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
           Transparent Menu
         </p>
-        <h2 class="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl">
-          Custom Hat Pricing
+        <h2 class="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
+          Custom hat pricing
         </h2>
         <p class="mt-3 text-base leading-relaxed text-ink-secondary">
-          Every hat tier comes with curated styling accessories and a simple custom brand included — no surprise add-ons to build a finished look.
+          Every build includes the hat, 3 bands, 2 feathers, 1 brooch, and a simple custom brand.
         </p>
       </div>
 
-      <!-- Included in Every Hat Callout -->
-      <div class="mt-8 rounded-[var(--radius-card)] border border-line-strong bg-surface-soft p-6 shadow-sm">
-        <p class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-          Included With Every Hat Build
-        </p>
-        <ul class="mt-4 grid gap-3 font-ui text-sm font-medium text-ink sm:grid-cols-2 lg:grid-cols-5">
-          {['1 Base Hat', '3 Hat Bands', '2 Feathers', '1 Brooch / Pin', '1 Simple Custom Brand'].map((perk) => (
-            <li class="flex items-center gap-2">
-              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-terracotta/30 text-brand-pine">
-                <Icons name="check" class="h-3.5 w-3.5" />
-              </span>
-              <span>{perk}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-4 text-xs text-ink-muted">
-          * Additional charge applies for extra embellishments or extensive/intricate custom branding.
-        </p>
-      </div>
-
-      <!-- 4 Pricing Cards -->
-      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {hatPricingTiers.map((tier) => {
           const isPopular = tier.name === 'Wool Hats';
           return (
             <div
               class:list={[
-                'flex flex-col justify-between rounded-[var(--radius-card)] border p-6 transition-shadow',
+                'flex flex-col rounded-[var(--radius-card)] border p-5',
                 isPopular
                   ? 'border-brand-pine bg-brand-pine text-brand-white shadow-[var(--shadow-card)]'
                   : 'border-line bg-surface-soft text-ink',
               ]}
             >
-              <div>
-                <span
-                  class:list={[
-                    'inline-block rounded-full px-3 py-1 font-ui text-[11px] font-semibold uppercase tracking-[0.14em]',
-                    isPopular
-                      ? 'bg-brand-terracotta text-brand-pine'
-                      : 'bg-surface text-ink-secondary border border-line',
-                  ]}
-                >
-                  {tier.badge}
-                </span>
-                <h3 class="mt-4 font-display text-2xl font-semibold">{tier.name}</h3>
-                <p class="mt-1 font-display text-4xl font-semibold">{tier.price}</p>
-                <p
-                  class:list={[
-                    'mt-4 text-sm leading-relaxed',
-                    isPopular ? 'text-ink-on-dark-muted' : 'text-ink-secondary',
-                  ]}
-                >
-                  {tier.description}
-                </p>
-              </div>
+              <span
+                class:list={[
+                  'inline-block w-fit rounded-full px-2.5 py-1 font-ui text-[11px] font-semibold uppercase tracking-[0.14em]',
+                  isPopular
+                    ? 'bg-brand-terracotta text-brand-pine'
+                    : 'border border-line bg-surface text-ink-secondary',
+                ]}
+              >
+                {tier.badge}
+              </span>
+              <h3 class="mt-3 font-display text-xl font-semibold">{tier.name}</h3>
+              <p class="mt-1 font-display text-3xl font-semibold">{tier.price}</p>
               <p
                 class:list={[
-                  'mt-5 border-t pt-4 font-ui text-xs leading-relaxed',
-                  isPopular
-                    ? 'border-line-on-dark text-ink-on-dark-muted'
-                    : 'border-line text-ink-muted',
+                  'mt-3 text-xs leading-relaxed',
+                  isPopular ? 'text-ink-on-dark-muted' : 'text-ink-muted',
                 ]}
               >
                 {tier.fitNote}
@@ -439,100 +296,94 @@ const serviceCards = [
         })}
       </div>
 
-      <!-- Hat Styles & Fit Note -->
-      <div class="mt-8 rounded-2xl border border-line bg-surface-soft p-5 sm:p-6">
-        <h3 class="font-display text-2xl font-semibold text-ink">Styles, Materials &amp; Sizing</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
-          We carry wide-brim, cowboy, and straw hats across 100% wool/felt, suede, and straw — plus women’s trucker hats with feather embellishments and men’s trucker hats with blank leather patches ready for custom branding. Foam hat band adjusters are available for a dialed-in fit, and special-order fitted hats can be arranged with about 2 weeks’ notice.
-        </p>
-      </div>
+      <p class="mt-5 text-sm leading-relaxed text-ink-secondary">
+        Wide-brim, cowboy, and straw styles in wool/felt, suede, and straw — plus women’s feathered truckers and men’s truckers with brandable leather patches. Extra embellishments or intricate branding are à la carte.
+      </p>
 
-      <!-- Bring Your Own Hat & Leather Branding -->
-      <div id="byoh" class="mt-8 grid scroll-mt-24 gap-6 md:grid-cols-2">
-        <div class="rounded-[var(--radius-card)] border border-line bg-surface-soft p-6 sm:p-8">
-          <div class="inline-flex items-center gap-2 font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-            <Icons name="sparkles" class="h-4 w-4" />
-            <span>Personal Hats</span>
-          </div>
-          <h3 class="mt-3 font-display text-3xl font-semibold text-ink">
-            Bring Your Own Hat (BYOH)
-          </h3>
-          <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-            Already have a favorite hat at home? Bring it along and we’ll dress it up and brand it for you.
-          </p>
-
-          <dl class="mt-6 space-y-3 border-t border-line pt-5 font-ui text-sm">
-            <div class="flex items-baseline justify-between gap-4">
-              <dt class="text-ink-secondary">Personal Hat Decorating Fee</dt>
-              <dd class="font-semibold text-ink">$50</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-4">
-              <dt class="text-ink-secondary">Added Embellishments</dt>
-              <dd class="font-semibold text-ink">$5 per item</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-4">
-              <dt class="text-ink-secondary">Custom Branding</dt>
-              <dd class="font-semibold text-ink">$5 – $100 (by intricacy)</dd>
-            </div>
-          </dl>
-
-          <p class="mt-5 rounded-xl bg-surface-sand/65 px-4 py-3 font-ui text-xs leading-relaxed text-ink">
-            <strong>Material note:</strong> Only 100% wool, suede, and select straw hats can be branded. Polyester-blend hats cannot be branded.
+      <div id="byoh" class="mt-8 grid scroll-mt-24 gap-4 md:grid-cols-2">
+        <div class="rounded-[var(--radius-card)] border border-line bg-surface-soft p-5 sm:p-6">
+          <h3 class="font-display text-2xl font-semibold text-ink">Bring Your Own Hat</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Decorating fee $50 · embellishments $5 each · branding $5–$100 by detail. Only 100% wool, suede, and select straw can be branded.
           </p>
         </div>
-
-        <div class="rounded-[var(--radius-card)] border border-line bg-surface-soft p-6 sm:p-8">
-          <div class="inline-flex items-center gap-2 font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-            <Icons name="flame" class="h-4 w-4" />
-            <span>Beyond Hats</span>
-          </div>
-          <h3 class="mt-3 font-display text-3xl font-semibold text-ink">
-            Custom Leather Branding
-          </h3>
-          <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-            We love getting creative! In addition to hats, we can brand genuine leather pieces — bring them to your next event and we would be happy to work with them.
-          </p>
-
-          <ul class="mt-6 grid grid-cols-2 gap-3 border-t border-line pt-5 font-ui text-sm font-medium text-ink">
-            {['Cowboy & Leather Boots', 'Baseball Gloves', 'Leather Wallets', 'Leather Purses & Totes'].map((item) => (
-              <li class="flex items-center gap-2">
-                <Icons name="check" class="h-4 w-4 shrink-0 text-brand-terracotta-deep" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <p class="mt-6 text-sm text-ink-secondary">
-            Have a special design, monogram, or custom logo in mind? Call or text us before your event so we can plan it together.
+        <div class="rounded-[var(--radius-card)] border border-line bg-surface-soft p-5 sm:p-6">
+          <h3 class="font-display text-2xl font-semibold text-ink">Leather branding</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Boots, gloves, wallets, purses — bring genuine leather pieces and we’ll brand them at your event. Text us designs ahead when you can.
           </p>
         </div>
-      </div>
-
-      <!-- Party Essentials Strip -->
-      <div id="party-essentials" class="mt-8 scroll-mt-24 rounded-[var(--radius-card)] border border-line-strong bg-surface-accent/25 p-6 sm:p-8">
-        <h3 class="font-display text-2xl font-semibold text-ink sm:text-3xl">
-          What Hosts Need to Provide
-        </h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
-          Just your friends and a spot to gather — we bring the hats, accessories, tables, mirror, hat shelf, and branding tools. Because we use open flame and heat tools for branding, we require <strong>access to electricity</strong> and <strong>good ventilation</strong> (branding produces a temporary toasted/burning scent).
-        </p>
       </div>
     </div>
   </section>
 
-  <!-- 6. CLOSING CTA BANNER (Muted Eucalyptus Slate-Sage Band) -->
-  <section class="bg-surface-dark text-ink-on-dark">
-    <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:py-20">
+  <!-- 6. BOOK STRIP -->
+  <section id="book" class="scroll-mt-24 bg-surface-sand">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div class="lg:col-span-5">
+          <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
+            Book with us
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
+            Ready to reserve
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            Call or text Ann &amp; Nicole with your dates, location, and guest count — no forms required.
+          </p>
+          <div class="mt-6">
+            <CallTextCta
+              variant="default"
+              showEmail={false}
+              smsMessage="Hi Ann & Nicole! I'd like to book Branded Hat Bar. Dates, location, and guest count: "
+            />
+          </div>
+        </div>
+
+        <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+          <li class="rounded-[var(--radius-card)] border border-line bg-surface/80 p-4">
+            <p class="font-ui text-xs font-semibold uppercase tracking-[0.16em] text-brand-terracotta-deep">Minimum</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">Private parties need an <strong class="text-ink">8-hat minimum</strong>.</p>
+          </li>
+          <li class="rounded-[var(--radius-card)] border border-line bg-surface/80 p-4">
+            <p class="font-ui text-xs font-semibold uppercase tracking-[0.16em] text-brand-terracotta-deep">Deposits</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary"><strong class="text-ink">$200</strong> holds a party date · <strong class="text-ink">$50</strong> starts an online build. Both apply to your total.</p>
+          </li>
+          <li class="rounded-[var(--radius-card)] border border-line bg-surface/80 p-4">
+            <p class="font-ui text-xs font-semibold uppercase tracking-[0.16em] text-brand-terracotta-deep">Host needs</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">A gathering spot, <strong class="text-ink">electricity</strong>, and <strong class="text-ink">ventilation</strong> for open-flame branding.</p>
+          </li>
+          <li class="rounded-[var(--radius-card)] border border-line bg-surface/80 p-4">
+            <p class="font-ui text-xs font-semibold uppercase tracking-[0.16em] text-brand-terracotta-deep">What to text</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">Preferred dates, location or venue, and estimated guest count.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CLOSING CTA + mood photo -->
+  <section class="relative isolate overflow-hidden bg-surface-dark text-ink-on-dark">
+    <img
+      src="/images/home/vineyard-hat-post.jpg"
+      alt="A feathered custom hat resting on a vineyard post at golden hour"
+      width={1600}
+      height={1067}
+      class="absolute inset-0 h-full w-full object-cover opacity-35"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-brand-pine/80" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:py-20">
       <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta">
-        Ready When You Are
+        Ready when you are
       </p>
       <h2 class="mt-3 font-display text-3xl font-semibold text-brand-white sm:text-4xl lg:text-5xl">
-        Upgrade your next event with Branded Hat Bar!
+        Upgrade your next event with Branded Hat Bar
       </h2>
       <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-on-dark-muted">
-        Skip the back-and-forth forms. Call or text Ann &amp; Nicole directly with your preferred dates, location, and estimated guest count.
+        Private parties, boutique pop-ups, or an online build — let’s get your date on the calendar.
       </p>
-
       <div class="mt-8">
         <CallTextCta
           variant="onDark"
@@ -543,6 +394,5 @@ const serviceCards = [
     </div>
   </section>
 
-  <!-- Zero-JS Service Detail Popover Modals -->
   <ServiceModals />
 </BaseLayout>
