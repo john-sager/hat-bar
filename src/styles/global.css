@@ -342,9 +342,10 @@ summary::-webkit-details-marker {
 .sticky-social {
   display: inline-flex;
   min-height: 48px;
-  min-width: 44px;
+  /* Vertical pad for tap height; no horizontal pad so parent gaps = visible glyph gaps */
   align-items: center;
   justify-content: center;
+  padding: 0.75rem 0;
   border-radius: 9999px;
   border: 1px solid transparent;
   background-color: transparent;
