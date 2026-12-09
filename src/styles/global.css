@@ -387,11 +387,8 @@ summary::-webkit-details-marker {
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
-  /* Cream edge so dark ink holds on pine/photo; terracotta stays readable */
-  filter:
-    drop-shadow(0 0 1px color-mix(in srgb, var(--brand-sand) 85%, transparent))
-    drop-shadow(0 0 2px color-mix(in srgb, var(--brand-white) 35%, transparent))
-    drop-shadow(0 2px 6px color-mix(in srgb, var(--brand-pine) 45%, transparent));
+  /* White face strokes — light pine drop so edges hold on busy photo highlights */
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
   /* Pull tagline up under “hat bar” script */
   margin-bottom: -0.55rem;
 }
