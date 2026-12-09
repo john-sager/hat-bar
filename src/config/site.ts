@@ -51,16 +51,21 @@ export const siteConfig = {
 
   /**
    * Optional future storefront / affiliate link (kept null until provided).
-   * Add your Amazon storefront URL here to automatically link it on /policies.
+   * Add your Amazon storefront URL here to automatically link it on /faqs (Policies section).
    */
   amazonStorefrontUrl: null as string | null,
 
-  nav: [
+  /** Top bar is logo + Contact Us only — no secondary page links. */
+  nav: [] as readonly { label: string; href: string }[],
+
+  /** Footer-only destinations (brochure homepage + light utility pages). */
+  footerNav: [
     { label: 'Home', href: '/' },
-    { label: 'Events', href: '/events' },
-    { label: 'About Us', href: '/about' },
-    { label: 'FAQs', href: '/faqs' },
-    { label: 'Policies', href: '/policies' },
+    { label: 'Services', href: '/#services' },
+    { label: 'Pricing', href: '/#pricing' },
+    { label: 'Book', href: '/#book' },
+    { label: 'About', href: '/about' },
+    { label: 'FAQs & Policies', href: '/faqs' },
     { label: 'Contact', href: '/contact' },
   ],
 } as const;

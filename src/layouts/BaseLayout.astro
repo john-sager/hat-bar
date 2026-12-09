@@ -13,7 +13,6 @@ interface Props {
 
 const { title, description = siteConfig.description } = Astro.props;
 const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name} — Custom Mobile Hat Bar in Cypress & Houston, TX`;
-const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
@@ -46,7 +45,7 @@ const currentPath = Astro.url.pathname;
       Skip to main content
     </a>
 
-    <Header currentPath={currentPath} />
+    <Header />
 
     <main id="main-content" class="flex-1">
       <slot />
