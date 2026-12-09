@@ -4,11 +4,10 @@ import Icons from './Icons.astro';
 ---
 
 <!--
-  Floating chrome (site-wide) — no header bar / announcement strip / Contact Us.
-  - Top-left brand collapses to logo-only on scroll
-  - Top-right Follow Us (desktop md+) fades away on scroll; hidden on mobile
-    where sticky footer owns social (ghost IG/FB popover).
-  Contact lives in the hero (desktop) and MobileStickyBar (mobile).
+  Floating chrome — no header bar / announcement strip / Contact Us.
+  - Top-left brand (desktop md+ only) collapses to logo-only on scroll
+  - Top-right Follow Us (desktop md+) fades on scroll
+  - Mobile: brand mark + Contact + social live in MobileStickyBar
   CSS scroll-driven animation only (0 client JS).
   Logo: handoff circular mark (public/images/brand/logo-circle.png + @2x).
 -->

@@ -83,8 +83,9 @@
 }
 
 .site-brand {
+  /* Mobile: brand mark lives in sticky footer; floating chip is desktop-only */
   left: max(0.75rem, env(safe-area-inset-left, 0px));
-  display: inline-flex;
+  display: none;
   max-width: min(16.5rem, calc(100vw - 1.5rem));
   gap: 0.65rem;
   padding: 0.3rem 0.85rem 0.3rem 0.3rem;
@@ -149,12 +150,13 @@
 }
 
 @media (min-width: 768px) {
-  .site-follow {
+  .site-brand {
     display: inline-flex;
+    max-width: min(16.5rem, calc(100vw - 8.5rem));
   }
 
-  .site-brand {
-    max-width: min(16.5rem, calc(100vw - 8.5rem));
+  .site-follow {
+    display: inline-flex;
   }
 }
 

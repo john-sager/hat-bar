@@ -4,9 +4,9 @@ import Icons from './Icons.astro';
 ---
 
 <!--
-  Mobile-only sticky footer: Contact Us left (flex fill) + IG/FB flush right.
-  justify-between; larger glyphs with minimal hit padding; ~8px between icons.
-  Bare brand colors; no default chrome. Desktop social unchanged.
+  Mobile-only sticky footer:
+  Left cluster — small non-clickable circular logo + Contact Us
+  Right — bare IG/FB (space-between). Floating brand chip is desktop-only.
 -->
 <aside
   aria-label="Quick contact and social"
@@ -14,14 +14,27 @@ import Icons from './Icons.astro';
   style="padding-bottom: env(safe-area-inset-bottom, 0px);"
 >
   <div class="mx-auto flex max-w-lg items-center justify-between gap-3 px-4 py-2.5">
-    <button
-      type="button"
-      popovertarget="contact-dialog"
-      class="inline-flex min-h-[48px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-4 py-2.5 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text active:bg-cta-contact-hover active:text-cta-contact-hover-text"
-    >
-      <Icons name="phone" class="h-4 w-4 shrink-0" />
-      <span>{siteConfig.phone.contactLabel}</span>
-    </button>
+    <div class="flex min-w-0 flex-1 items-center gap-2.5">
+      <img
+        src="/images/brand/logo-circle.png"
+        srcset="/images/brand/logo-circle.png 1x, /images/brand/logo-circle@2x.png 2x"
+        width="40"
+        height="40"
+        alt=""
+        aria-hidden="true"
+        class="h-10 w-10 shrink-0 rounded-full object-contain"
+        loading="eager"
+        decoding="async"
+      />
+      <button
+        type="button"
+        popovertarget="contact-dialog"
+        class="inline-flex min-h-[48px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-4 py-2.5 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text active:bg-cta-contact-hover active:text-cta-contact-hover-text"
+      >
+        <Icons name="phone" class="h-4 w-4 shrink-0" />
+        <span>{siteConfig.phone.contactLabel}</span>
+      </button>
+    </div>
 
     <div class="flex shrink-0 items-center gap-2">
       <a
