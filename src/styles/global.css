@@ -369,24 +369,25 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand mark — mixed lockup:
- * upright Cormorant “Branded” / “Bar” + Great Vibes “Hat” only
- * (H glyph from great-vibes-full-lockup-ref; tightened so swash doesn’t crowd).
+ * Hero brand mark — full Great Vibes lockup (matches great-vibes-full-lockup-ref).
+ * Creamy terracotta; mild tracking so word swashes stay readable.
  */
 .hero-brand-mark {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  display: inline-block;
   align-self: flex-start;
   max-width: 100%;
-  /* Word gaps give the H swash room (ref has breathable space) */
-  gap: 0.34em;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
   color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  letter-spacing: -0.015em;
+  word-spacing: 0.04em;
+  line-height: 1.15;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Shared Great Vibes accent — mark “Hat” + tagline “Branded” only */
+/* Tagline accent — lowercase “branded” only */
 .hero-script {
   display: inline-block;
   font-family: var(--font-script);
@@ -398,29 +399,14 @@ summary::-webkit-details-marker {
   -webkit-font-smoothing: antialiased;
 }
 
-/*
- * Mark “Hat”: real Great Vibes H from the full-lockup ref.
- * Slightly under-em size + mild scaleX so the swash wing doesn’t crowd
- * Cormorant neighbors (stems stay narrow like the ref).
- */
-.hero-brand-mark .hero-script {
-  font-size: 1em;
-  letter-spacing: -0.035em;
-  padding-inline: 0;
-  margin-inline: -0.1em;
-  transform: scaleX(0.88) translateY(0.02em);
-  transform-origin: 50% 55%;
-}
-
 .hero-tagline__branded {
-  /* Capital “Branded” — creamy terracotta Great Vibes */
+  /* Lowercase “branded” — creamy terracotta Great Vibes */
   color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
-  font-size: 1.12em;
-  letter-spacing: -0.02em;
+  font-size: 1.18em;
+  letter-spacing: -0.01em;
   padding-inline: 0.02em 0.03em;
   margin-inline: 0;
-  transform: scaleX(0.94) translateY(0.03em);
-  transform-origin: 50% 60%;
+  transform: translateY(0.03em);
 }
 
 .hero-tagline__period {
