@@ -111,11 +111,12 @@
   --color-cta-text-hover: var(--cta-text-hover);
   --color-cta-text-text: var(--cta-text-text);
 
-  /* Typography — Free Google Font pairings echoing IvyMode + Athelas + Great Vibes script */
+  /* Typography — Cormorant display + Cinzel hero mark + Great Vibes tagline accent */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-mark: 'Cinzel', Georgia, 'Times New Roman', serif;
   --font-body: 'Lora', Georgia, 'Times New Roman', serif;
   --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
-  /* Real Great Vibes only — avoid system script fallbacks that change the H */
+  /* Real Great Vibes only — avoid system script fallbacks */
   --font-script: 'Great Vibes', cursive;
 
   /* Editorial Radii & Spacing */

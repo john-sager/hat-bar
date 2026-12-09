@@ -369,16 +369,21 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand mark — upright Cormorant (no script in the header).
+ * Hero brand mark — full Cinzel lockup (John’s pick from serif specimens).
  * Tagline keeps Great Vibes only on lowercase “branded”.
  */
 .hero-brand-mark {
   display: inline-block;
   align-self: flex-start;
   max-width: 100%;
+  font-family: var(--font-mark);
+  font-weight: 500;
+  font-style: normal;
+  font-synthesis: none;
   color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Tagline accent — lowercase “branded” only */
