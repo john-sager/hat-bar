@@ -115,7 +115,8 @@
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Lora', Georgia, 'Times New Roman', serif;
   --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-script: 'Great Vibes', 'Segoe Script', 'Apple Chancery', cursive;
+  /* Real Great Vibes only — avoid system script fallbacks that change the H */
+  --font-script: 'Great Vibes', cursive;
 
   /* Editorial Radii & Spacing */
   --radius-card: 1.25rem;
