@@ -369,9 +369,9 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand lockup — women-only white strokes beside Cormorant title (mobile-first).
- * Mark is ~2× prior size; negative block margins keep the title-row height so the
- * logo can overflow into the photo / tagline while John tunes alignment.
+ * Hero brand lockup — split women flanking Cormorant title (mobile-first).
+ * Left + right marks are equal size; negative block margins keep title-row height
+ * so faces/brims can overflow the photo / tagline like the single left lockup.
  */
 .hero-brand-lockup {
   align-self: flex-start;
@@ -383,14 +383,24 @@ summary::-webkit-details-marker {
 .hero-brand-lockup__logo {
   position: relative;
   z-index: 0;
-  /* Transparent white line art — light drop so strokes hold on busy photo highlights */
-  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
-  /* Cancel vertical growth from 2× size (h-28 vs prior h-14 → ±1.75rem) */
-  margin-block: -1.75rem;
-  /* Tuck into PNG padding so brim can meet the “B”, with a few px clear of the face */
-  margin-inline-end: -0.8rem;
-  /* Lift so the right brim arcs across the “B” (title stays above via z-index) */
-  transform: translateY(-1.15rem);
+  /* Transparent white line art — pine drop so thin strokes hold on busy photo highlights */
+  filter:
+    drop-shadow(0 1px 1px color-mix(in srgb, var(--brand-pine) 70%, transparent))
+    drop-shadow(0 0 3px color-mix(in srgb, var(--brand-pine) 55%, transparent));
+  /* Cancel vertical growth from oversized marks (h-20 vs title ~2.25rem → ±1.375rem) */
+  margin-block: -1.375rem;
+  /* Lift so brims sit near the title midline (title stays above via z-index) */
+  transform: translateY(-0.85rem);
+}
+
+.hero-brand-lockup__logo--left {
+  /* Tuck into PNG padding so right brim can meet the “B”, face clears a few px */
+  margin-inline-end: -0.55rem;
+}
+
+.hero-brand-lockup__logo--right {
+  /* Mirror tuck into the end of “Bar” */
+  margin-inline-start: -0.55rem;
 }
 
 .hero-brand-lockup .hero-brand-mark {
@@ -400,19 +410,33 @@ summary::-webkit-details-marker {
 
 @media (min-width: 640px) {
   .hero-brand-lockup__logo {
-    /* sm: h-32 vs prior h-16 */
-    margin-block: -2rem;
-    margin-inline-end: -0.95rem;
-    transform: translateY(-1.35rem);
+    /* sm: h-24 */
+    margin-block: -1.5rem;
+    transform: translateY(-1rem);
+  }
+
+  .hero-brand-lockup__logo--left {
+    margin-inline-end: -0.65rem;
+  }
+
+  .hero-brand-lockup__logo--right {
+    margin-inline-start: -0.65rem;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-brand-lockup__logo {
-    /* lg: h-36 vs prior 4.5rem */
-    margin-block: -2.25rem;
-    margin-inline-end: -1.1rem;
-    transform: translateY(-1.5rem);
+    /* lg: h-28 */
+    margin-block: -1.75rem;
+    transform: translateY(-1.15rem);
+  }
+
+  .hero-brand-lockup__logo--left {
+    margin-inline-end: -0.8rem;
+  }
+
+  .hero-brand-lockup__logo--right {
+    margin-inline-start: -0.8rem;
   }
 }
 

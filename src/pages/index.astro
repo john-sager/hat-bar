@@ -134,21 +134,31 @@ const heroSlides = [
       Desktop: whole stack bottom-anchored (md:justify-end).
     -->
     <div class="hero-viewport relative mx-auto flex max-w-6xl flex-col justify-start px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-[max(1.25rem,env(safe-area-inset-top,0px))] sm:px-6 sm:pb-16 md:justify-end md:pt-20 lg:pb-20">
-      <!-- Brand mark beside hero title — oversized white strokes; row height stays on the title -->
+      <!-- Brand lockup — split women flanking title (same size each; row height stays on the title) -->
       <div class="hero-brand-lockup flex max-w-full items-center gap-0">
         <img
-          src="/images/brand/women-only-full-white.png"
-          srcset="/images/brand/women-only-full-white.png 1x, /images/brand/women-only-full-white@2x.png 2x"
+          src="/images/brand/women-only-left-white.png"
+          srcset="/images/brand/women-only-left-white.png 1x, /images/brand/women-only-left-white@2x.png 2x"
           alt=""
-          width="224"
-          height="224"
-          class="hero-brand-lockup__logo h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32 lg:h-36 lg:w-36"
+          width="226"
+          height="226"
+          class="hero-brand-lockup__logo hero-brand-lockup__logo--left h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24 lg:h-28 lg:w-28"
           loading="eager"
           decoding="async"
         />
         <p class="hero-brand-mark font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
           Branded Hat Bar
         </p>
+        <img
+          src="/images/brand/women-only-right-white.png"
+          srcset="/images/brand/women-only-right-white.png 1x, /images/brand/women-only-right-white@2x.png 2x"
+          alt=""
+          width="226"
+          height="226"
+          class="hero-brand-lockup__logo hero-brand-lockup__logo--right h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24 lg:h-28 lg:w-28"
+          loading="eager"
+          decoding="async"
+        />
       </div>
       <h1 class="hero-tagline mt-3 max-w-2xl font-display text-4xl font-semibold tracking-tight text-brand-white sm:text-5xl lg:text-[3.35rem]">
         <span>Your story, </span><span class="hero-script hero-tagline__branded">branded</span><span class="hero-tagline__period">.</span>
