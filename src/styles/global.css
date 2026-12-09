@@ -376,8 +376,11 @@ summary::-webkit-details-marker {
  */
 .hero-brand-lockup {
   align-self: flex-start;
-  /* Mobile text-only mark — wide; height follows wordmark aspect */
-  width: min(88vw, 20.5rem);
+  /*
+   * Mobile text-only mark — sized so BRANDED reads near the tagline
+   * (text-4xl ≈ 2.25rem), not the earlier oversized wordmark.
+   */
+  width: min(62vw, 11.5rem);
   height: auto;
   overflow: visible;
 }
