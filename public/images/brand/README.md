@@ -18,9 +18,12 @@ Extracted from the same source mark (crop + mask, not redrawn). Lettering remove
 
 | File | Notes |
 |---|---|
-| `women-only-circle-optical-large.png` (+ `@2x`) | **Try first** beside mobile hero title — larger faces in the same disc |
-| `women-only-circle-optical-large-on-cream.png` (+ `@2x`) | Cream disc `#FAF6EF` for busy backgrounds |
-| `women-only-circle-tight-faces.png` (+ `@2x`) | Tighter crop / more face prominence |
+| `women-only-circle-tight-faces-nudge-large.png` (+ `@2x`) | **John pick (refined D)** — tight faces, nudged down/right, scaled larger |
+| `women-only-circle-d-refined.png` (+ `@2x`) | Alias of nudge-large (same pixels) |
+| `women-only-circle-tight-faces-nudge-large-on-cream.png` (+ `@2x`) | Cream disc `#FAF6EF` of refined D |
+| `women-only-circle-optical-large.png` (+ `@2x`) | Earlier optical-large candidate (centered) |
+| `women-only-circle-optical-large-on-cream.png` (+ `@2x`) | Cream disc of optical-large |
+| `women-only-circle-tight-faces.png` (+ `@2x`) | Original D tight crop (left brim tighter to edge) |
 | `women-only-circle-balanced.png` (+ `@2x`) | Mid scale with more margin |
 | `women-only-circle-empty-lower.png` (+ `@2x`) | Original art placement; empty lower where text was |
 | `women-only-transparent.png` / `-512` / `-256` / `-hires` | Line art only, no disc |
