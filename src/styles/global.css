@@ -83,7 +83,7 @@
 }
 
 .site-brand {
-  /* Mobile: brand mark lives in sticky footer; floating chip is desktop-only */
+  /* Mobile: circular logo lives in the hero; floating chip is desktop-only */
   left: max(0.75rem, env(safe-area-inset-left, 0px));
   display: none;
   max-width: min(16.5rem, calc(100vw - 1.5rem));
@@ -369,19 +369,76 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand mark — full Cormorant lockup, title case (not all-caps).
- * Tagline keeps Great Vibes only on lowercase “branded”.
+ * Hero brand lockup:
+ *   Mobile — raster extract of BRANDED / hat bar only (#d6a994, no drawing),
+ *            scaled up into space freed by dropping faces.
+ *   sm+    — full original logo (women + lettering) at source face:type ratio.
  */
-.hero-brand-mark {
-  display: inline-block;
+.hero-brand-lockup {
   align-self: flex-start;
-  max-width: 100%;
-  font-family: var(--font-display);
-  text-transform: none;
-  color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  -webkit-font-smoothing: antialiased;
+  /*
+   * Mobile text-only mark — sized so BRANDED reads near the tagline
+   * (text-4xl ≈ 2.25rem), not the earlier oversized wordmark.
+   */
+  width: min(62vw, 11.5rem);
+  height: auto;
+  overflow: visible;
+}
+
+.hero-brand-lockup__wordmark,
+.hero-brand-lockup__logo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
+}
+
+.hero-brand-lockup__wordmark {
+  display: block;
+  margin-bottom: -0.35rem;
+  padding-top: 0.2rem;
+}
+
+/* Full logo hidden on mobile */
+.hero-brand-lockup__logo {
+  display: none;
+  margin-bottom: -0.55rem;
+}
+
+@media (min-width: 640px) {
+  .hero-brand-lockup {
+    width: 15rem;
+  }
+
+  .hero-brand-lockup__wordmark {
+    display: none;
+  }
+
+  .hero-brand-lockup__logo {
+    display: block;
+    margin-bottom: -0.55rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-brand-lockup {
+    width: 17rem;
+  }
+
+  .hero-brand-lockup__logo {
+    margin-bottom: -0.65rem;
+  }
+}
+
+.hero-tagline {
+  margin-top: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-tagline {
+    margin-top: 0;
+  }
 }
 
 /* Tagline accent — lowercase “branded” only */
