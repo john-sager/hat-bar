@@ -134,17 +134,25 @@ const heroSlides = [
       Desktop: whole stack bottom-anchored (md:justify-end).
     -->
     <div class="hero-viewport relative mx-auto flex max-w-6xl flex-col justify-start px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-[max(0.5rem,env(safe-area-inset-top,0px))] sm:px-6 sm:pb-16 md:justify-end md:pt-12 lg:pb-20">
-      <!-- Original lockup — white faces + tagline-mix terracotta type; brand name in the logo -->
-      <div class="hero-brand-lockup">
+      <!--
+        Mobile: HTML wordmark only (Bodoni Moda + Monsieur La Doulaise, #d6a994).
+        sm+: full raster logo with drawing (pre–Ann-shrink size).
+      -->
+      <div class="hero-brand-lockup" role="img" aria-label="Branded Hat Bar">
+        <div class="hero-brand-wordmark" aria-hidden="true">
+          <p class="hero-brand-wordmark__branded">BRANDED</p>
+          <p class="hero-brand-wordmark__hatbar">hat bar</p>
+        </div>
         <img
           src="/images/brand/logo-circle-transparent.png"
           srcset="/images/brand/logo-circle-transparent.png 1x, /images/brand/logo-circle-transparent@2x.png 2x"
-          alt="Branded Hat Bar"
+          alt=""
           width="512"
-          height="370"
+          height="404"
           class="hero-brand-lockup__logo"
           loading="eager"
           decoding="async"
+          aria-hidden="true"
         />
       </div>
       <h1 class="hero-tagline max-w-2xl font-display text-4xl font-semibold tracking-tight text-brand-white sm:text-5xl lg:text-[3.35rem]">
