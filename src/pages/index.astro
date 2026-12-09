@@ -144,14 +144,17 @@ const heroSlides = [
         A mobile custom hat bar for celebrations big and small in Cypress &amp; Greater Houston. You bring the guests — we bring the style and the fire.
       </p>
       <div class="mt-auto pt-8 md:mt-7 md:pt-0">
-        <CallTextCta
-          variant="onDark"
-          showEmail={false}
-          showNumber={false}
-          smsMessage="Hi Ann & Nicole! I'd love to check availability for Branded Hat Bar."
-        />
+        <!-- Mobile: Contact lives in sticky footer; keep hero CTA for md+ -->
+        <div class="hidden md:block">
+          <CallTextCta
+            variant="onDark"
+            showEmail={false}
+            showNumber={false}
+            smsMessage="Hi Ann & Nicole! I'd love to check availability for Branded Hat Bar."
+          />
+        </div>
         <!-- Progress dots — bottom-right on mobile; left-aligned with copy on md+ -->
-        <div class="hero-slideshow__dots mt-8 flex items-center justify-end gap-2 md:justify-start" aria-hidden="true">
+        <div class="hero-slideshow__dots mt-8 flex items-center justify-end gap-2 md:mt-8 md:justify-start" aria-hidden="true">
           {heroSlides.map((_, index) => (
             <span class:list={['hero-slideshow__dot', index === 0 && 'hero-slideshow__dot--primary']}></span>
           ))}
