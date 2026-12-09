@@ -18,9 +18,15 @@ Extracted from the same source mark (crop + mask, not redrawn). Lettering remove
 
 | File | Notes |
 |---|---|
-| `women-only-circle-tight-faces-nudge-large.png` (+ `@2x`) | **John pick (refined D)** — tight faces, nudged down/right, scaled larger |
-| `women-only-circle-d-refined.png` (+ `@2x`) | Alias of nudge-large (same pixels) |
-| `women-only-circle-tight-faces-nudge-large-on-cream.png` (+ `@2x`) | Cream disc `#FAF6EF` of refined D |
+| `women-only-circle-tight-faces-d2.png` (+ `@2x`) | **D″** — from D′, left + slight downscale, equal small brim clip |
+| `women-only-circle-d-double-prime.png` (+ `@2x`) | Alias of D″ |
+| `women-only-circle-tight-faces-d2-on-cream.png` (+ `@2x`) | Cream disc of D″ |
+| `women-only-circle-tight-faces-e-nudge-noclip.png` (+ `@2x`) | **E** — from original D, slight right+down, no scale, no clip |
+| `women-only-circle-e-nudge-noclip.png` (+ `@2x`) | Alias of E |
+| `women-only-circle-tight-faces-e-nudge-noclip-on-cream.png` (+ `@2x`) | Cream disc of E |
+| `women-only-circle-tight-faces-nudge-large.png` (+ `@2x`) | **D′** — nudged down/right, scaled larger |
+| `women-only-circle-d-refined.png` (+ `@2x`) | Alias of D′ |
+| `women-only-circle-tight-faces-nudge-large-on-cream.png` (+ `@2x`) | Cream disc of D′ |
 | `women-only-circle-optical-large.png` (+ `@2x`) | Earlier optical-large candidate (centered) |
 | `women-only-circle-optical-large-on-cream.png` (+ `@2x`) | Cream disc of optical-large |
 | `women-only-circle-tight-faces.png` (+ `@2x`) | Original D tight crop (left brim tighter to edge) |
