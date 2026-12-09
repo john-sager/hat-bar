@@ -117,11 +117,6 @@
   --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
   /* Real Great Vibes only — avoid system script fallbacks */
   --font-script: 'Great Vibes', cursive;
-  /* Original-logo wordmark recreation (mobile HTML lockup) — free Google Fonts */
-  --font-logo-branded: 'Bodoni Moda', 'Times New Roman', serif;
-  --font-logo-hatbar: 'Monsieur La Doulaise', cursive;
-  /* Matches .hero-tagline__branded: color-mix(terracotta 72%, sand 28%) */
-  --color-logo-wordmark: #d6a994;
 
   /* Editorial Radii & Spacing */
   --radius-card: 1.25rem;
