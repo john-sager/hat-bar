@@ -368,11 +368,90 @@ summary::-webkit-details-marker {
  * 3 slides × ~5s = 15s loop. Dissolves overlap ~1.2s so frames never dip to flat pine.
  * prefers-reduced-motion: first slide only, no animation.
  */
+/*
+ * Hero brand mark — full Cormorant lockup, title case (not all-caps).
+ * Tagline keeps Great Vibes only on lowercase “branded”.
+ */
+.hero-brand-mark {
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  font-family: var(--font-display);
+  text-transform: none;
+  color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tagline accent — lowercase “branded” only */
+.hero-script {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  line-height: 1;
+  vertical-align: baseline;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-tagline__branded {
+  /* Lowercase “branded” — creamy terracotta Great Vibes */
+  color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
+  font-size: 1.18em;
+  letter-spacing: -0.01em;
+  padding-inline: 0.02em 0.03em;
+  margin-inline: 0;
+  transform: translateY(0.03em);
+}
+
+.hero-tagline__period {
+  /* Slight pull-in for script slant without colliding with the d-swash */
+  margin-inline-start: -0.04em;
+}
+
+/* Mobile full-bleed hero height — svh fallback, dvh when supported */
+.hero-viewport {
+  min-height: 100svh;
+  min-height: 100dvh;
+}
+
+@media (min-width: 768px) {
+  .hero-viewport {
+    min-height: 88svh;
+  }
+}
+
 .hero-slideshow__slide {
   opacity: 0;
   will-change: opacity;
   animation: hero-slideshow-crossfade 15s linear infinite;
 }
+
+/*
+ * Mobile: light zoom + pan. Landscape slides only crop horizontally in a tall
+ * phone frame unless scaled. Nicole biases right; ribbon/vineyard bias up so
+ * product sits in the mid band between top copy and bottom CTA.
+ */
+@media (max-width: 767px) {
+  /* Slight zoom-out vs prior 1.06; origin keeps founders + work band */
+  .hero-slideshow__slide.hero-slide-focus--nicole {
+    transform: scale(1.02);
+    transform-origin: 55% 52%;
+  }
+
+  .hero-slideshow__slide.hero-slide-focus--ribbon {
+    transform: scale(1.1);
+    transform-origin: 50% 35%;
+  }
+
+  .hero-slideshow__slide.hero-slide-focus--vineyard {
+    transform: scale(1.06);
+    transform-origin: 50% 30%;
+  }
+}
+
 
 .hero-slideshow__slide:nth-child(1) {
   animation-name: hero-slideshow-crossfade-primary;

@@ -15,6 +15,8 @@ interface Props {
   emailSubject?: string;
   /** Show secondary mailto link below the primary Contact Us button */
   showEmail?: boolean;
+  /** Override inline phone number (defaults to siteConfig.phone.showNumberInline) */
+  showNumber?: boolean;
   /** Center-align button group */
   align?: 'left' | 'center';
   /** Optional extra classes on wrapper */
@@ -25,6 +27,7 @@ const {
   variant = 'default',
   emailSubject = 'Branded Hat Bar Inquiry',
   showEmail = true,
+  showNumber,
   align = 'left',
   class: className = '',
 } = Astro.props;
@@ -32,7 +35,8 @@ const {
 const telHref = getTelHref();
 const mailtoHref = getMailtoHref(emailSubject);
 const contactLabel = siteConfig.phone.contactLabel;
-const showDisplayNumber = siteConfig.phone.showNumberInline && Boolean(siteConfig.phone.displayNumber);
+const showDisplayNumber =
+  (showNumber ?? siteConfig.phone.showNumberInline) && Boolean(siteConfig.phone.displayNumber);
 
 const contactButtonClasses = {
   default:
