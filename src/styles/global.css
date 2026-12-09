@@ -369,15 +369,15 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand lockup — original circular logo (ink + terracotta BRANDED / hat bar).
- * Tight content-cropped transparent PNG; object-fit cover fills a prominent box;
- * short optical gap to the tagline (negative margin eats residual PNG pad).
+ * Hero brand lockup — original logo (white faces + tagline-mix terracotta type).
+ * Type color matches `.hero-tagline__branded`: color-mix(terracotta 72%, sand 28%) = #d6a994.
+ * Recomposed asset: smaller faces, tighter faces↔wordmark; cover fills the frame.
  */
 .hero-brand-lockup {
   align-self: flex-start;
-  /* Mobile-first prominent frame — slightly taller than wide to match crop aspect */
-  width: min(48vw, 13rem);
-  height: min(52vw, 14rem);
+  /* Wider-than-tall frame matches recomposed mark (type-forward) */
+  width: min(52vw, 14rem);
+  height: min(42vw, 11.25rem);
   overflow: hidden;
 }
 
@@ -389,39 +389,39 @@ summary::-webkit-details-marker {
   object-position: center bottom;
   /* White face strokes — light pine drop so edges hold on busy photo highlights */
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
-  /* Pull tagline up under “hat bar” script */
-  margin-bottom: -0.55rem;
+  /* Pull tagline hard under “hat bar” */
+  margin-bottom: -0.85rem;
 }
 
 @media (min-width: 640px) {
   .hero-brand-lockup {
-    width: 15rem;
-    height: 16.25rem;
+    width: 16rem;
+    height: 12.75rem;
   }
 
   .hero-brand-lockup__logo {
-    margin-bottom: -0.65rem;
+    margin-bottom: -1rem;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-brand-lockup {
-    width: 17rem;
-    height: 18.5rem;
+    width: 18rem;
+    height: 14.25rem;
   }
 
   .hero-brand-lockup__logo {
-    margin-bottom: -0.75rem;
+    margin-bottom: -1.15rem;
   }
 }
 
 .hero-tagline {
-  margin-top: 0.15rem;
+  margin-top: 0;
 }
 
 @media (min-width: 640px) {
   .hero-tagline {
-    margin-top: 0.2rem;
+    margin-top: 0;
   }
 }
 

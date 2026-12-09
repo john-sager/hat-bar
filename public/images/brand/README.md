@@ -7,17 +7,17 @@
 | `logo-circle.png` | Primary 256×256 circle (header / UI) — white disc + **BRANDED / hat bar** text |
 | `logo-circle@2x.png` | 512×512 retina companion |
 | `logo-circle-on-cream.png` | Optional cream-backed circle for busy photo backgrounds |
-| `logo-circle-transparent.png` | Hero lockup: **no white disc**; **white** face strokes + terracotta BRANDED / hat bar (tight crop) |
+| `logo-circle-transparent.png` | Hero lockup: **no white disc**; **white** faces + BRANDED / hat bar in tagline mix `#d6a994` |
 | `logo-circle-transparent@2x.png` | Retina companion for transparent hero lockup |
-| `logo-circle-transparent-hires.png` | Pre-resize transparent crop from `@2x` master (optional) |
-| `logo-circle-transparent-terracotta-ink.png` (+ `@2x`, `-hires`) | Alt extract: terracotta face strokes + terracotta wordmark |
-| `logo-circle-on-cream-soft.png` (+ `@2x`) | Soft cream disc + white faces + terracotta type (fallback if transparent type looks weak) |
+| `logo-circle-transparent-hires.png` | Pre-resize recomposed mark (optional) |
+| `logo-circle-transparent-terracotta-ink.png` (+ `@2x`, `-hires`) | Alt: faces + type both `#d6a994` |
+| `logo-circle-on-cream-soft.png` (+ `@2x`) | Soft cream disc fallback |
 
 Favicons live in `public/`: `favicon.ico`, `favicon-32.png`, `favicon-16.png`, `favicon.png` (32), `apple-touch-icon.png` (cream 180).
 
-Homepage hero uses `logo-circle-transparent.png` (+ `@2x`) — white faces, terracotta wordmark, no separate “Branded Hat Bar” heading.
+Homepage hero uses `logo-circle-transparent.png` (+ `@2x`) — white faces, type color matches `.hero-tagline__branded` (`color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%)` → `#d6a994`). Recomposed: faces scaled down, tighter faces↔wordmark, type slightly enlarged.
 
-**Extract notes:** dual-channel un-premultiply against white (achromatic ink vs warm terracotta) → solid RGB + coverage alpha. Avoids washed mid-alpha terracotta fringe from a single white→alpha pass.
+**Extract notes:** dual-channel un-premultiply → solid RGB + coverage alpha; then recompose for hierarchy/spacing/color.
 
 ## Canonical women-only circle marks (not wired yet)
 
