@@ -369,25 +369,22 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand mark — full Great Vibes lockup (matches great-vibes-full-lockup-ref).
- * Creamy terracotta; mild tracking so word swashes stay readable.
+ * Hero brand mark — mixed lockup:
+ * Great Vibes “Branded” + upright Cormorant “Hat” / “Bar”.
  */
 .hero-brand-mark {
-  display: inline-block;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   align-self: flex-start;
   max-width: 100%;
-  font-family: var(--font-script);
-  font-weight: 400;
-  font-style: normal;
-  font-synthesis: none;
+  gap: 0.28em;
   color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
-  letter-spacing: -0.015em;
-  word-spacing: 0.04em;
-  line-height: 1.15;
-  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
-/* Tagline accent — lowercase “branded” only */
+/* Shared Great Vibes — mark “Branded” + tagline “branded” */
 .hero-script {
   display: inline-block;
   font-family: var(--font-script);
@@ -397,6 +394,16 @@ summary::-webkit-details-marker {
   line-height: 1;
   vertical-align: baseline;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Mark “Branded”: real Great Vibes; mild tighten so B swash doesn’t crowd Hat */
+.hero-brand-mark .hero-script {
+  font-size: 1.06em;
+  letter-spacing: -0.02em;
+  padding-inline: 0;
+  margin-inline: -0.04em 0;
+  transform: scaleX(0.92) translateY(0.02em);
+  transform-origin: 0% 55%;
 }
 
 .hero-tagline__branded {
