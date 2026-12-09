@@ -153,13 +153,13 @@ summary::-webkit-details-marker {
 
 /*
  * Hero slideshow — CSS-only soft crossfade (0 client JS).
- * 3 slides × ~7s = 21s loop. Dissolves overlap ~1.6s so frames never dip to flat pine.
+ * 3 slides × ~5s = 15s loop. Dissolves overlap ~1.2s so frames never dip to flat pine.
  * prefers-reduced-motion: first slide only, no animation.
  */
 .hero-slideshow__slide {
   opacity: 0;
   will-change: opacity;
-  animation: hero-slideshow-crossfade 21s linear infinite;
+  animation: hero-slideshow-crossfade 15s linear infinite;
 }
 
 .hero-slideshow__slide:nth-child(1) {
@@ -169,28 +169,28 @@ summary::-webkit-details-marker {
 }
 
 .hero-slideshow__slide:nth-child(2) {
-  animation-delay: 7s;
+  animation-delay: 5s;
 }
 
 .hero-slideshow__slide:nth-child(3) {
-  animation-delay: 14s;
+  animation-delay: 10s;
 }
 
 /*
- * Soft overlapping dissolve (~1.6s ≈ 7.6% of 21s).
+ * Soft overlapping dissolve (~1.2s ≈ 8% of 15s).
  * Fade-out starts at the next slide’s delay (33.333%) so both opacities blend.
  */
 @keyframes hero-slideshow-crossfade {
   0% {
     opacity: 0;
   }
-  7.6% {
+  8% {
     opacity: 1;
   }
   33.333% {
     opacity: 1;
   }
-  40.95% {
+  41.333% {
     opacity: 0;
   }
   100% {
@@ -206,10 +206,10 @@ summary::-webkit-details-marker {
   33.333% {
     opacity: 1;
   }
-  40.95% {
+  41.333% {
     opacity: 0;
   }
-  92.4% {
+  92% {
     opacity: 0;
   }
   100% {
@@ -223,7 +223,7 @@ summary::-webkit-details-marker {
   height: 0.375rem;
   border-radius: 9999px;
   background-color: color-mix(in srgb, var(--brand-white) 38%, transparent);
-  animation: hero-slideshow-dot 21s linear infinite;
+  animation: hero-slideshow-dot 15s linear infinite;
 }
 
 .hero-slideshow__dot:nth-child(1) {
@@ -233,11 +233,11 @@ summary::-webkit-details-marker {
 }
 
 .hero-slideshow__dot:nth-child(2) {
-  animation-delay: 7s;
+  animation-delay: 5s;
 }
 
 .hero-slideshow__dot:nth-child(3) {
-  animation-delay: 14s;
+  animation-delay: 10s;
 }
 
 @keyframes hero-slideshow-dot {
@@ -245,7 +245,7 @@ summary::-webkit-details-marker {
   33.333% {
     background-color: color-mix(in srgb, var(--brand-white) 88%, transparent);
   }
-  40.95%,
+  41.333%,
   100% {
     background-color: color-mix(in srgb, var(--brand-white) 38%, transparent);
   }
@@ -256,8 +256,8 @@ summary::-webkit-details-marker {
   33.333% {
     background-color: color-mix(in srgb, var(--brand-white) 88%, transparent);
   }
-  40.95%,
-  92.4% {
+  41.333%,
+  92% {
     background-color: color-mix(in srgb, var(--brand-white) 38%, transparent);
   }
   100% {
