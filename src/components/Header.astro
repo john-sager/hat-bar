@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import logoSquare from '../assets/images/brand-logo-square.png';
 import { siteConfig } from '../config/site';
 import Icons from './Icons.astro';
 ---
@@ -11,7 +9,7 @@ import Icons from './Icons.astro';
   - Top-right Follow Us → Instagram fades away on scroll
   Contact lives in the hero (desktop) and MobileStickyBar (mobile).
   CSS scroll-driven animation only (0 client JS).
-  NOTE: Replace `logoSquare` with a transparent SVG when available.
+  Logo: handoff circular mark (public/images/brand/logo-circle.png + @2x).
 -->
 <header class="site-chrome" aria-label="Site">
   <a
@@ -20,13 +18,15 @@ import Icons from './Icons.astro';
     aria-label={`${siteConfig.name} — Home`}
   >
     <span class="site-brand__mark">
-      <Image
-        src={logoSquare}
+      <img
+        src="/images/brand/logo-circle.png"
+        srcset="/images/brand/logo-circle.png 1x, /images/brand/logo-circle@2x.png 2x"
+        width="64"
+        height="64"
         alt=""
-        width={80}
-        height={80}
         class="h-full w-full object-contain"
         loading="eager"
+        decoding="async"
       />
     </span>
     <span class="site-brand__text">

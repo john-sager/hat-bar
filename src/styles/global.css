@@ -92,16 +92,18 @@
 
 .site-brand__mark {
   display: flex;
-  height: 2.35rem;
-  width: 2.35rem;
+  height: 2.75rem;
+  width: 2.75rem;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border: 1px solid var(--line-subtle);
+  border: 0;
   border-radius: 9999px;
-  background-color: var(--surface-logo);
-  padding: 0.1rem;
+  /* Logo PNG already includes the white disc; keep chip chrome transparent */
+  background-color: transparent;
+  padding: 0;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--brand-pine) 18%, transparent);
 }
 
 .site-brand__text {
