@@ -271,8 +271,7 @@ summary::-webkit-details-marker {
 
 /* Native HTML Popover API dialogs (top-layer, zero client JS) */
 .contact-popover,
-.service-popover,
-.social-popover {
+.service-popover {
   position: fixed;
   inset: 0;
   margin: auto;
@@ -302,29 +301,22 @@ summary::-webkit-details-marker {
   width: min(calc(100vw - 1.5rem), 38rem);
 }
 
-.social-popover {
-  width: min(calc(100vw - 2rem), 22rem);
-}
-
 .contact-popover:popover-open,
-.service-popover:popover-open,
-.social-popover:popover-open {
+.service-popover:popover-open {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
 
 @starting-style {
   .contact-popover:popover-open,
-  .service-popover:popover-open,
-  .social-popover:popover-open {
+  .service-popover:popover-open {
     opacity: 0;
     transform: translateY(10px) scale(0.97);
   }
 }
 
 .contact-popover::backdrop,
-.service-popover::backdrop,
-.social-popover::backdrop {
+.service-popover::backdrop {
   background-color: color-mix(in srgb, var(--brand-pine) 54%, transparent);
   backdrop-filter: blur(4px);
   opacity: 0;
@@ -335,17 +327,37 @@ summary::-webkit-details-marker {
 }
 
 .contact-popover:popover-open::backdrop,
-.service-popover:popover-open::backdrop,
-.social-popover:popover-open::backdrop {
+.service-popover:popover-open::backdrop {
   opacity: 1;
 }
 
 @starting-style {
   .contact-popover:popover-open::backdrop,
-  .service-popover:popover-open::backdrop,
-  .social-popover:popover-open::backdrop {
+  .service-popover:popover-open::backdrop {
     opacity: 0;
   }
+}
+
+/* Mobile sticky bare social icons — no chrome until hover */
+.sticky-social {
+  display: inline-flex;
+  min-height: 48px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.sticky-social:hover,
+.sticky-social:focus-visible {
+  border-color: var(--line-subtle);
+  background-color: color-mix(in srgb, var(--surface-sand) 70%, transparent);
 }
 
 /*

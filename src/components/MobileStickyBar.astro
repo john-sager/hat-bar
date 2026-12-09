@@ -4,15 +4,15 @@ import Icons from './Icons.astro';
 ---
 
 <!--
-  Mobile-only sticky footer: Contact Us (primary) + ghost IG/FB (opens social popover).
-  Desktop social UX unchanged this pass — floating top Follow Us stays on md+.
+  Mobile-only sticky footer: Contact Us (primary) + bare IG / FB icon links.
+  No button chrome by default; subtle hover only. Desktop social unchanged.
 -->
 <aside
   aria-label="Quick contact and social"
   class="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-surface/95 backdrop-blur-md shadow-[var(--shadow-bar)] md:hidden"
   style="padding-bottom: env(safe-area-inset-bottom, 0px);"
 >
-  <div class="mx-auto flex max-w-lg items-center gap-2.5 px-4 py-2.5">
+  <div class="mx-auto flex max-w-lg items-center gap-2 px-4 py-2.5">
     <button
       type="button"
       popovertarget="contact-dialog"
@@ -22,71 +22,47 @@ import Icons from './Icons.astro';
       <span>{siteConfig.phone.contactLabel}</span>
     </button>
 
-    <button
-      type="button"
-      popovertarget="social-dialog"
-      aria-haspopup="dialog"
-      aria-label="Follow us on social media"
-      class="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center gap-0.5 rounded-full border border-line-strong bg-surface/80 text-ink-secondary shadow-none transition-colors hover:border-line-strong hover:bg-surface-sand hover:text-ink active:bg-surface-sand"
-    >
-      <Icons name="instagram" class="h-3.5 w-3.5 shrink-0" />
-      <Icons name="facebook" class="h-3.5 w-3.5 shrink-0" />
-    </button>
-  </div>
-</aside>
-
-<!-- Native Popover API — zero client JS (same pattern as Contact dialog) -->
-<div
-  id="social-dialog"
-  popover="auto"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="social-dialog-title"
-  class="social-popover"
->
-  <div class="relative p-5 sm:p-6">
-    <button
-      type="button"
-      popovertarget="social-dialog"
-      popovertargetaction="hide"
-      aria-label="Close social links"
-      class="absolute right-3 top-3 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface-soft text-ink-secondary transition-colors hover:border-line-strong hover:bg-surface-sand hover:text-ink"
-    >
-      <Icons name="close" class="h-4 w-4" />
-    </button>
-
-    <p class="font-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-      {siteConfig.social.handle}
-    </p>
-    <h2
-      id="social-dialog-title"
-      class="mt-1 font-display text-2xl font-semibold text-ink"
-    >
-      Follow Us
-    </h2>
-    <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-      Event updates, pop-ups, and hat inspiration.
-    </p>
-
-    <div class="mt-5 grid gap-2.5">
+    <div class="flex shrink-0 items-center gap-0.5">
       <a
         href={siteConfig.social.instagram}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-line-strong bg-surface-soft px-5 py-3 font-ui text-sm font-semibold tracking-wide text-ink transition-colors hover:bg-surface-sand"
+        aria-label={`Instagram ${siteConfig.social.handle}`}
+        class="sticky-social"
       >
-        <Icons name="instagram" class="h-4 w-4 shrink-0 text-brand-terracotta-deep" />
-        <span>Instagram</span>
+        <!-- Filled Instagram glyph with brand gradient -->
+        <svg class="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="sticky-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f09433"></stop>
+              <stop offset="25%" stop-color="#e6683c"></stop>
+              <stop offset="50%" stop-color="#dc2743"></stop>
+              <stop offset="75%" stop-color="#cc2366"></stop>
+              <stop offset="100%" stop-color="#bc1888"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#sticky-ig-grad)"
+            d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+          ></path>
+        </svg>
       </a>
+
       <a
         href={siteConfig.social.facebook}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-line-strong bg-surface-soft px-5 py-3 font-ui text-sm font-semibold tracking-wide text-ink transition-colors hover:bg-surface-sand"
+        aria-label="Branded Hat Bar on Facebook"
+        class="sticky-social"
       >
-        <Icons name="facebook" class="h-4 w-4 shrink-0 text-brand-terracotta-deep" />
-        <span>Facebook</span>
+        <!-- Filled Facebook glyph in official blue -->
+        <svg class="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="#1877F2"
+            d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.17 2.09 15.92 2 14.6 2 11.6 2 9.5 3.79 9.5 7.15V9.5H7v4h2.5V22h4.5v-8.5z"
+          ></path>
+        </svg>
       </a>
     </div>
   </div>
-</div>
+</aside>
