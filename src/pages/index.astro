@@ -70,8 +70,8 @@ const heroSlides = [
     src: '/images/home/hero-party-branding.jpg',
     width: 1024,
     height: 682,
-    /* Nicole on the right — object-position + mobile zoom origin keep her in frame */
-    objectPosition: 'object-[82%_center] md:object-[68%_45%]',
+    /* Balanced crop: Ann + Nicole visible; Nicole only lightly clipped on far right */
+    objectPosition: 'object-[62%_48%] md:object-[58%_45%]',
     focusClass: 'hero-slide-focus--nicole',
   },
   {
@@ -96,7 +96,7 @@ const heroSlides = [
   description="Branded Hat Bar is a mobile custom hat bar for celebrations in Cypress & Greater Houston, TX — private parties, pop-ups, online hat builds, and transparent custom hat pricing."
 >
   <!-- 1. FULL-BLEED HERO (CSS-only soft crossfade; 0 client JS) -->
-  <section class="relative isolate min-h-[88svh] overflow-hidden bg-brand-pine text-ink-on-dark">
+  <section class="hero-viewport relative isolate overflow-hidden bg-brand-pine text-ink-on-dark">
     <div class="hero-slideshow absolute inset-0" aria-hidden="true">
       {heroSlides.map((slide, index) => (
         <img
@@ -133,7 +133,7 @@ const heroSlides = [
       CTA+dots sit at bottom via mt-auto so mid-frame subjects stay clear.
       Desktop: whole stack bottom-anchored (md:justify-end).
     -->
-    <div class="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-start px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-[max(1.25rem,env(safe-area-inset-top,0px))] sm:px-6 sm:pb-16 md:justify-end md:pt-20 lg:pb-20">
+    <div class="hero-viewport relative mx-auto flex max-w-6xl flex-col justify-start px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] pt-[max(1.25rem,env(safe-area-inset-top,0px))] sm:px-6 sm:pb-16 md:justify-end md:pt-20 lg:pb-20">
       <p class="font-display text-3xl font-semibold tracking-tight text-brand-white sm:text-4xl lg:text-5xl">
         {siteConfig.name}
       </p>
@@ -147,6 +147,8 @@ const heroSlides = [
         <CallTextCta
           variant="onDark"
           showEmail={false}
+          showNumber={false}
+          showSocial
           smsMessage="Hi Ann & Nicole! I'd love to check availability for Branded Hat Bar."
         />
         <!-- Subtle progress dots (decorative; CSS-synced to the slideshow) -->

@@ -368,6 +368,18 @@ summary::-webkit-details-marker {
  * 3 slides × ~5s = 15s loop. Dissolves overlap ~1.2s so frames never dip to flat pine.
  * prefers-reduced-motion: first slide only, no animation.
  */
+/* Mobile full-bleed hero height — svh fallback, dvh when supported */
+.hero-viewport {
+  min-height: 100svh;
+  min-height: 100dvh;
+}
+
+@media (min-width: 768px) {
+  .hero-viewport {
+    min-height: 88svh;
+  }
+}
+
 .hero-slideshow__slide {
   opacity: 0;
   will-change: opacity;
@@ -380,18 +392,19 @@ summary::-webkit-details-marker {
  * product sits in the mid band between top copy and bottom CTA.
  */
 @media (max-width: 767px) {
+  /* Mild zoom — keep Ann + Nicole + hats/customers in frame */
   .hero-slideshow__slide.hero-slide-focus--nicole {
-    transform: scale(1.12);
-    transform-origin: 88% 40%;
+    transform: scale(1.06);
+    transform-origin: 58% 42%;
   }
 
   .hero-slideshow__slide.hero-slide-focus--ribbon {
-    transform: scale(1.14);
+    transform: scale(1.1);
     transform-origin: 50% 35%;
   }
 
   .hero-slideshow__slide.hero-slide-focus--vineyard {
-    transform: scale(1.08);
+    transform: scale(1.06);
     transform-origin: 50% 30%;
   }
 }

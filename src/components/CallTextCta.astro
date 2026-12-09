@@ -15,6 +15,10 @@ interface Props {
   emailSubject?: string;
   /** Show secondary mailto link below the primary Contact Us button */
   showEmail?: boolean;
+  /** Override inline phone number (defaults to siteConfig.phone.showNumberInline) */
+  showNumber?: boolean;
+  /** Show bare IG/FB icon links (same treatment as mobile sticky) under the CTA */
+  showSocial?: boolean;
   /** Center-align button group */
   align?: 'left' | 'center';
   /** Optional extra classes on wrapper */
@@ -25,6 +29,8 @@ const {
   variant = 'default',
   emailSubject = 'Branded Hat Bar Inquiry',
   showEmail = true,
+  showNumber,
+  showSocial = false,
   align = 'left',
   class: className = '',
 } = Astro.props;
@@ -32,7 +38,8 @@ const {
 const telHref = getTelHref();
 const mailtoHref = getMailtoHref(emailSubject);
 const contactLabel = siteConfig.phone.contactLabel;
-const showDisplayNumber = siteConfig.phone.showNumberInline && Boolean(siteConfig.phone.displayNumber);
+const showDisplayNumber =
+  (showNumber ?? siteConfig.phone.showNumberInline) && Boolean(siteConfig.phone.displayNumber);
 
 const contactButtonClasses = {
   default:
@@ -52,6 +59,7 @@ const emailLinkClasses = {
 const alignmentClasses =
   align === 'center' ? 'items-center text-center' : 'items-stretch sm:items-start';
 const buttonRowAlignment = align === 'center' ? 'justify-center' : 'justify-start';
+const socialRowAlignment = align === 'center' ? 'justify-center' : 'justify-start';
 ---
 
 <div class:list={['flex flex-col gap-3', alignmentClasses, className]}>
@@ -68,6 +76,48 @@ const buttonRowAlignment = align === 'center' ? 'justify-center' : 'justify-star
       <span>{contactLabel}</span>
     </button>
   </div>
+
+  {showSocial && (
+    <div class:list={['flex items-center gap-2', socialRowAlignment]}>
+      <a
+        href={siteConfig.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Instagram ${siteConfig.social.handle}`}
+        class="sticky-social"
+      >
+        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="cta-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f09433"></stop>
+              <stop offset="25%" stop-color="#e6683c"></stop>
+              <stop offset="50%" stop-color="#dc2743"></stop>
+              <stop offset="75%" stop-color="#cc2366"></stop>
+              <stop offset="100%" stop-color="#bc1888"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#cta-ig-grad)"
+            d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+          ></path>
+        </svg>
+      </a>
+      <a
+        href={siteConfig.social.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Branded Hat Bar on Facebook"
+        class="sticky-social"
+      >
+        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="#1877F2"
+            d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.17 2.09 15.92 2 14.6 2 11.6 2 9.5 3.79 9.5 7.15V9.5H7v4h2.5V22h4.5v-8.5z"
+          ></path>
+        </svg>
+      </a>
+    </div>
+  )}
 
   {(showDisplayNumber || showEmail) && (
     <div
