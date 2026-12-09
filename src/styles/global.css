@@ -369,51 +369,19 @@ summary::-webkit-details-marker {
  * prefers-reduced-motion: first slide only, no animation.
  */
 /*
- * Hero brand lockup — women-only white strokes beside Cormorant title (mobile-first).
- * Mark is ~2× prior size; negative block margins keep the title-row height so the
- * logo can overflow into the photo / tagline while John tunes alignment.
+ * Hero brand lockup — women-only white strokes stacked above Cormorant title
+ * (mobile-first). Mark sits left-justified with a 0.25rem gap (Tailwind gap-1);
+ * no side-tuck / translate — vertical stack only.
  */
 .hero-brand-lockup {
   align-self: flex-start;
   overflow: visible;
-  /* Title paints above overlapping mark strokes */
-  isolation: isolate;
 }
 
 .hero-brand-lockup__logo {
-  position: relative;
-  z-index: 0;
+  display: block;
   /* Transparent white line art — light drop so strokes hold on busy photo highlights */
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
-  /* Cancel vertical growth from 2× size (h-28 vs prior h-14 → ±1.75rem) */
-  margin-block: -1.75rem;
-  /* Tuck into PNG padding so brim can meet the “B”, with a few px clear of the face */
-  margin-inline-end: -0.8rem;
-  /* Lift so the right brim arcs across the “B” (title stays above via z-index) */
-  transform: translateY(-1.15rem);
-}
-
-.hero-brand-lockup .hero-brand-mark {
-  position: relative;
-  z-index: 1;
-}
-
-@media (min-width: 640px) {
-  .hero-brand-lockup__logo {
-    /* sm: h-32 vs prior h-16 */
-    margin-block: -2rem;
-    margin-inline-end: -0.95rem;
-    transform: translateY(-1.35rem);
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-brand-lockup__logo {
-    /* lg: h-36 vs prior 4.5rem */
-    margin-block: -2.25rem;
-    margin-inline-end: -1.1rem;
-    transform: translateY(-1.5rem);
-  }
 }
 
 .hero-brand-mark {

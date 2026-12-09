@@ -40,4 +40,4 @@ No white disc. Same ink geometry as the circle masters; color via alpha.
 | `women-only-transparent.png` / `-512` / `-256` / `-hires` | Line art only, no disc |
 | `women-only-mark.svg` / `women-only-mark-tight.svg` | Traced SVG from cleaned bitmap |
 
-Homepage hero lockup uses `women-only-full-white.png` (+ `@2x`) beside the title. Desktop floating chip and other chrome still use `logo-circle.png` until further picks.
+Homepage hero lockup uses `women-only-full-white.png` (+ `@2x`) stacked above the title. Desktop floating chip and other chrome still use `logo-circle.png` until further picks.
