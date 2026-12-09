@@ -378,7 +378,7 @@ summary::-webkit-details-marker {
   display: inline-block;
   align-self: flex-start;
   max-width: 100%;
-  padding-bottom: 0.55em;
+  padding-bottom: 0.7em;
   /* Creamy terracotta so it reads on dark pine without competing with the white H1 */
   color: color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%);
   letter-spacing: -0.035em;
@@ -395,9 +395,9 @@ summary::-webkit-details-marker {
   bottom: 0;
   display: block;
   width: 100%;
-  height: 0.65em;
+  height: 0.82em;
   pointer-events: none;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 /* Mobile full-bleed hero height — svh fallback, dvh when supported */
