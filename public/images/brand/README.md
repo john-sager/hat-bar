@@ -15,7 +15,7 @@
 
 Favicons live in `public/`: `favicon.ico`, `favicon-32.png`, `favicon-16.png`, `favicon.png` (32), `apple-touch-icon.png` (cream 180).
 
-Homepage hero uses `logo-circle-transparent.png` (+ `@2x`) — white faces, type color matches `.hero-tagline__branded` (`color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%)` → `#d6a994`). Recomposed type-forward (faces ~0.55×, type ~1.18×); CSS lockup frame also scaled down for Ann’s pick.
+Homepage hero uses `logo-circle-transparent.png` (+ `@2x`) — white faces, type color matches `.hero-tagline__branded` (`color-mix(in srgb, var(--brand-terracotta) 72%, var(--brand-sand) 28%)` → `#d6a994`). Face:type ratio matches Ann’s source artwork (no face shrink); CSS scales the whole lockup (smaller on mobile, larger on desktop).
 
 **Extract notes:** dual-channel un-premultiply → solid RGB + coverage alpha; then recompose for hierarchy/spacing/color.
 

@@ -370,49 +370,47 @@ summary::-webkit-details-marker {
  */
 /*
  * Hero brand lockup — shared original logo (women + #d6a994 lettering).
- * Ann scale-down direction (d8d7ca4): whole mark reduced vs early oversized;
- * drawing smaller relative to type. One asset; CSS size steps up at sm/lg.
- * Mobile gets a modest bump for prominence without returning to the huge early size.
+ * PNG keeps Ann’s source face:type ratio (no 0.55×/0.68× face shrink).
+ * Mobile: whole lockup scaled down (Ann overall-size direction).
+ * Desktop: same asset, larger CSS width for presence.
  */
 .hero-brand-lockup {
   align-self: flex-start;
-  /* Mobile: ~10% above Ann’s 42vw/11.25rem frame */
+  /* Mobile Ann-scale overall size (~11–12rem wide); height follows intrinsic ratio */
   width: min(46vw, 12.25rem);
-  height: min(37vw, 9.75rem);
-  overflow: hidden;
+  height: auto;
+  overflow: visible;
 }
 
 .hero-brand-lockup__logo {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
   object-position: left bottom;
   /* White face strokes — light pine drop so edges hold on busy photo highlights */
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
   /* Keep tagline snug under “hat bar” */
-  margin-bottom: -0.55rem;
+  margin-bottom: -0.45rem;
 }
 
 @media (min-width: 640px) {
   .hero-brand-lockup {
-    width: 12.75rem;
-    height: 10.25rem;
+    width: 15rem;
   }
 
   .hero-brand-lockup__logo {
-    margin-bottom: -0.65rem;
+    margin-bottom: -0.55rem;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-brand-lockup {
-    width: 14.25rem;
-    height: 11.5rem;
+    width: 17rem;
   }
 
   .hero-brand-lockup__logo {
-    margin-bottom: -0.75rem;
+    margin-bottom: -0.65rem;
   }
 }
 
