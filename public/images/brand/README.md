@@ -18,10 +18,10 @@ Circular logo from Ann’s arched BRANDED hat bar mark. **Transparent** outside 
 | `logo-wordmark-transparent@2x.png` | Retina companion for mobile wordmark |
 | `logo-wordmark-transparent-hires.png` | Pre-resize wordmark extract (optional) |
 
-Favicons live in `public/`: `favicon.ico`, `favicon-32.png`, `favicon-16.png`, `favicon.png` (32), `apple-touch-icon.png` (cream 180).
+Favicons live in `public/` and are generated from `women-only-circle-full@2x.png` (same drawing-only mark as the desktop chip): `favicon.ico`, `favicon-32.png`, `favicon-16.png`, `favicon.png` (32), `apple-touch-icon.png` (180 on logo-canvas ivory).
 
 Homepage hero:
 - **Mobile:** `logo-wordmark-transparent.png` (+ `@2x`) — lettering only, scaled near tagline size.
 - **Desktop (sm+):** `logo-circle-transparent.png` (+ `@2x`) — full logo at source face:type ratio.
 
-Desktop floating chip and Contact popup use `women-only-circle-full.png` (drawing only, white disc).
+Desktop floating chip, Contact popup, and site favicons use `women-only-circle-full.png` (drawing only, white disc).
