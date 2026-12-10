@@ -34,21 +34,21 @@ const emailDisplay = siteConfig.email;
       <Icons name="close" class="h-4 w-4" />
     </button>
 
-    <!-- Header — larger women-only mark, optically nudged up/left (art bias in asset) -->
-    <div class="flex items-start gap-2.5 pr-10 -ml-2 -mt-2">
-      <div class="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-brand-white sm:h-24 sm:w-24">
+    <!-- Header — corner mark: wrapper nudge only (no img scale/translate/overflow clip) -->
+    <div class="flex items-start gap-2.5 pr-10 -ml-3 -mt-3 sm:-ml-4 sm:-mt-3.5">
+      <div class="h-20 w-20 shrink-0 rounded-full bg-brand-white sm:h-24 sm:w-24">
         <img
           src="/images/brand/women-only-circle-full.png"
           srcset="/images/brand/women-only-circle-full.png 1x, /images/brand/women-only-circle-full@2x.png 2x"
           alt="Branded Hat Bar logo"
           width="192"
           height="192"
-          class="h-full w-full origin-center scale-[1.12] object-contain -translate-x-1 -translate-y-2"
+          class="h-full w-full object-contain"
           loading="lazy"
           decoding="async"
         />
       </div>
-      <div class="min-w-0 pt-1">
+      <div class="min-w-0 pt-3 sm:pt-4">
         <p class="font-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
           Contact Ann &amp; Nicole
         </p>
