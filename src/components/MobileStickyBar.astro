@@ -23,10 +23,11 @@ const homeHref = isHome ? '#top' : '/';
   <div class="mx-auto flex max-w-lg items-center justify-between gap-3 overflow-visible px-4 py-2.5">
     <div class="flex min-w-0 flex-1 items-center gap-2 overflow-visible">
       <!-- Slot stays button-height so the flex row (and sticky bar) do not grow;
-           the mark itself is taller and overflows the bar. -->
+           width reserves most of the mark so Contact Us is not covered.
+           The mark itself is taller and overflows the bar vertically. -->
       <a
         href={homeHref}
-        class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center"
+        class="relative z-10 flex h-12 w-[5rem] shrink-0 items-center justify-center"
         aria-label={`${siteConfig.name} — Home`}
       >
         <img
@@ -36,7 +37,7 @@ const homeHref = isHome ? '#top' : '/';
           height="88"
           alt=""
           aria-hidden="true"
-          class="pointer-events-none absolute left-0 top-1/2 h-[5.5rem] w-[5.5rem] max-w-none -translate-y-1/2 object-contain drop-shadow-[0_1px_2px_rgba(63,74,73,0.22)]"
+          class="pointer-events-none absolute left-1/2 top-1/2 h-[5.5rem] w-[5.5rem] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_1px_2px_rgba(63,74,73,0.22)]"
           loading="eager"
           decoding="async"
         />
