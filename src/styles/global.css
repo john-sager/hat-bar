@@ -48,6 +48,8 @@
  * Floating chrome — no header bar / announcement strip / Follow Us.
  * Top-left brand chip (desktop md+): collapsed to logo by default;
  * hover / :focus-within expands name, place, and sticky-style social icons.
+ * Logo fills the left circle edge-to-edge (full chip height); text/socials
+ * stay on a fixed chip height so expand does not shift their alignment.
  * 0 client JS — CSS transitions only.
  */
 .site-chrome {
@@ -62,10 +64,12 @@
   z-index: 40;
   /* Mobile: circular logo lives in the hero; floating chip is desktop-only */
   display: none;
+  height: 3.25rem;
   max-width: min(22rem, calc(100vw - 1.5rem));
   align-items: stretch;
   gap: 0;
-  padding: 0.3rem;
+  /* No padding — mark fills the pill’s left circle edge-to-edge */
+  padding: 0;
   border: 1px solid var(--line-subtle);
   border-radius: 9999px;
   background-color: color-mix(in srgb, var(--surface-page) 88%, transparent);
@@ -74,6 +78,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   text-decoration: none;
+  overflow: hidden;
   transition:
     gap 220ms ease,
     padding 220ms ease,
@@ -88,12 +93,14 @@
   border-color: var(--line-strong);
   background-color: color-mix(in srgb, var(--surface-page) 96%, transparent);
   gap: 0.55rem;
-  padding: 0.3rem 0.7rem 0.3rem 0.3rem;
+  /* Right pad only — mark stays flush top/bottom/left at full chip height */
+  padding: 0 0.7rem 0 0;
 }
 
 .site-brand__home {
   display: inline-flex;
   min-width: 0;
+  height: 100%;
   align-items: stretch;
   gap: 0;
   color: inherit;
@@ -108,24 +115,19 @@
 
 .site-brand__mark {
   display: flex;
-  /*
-   * Fixed circle: fills the collapsed chip; when expanded, matches the
-   * content-row height (same as sticky social tap targets). Never use
-   * height/width:auto — the PNG intrinsic 256px blows out the chip.
-   */
-  height: 2.75rem;
-  width: 2.75rem;
+  /* Full chip height; width from aspect-ratio — never intrinsic 256px */
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  align-self: center;
+  align-self: stretch;
   overflow: hidden;
   border: 0;
   border-radius: 9999px;
-  /* Logo PNG already includes the white disc; keep chip chrome transparent */
   background-color: transparent;
   padding: 0;
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--brand-pine) 18%, transparent);
 }
 
 .site-brand__logo {
@@ -133,12 +135,9 @@
   height: 100%;
   width: 100%;
   max-width: none;
+  /* Asset is a full inscribed disc — fill mark edge-to-edge, no crop nudge */
   object-fit: cover;
-  /*
-   * Art sits low in the asset — bias the crop so faces read optically
-   * centered in the chip circle (Contact popup uses the same full mark).
-   */
-  object-position: center 62%;
+  object-position: center;
 }
 
 .site-brand__text {
