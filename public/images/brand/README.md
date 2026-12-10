@@ -15,7 +15,7 @@ Circular logo from Ann’s arched BRANDED hat bar mark. **Transparent** outside 
 | `logo-wordmark-transparent.png` | Hero lockup (mobile): raster extract of BRANDED / hat bar only (no drawing), `#d6a994` |
 | `logo-wordmark-transparent@2x.png` | Retina companion for mobile wordmark |
 | `logo-wordmark-transparent-hires.png` | Pre-resize wordmark extract (optional) |
-| `women-only-full-dark.png` | Mobile sticky: full (no brim clip) black `#121212` faces on transparent — overflow mark left of Contact Us |
+| `women-only-full-dark.png` | Mobile sticky: full (no brim clip) black `#121212` faces on transparent — compact home mark left of Contact Us |
 | `women-only-full-dark@2x.png` | Retina companion for sticky mark |
 
 Favicons live in `public/`: `favicon.ico`, `favicon-32.png`, `favicon-16.png`, `favicon.png` (32), `apple-touch-icon.png` (cream 180).
