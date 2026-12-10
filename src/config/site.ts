@@ -55,7 +55,7 @@ export const siteConfig = {
    */
   amazonStorefrontUrl: null as string | null,
 
-  /** Top chrome is floating brand + Follow Us only — no secondary page links. */
+  /** Top chrome is the desktop floating brand chip only — no secondary page links. */
   nav: [] as readonly { label: string; href: string }[],
 
   /** Footer-only destinations (brochure homepage + light utility pages). */
