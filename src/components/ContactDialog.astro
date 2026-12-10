@@ -34,8 +34,8 @@ const emailDisplay = siteConfig.email;
       <Icons name="close" class="h-4 w-4" />
     </button>
 
-    <!-- Header — larger women-only mark, top-left justified -->
-    <div class="flex items-start gap-3 pr-10 -ml-1 -mt-1">
+    <!-- Header — larger women-only mark, optically nudged up/left (art bias in asset) -->
+    <div class="flex items-start gap-2.5 pr-10 -ml-2 -mt-2">
       <div class="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-brand-white sm:h-24 sm:w-24">
         <img
           src="/images/brand/women-only-circle-full.png"
@@ -43,20 +43,20 @@ const emailDisplay = siteConfig.email;
           alt="Branded Hat Bar logo"
           width="192"
           height="192"
-          class="h-full w-full object-contain"
+          class="h-full w-full origin-center scale-[1.12] object-contain -translate-x-1 -translate-y-2"
           loading="lazy"
           decoding="async"
         />
       </div>
       <div class="min-w-0 pt-1">
         <p class="font-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-          Call or Text Ann &amp; Nicole
+          Contact Ann &amp; Nicole
         </p>
         <h2
           id="contact-dialog-title"
           class="font-display text-2xl font-semibold text-ink sm:text-3xl"
         >
-          {siteConfig.phone.contactLabel}
+          {siteConfig.name}
         </h2>
       </div>
     </div>
