@@ -1,50 +1,80 @@
 ---
 import { siteConfig } from '../config/site';
-import Icons from './Icons.astro';
 ---
 
 <!--
-  Floating chrome — no header bar / announcement strip / Contact Us.
-  - Top-left brand (desktop md+ only) collapses to logo-only on scroll
-  - Top-right Follow Us (desktop md+) fades on scroll
+  Floating chrome — no header bar / announcement strip / Follow Us.
+  - Top-left brand chip (desktop md+ only): collapsed by default, expands on hover/focus
+  - Same container holds mark + name/place + IG/FB (sticky-footer social glyphs)
   - Mobile: Contact + social live in MobileStickyBar; hero holds brand lockup
-  CSS scroll-driven animation only (0 client JS).
-  Desktop floating chip: logo-circle.png.
-  Homepage hero: mobile wordmark-only + desktop full transparent logo.
+  Desktop floating chip: women-only-circle-full.png (optically centered).
 -->
 <header class="site-chrome" aria-label="Site">
-  <a
-    href="/"
-    class="site-brand"
-    aria-label={`${siteConfig.name} — Home`}
-  >
-    <span class="site-brand__mark">
-      <img
-        src="/images/brand/logo-circle.png"
-        srcset="/images/brand/logo-circle.png 1x, /images/brand/logo-circle@2x.png 2x"
-        width="64"
-        height="64"
-        alt=""
-        class="h-full w-full object-contain"
-        loading="eager"
-        decoding="async"
-      />
-    </span>
-    <span class="site-brand__text">
-      <span class="site-brand__name">{siteConfig.name}</span>
-      <span class="site-brand__place">Cypress &amp; Houston</span>
-    </span>
-  </a>
+  <div class="site-brand">
+    <a
+      href="/"
+      class="site-brand__home"
+      aria-label={`${siteConfig.name} — Home`}
+    >
+      <span class="site-brand__mark">
+        <img
+          src="/images/brand/women-only-circle-full.png"
+          srcset="/images/brand/women-only-circle-full.png 1x, /images/brand/women-only-circle-full@2x.png 2x"
+          width="64"
+          height="64"
+          alt=""
+          class="site-brand__logo"
+          loading="eager"
+          decoding="async"
+        />
+      </span>
+      <span class="site-brand__text">
+        <span class="site-brand__name">{siteConfig.name}</span>
+        <span class="site-brand__place">Houston, Texas</span>
+      </span>
+    </a>
 
-  <!-- Desktop-only for now — mobile uses sticky ghost social control -->
-  <a
-    href={siteConfig.social.instagram}
-    class="site-follow"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`Follow ${siteConfig.name} on Instagram (${siteConfig.social.handle})`}
-  >
-    <Icons name="instagram" class="site-follow__icon h-3.5 w-3.5 shrink-0" />
-    <span class="site-follow__label">Follow Us</span>
-  </a>
+    <div class="site-brand__socials" aria-label="Social media">
+      <a
+        href={siteConfig.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Instagram ${siteConfig.social.handle}`}
+        class="sticky-social"
+      >
+        <!-- Filled Instagram glyph with brand gradient (same as MobileStickyBar) -->
+        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f09433"></stop>
+              <stop offset="25%" stop-color="#e6683c"></stop>
+              <stop offset="50%" stop-color="#dc2743"></stop>
+              <stop offset="75%" stop-color="#cc2366"></stop>
+              <stop offset="100%" stop-color="#bc1888"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#brand-ig-grad)"
+            d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+          ></path>
+        </svg>
+      </a>
+
+      <a
+        href={siteConfig.social.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Branded Hat Bar on Facebook"
+        class="sticky-social"
+      >
+        <!-- Filled Facebook glyph in official blue (same as MobileStickyBar) -->
+        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="#1877F2"
+            d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.17 2.09 15.92 2 14.6 2 11.6 2 9.5 3.79 9.5 7.15V9.5H7v4h2.5V22h4.5v-8.5z"
+          ></path>
+        </svg>
+      </a>
+    </div>
+  </div>
 </header>
