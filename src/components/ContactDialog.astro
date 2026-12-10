@@ -3,13 +3,13 @@ import {
   siteConfig,
   getTelHref,
   getSmsHref,
-  getMailtoHref,
 } from '../config/site';
 import Icons from './Icons.astro';
 
 const telHref = getTelHref();
 const smsHref = getSmsHref();
-const mailtoHref = getMailtoHref('Branded Hat Bar Inquiry');
+const phoneDisplay = siteConfig.phone.displayNumber;
+const emailDisplay = siteConfig.email;
 ---
 
 <div
@@ -32,9 +32,9 @@ const mailtoHref = getMailtoHref('Branded Hat Bar Inquiry');
       <Icons name="close" class="h-4 w-4" />
     </button>
 
-    <!-- Header -->
+    <!-- Header — full circle logo (white disc / non-transparent) -->
     <div class="flex items-center gap-3 pr-10">
-      <div class="h-12 w-12 shrink-0 overflow-hidden rounded-full">
+      <div class="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-brand-white">
         <img
           src="/images/brand/logo-circle.png"
           srcset="/images/brand/logo-circle.png 1x, /images/brand/logo-circle@2x.png 2x"
@@ -59,24 +59,30 @@ const mailtoHref = getMailtoHref('Branded Hat Bar Inquiry');
       </div>
     </div>
 
-    <!-- Phone Number Highlight -->
-    <div class="mt-5 rounded-2xl border border-line bg-surface-soft px-4 py-3.5 text-center">
-      <p class="font-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
-        Direct Line
-      </p>
-      <p class="mt-1 font-display text-3xl font-semibold tracking-tight text-ink">
-        {siteConfig.phone.displayNumber}
-      </p>
-    </div>
+    <!-- Phone number — tap anywhere to copy -->
+    <button
+      type="button"
+      class="contact-copy mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-center transition-colors hover:border-line-strong hover:bg-surface-sand"
+      data-contact-copy={phoneDisplay}
+      aria-label={`Copy phone number ${phoneDisplay}`}
+    >
+      <span class="font-display text-2xl font-semibold tracking-tight text-ink">
+        {phoneDisplay}
+      </span>
+      <span class="contact-copy__icon relative inline-flex h-4 w-4 shrink-0 text-ink-muted">
+        <Icons name="copy" class="contact-copy__copy h-4 w-4" />
+        <Icons name="check" class="contact-copy__check absolute inset-0 h-4 w-4 text-brand-terracotta-deep" />
+      </span>
+    </button>
 
     <!-- Primary Call & Text Choices -->
-    <div class="mt-5 grid gap-3">
+    <div class="mt-4 grid gap-3">
       <a
         href={telHref}
         class="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-cta-call px-5 py-3 font-ui text-sm font-semibold tracking-wide text-cta-call-text shadow-sm transition-colors hover:bg-cta-call-hover"
       >
         <Icons name="phone" class="h-4 w-4 shrink-0" />
-        <span>Call {siteConfig.phone.displayNumber}</span>
+        <span>{siteConfig.phone.callLabel}</span>
       </a>
 
       <a
@@ -84,19 +90,68 @@ const mailtoHref = getMailtoHref('Branded Hat Bar Inquiry');
         class="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-5 py-3 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text"
       >
         <Icons name="message" class="h-4 w-4 shrink-0" />
-        <span>Text {siteConfig.phone.displayNumber}</span>
+        <span>{siteConfig.phone.textLabel}</span>
       </a>
     </div>
 
-    <!-- Secondary Email Option -->
-    <div class="mt-5 border-t border-line pt-4 text-center">
-      <a
-        href={mailtoHref}
-        class="inline-flex items-center justify-center gap-1.5 font-ui text-xs font-medium text-ink-secondary underline decoration-current/35 underline-offset-4 transition-colors hover:text-ink"
+    <!-- Email — tap anywhere to copy (mirrors phone pattern) -->
+    <div class="mt-4 border-t border-line pt-4">
+      <button
+        type="button"
+        class="contact-copy flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent px-3 py-2 text-center transition-colors hover:border-line hover:bg-surface-soft"
+        data-contact-copy={emailDisplay}
+        aria-label={`Copy email ${emailDisplay}`}
       >
-        <Icons name="mail" class="h-3.5 w-3.5 shrink-0" />
-        <span>Or email {siteConfig.email}</span>
-      </a>
+        <Icons name="mail" class="h-4 w-4 shrink-0 text-brand-terracotta-deep" />
+        <span class="font-ui text-sm font-medium text-ink-secondary">
+          {emailDisplay}
+        </span>
+        <span class="contact-copy__icon relative inline-flex h-4 w-4 shrink-0 text-ink-muted">
+          <Icons name="copy" class="contact-copy__copy h-4 w-4" />
+          <Icons name="check" class="contact-copy__check absolute inset-0 h-4 w-4 text-brand-terracotta-deep" />
+        </span>
+      </button>
     </div>
   </div>
 </div>
+
+<style>
+  .contact-copy__check {
+    opacity: 0;
+  }
+
+  .contact-copy[data-copied='true'] .contact-copy__copy {
+    opacity: 0;
+  }
+
+  .contact-copy[data-copied='true'] .contact-copy__check {
+    opacity: 1;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const bind = () => {
+      document.querySelectorAll('[data-contact-copy]').forEach((el) => {
+        if (el.dataset.copyBound === '1') return;
+        el.dataset.copyBound = '1';
+        el.addEventListener('click', async () => {
+          const value = el.getAttribute('data-contact-copy');
+          if (!value) return;
+          try {
+            await navigator.clipboard.writeText(value);
+            el.setAttribute('data-copied', 'true');
+            window.clearTimeout(el._copyReset);
+            el._copyReset = window.setTimeout(() => {
+              el.removeAttribute('data-copied');
+            }, 1600);
+          } catch {
+            /* clipboard unavailable */
+          }
+        });
+      });
+    };
+    bind();
+    document.addEventListener('astro:page-load', bind);
+  })();
+</script>
