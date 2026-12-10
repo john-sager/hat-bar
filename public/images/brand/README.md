@@ -8,6 +8,8 @@ Circular logo from Ann’s arched BRANDED hat bar mark. **Transparent** outside 
 |---|---|
 | `logo-circle.png` | Primary 256×256 circle (header / UI) — white disc + **BRANDED / hat bar** text |
 | `logo-circle@2x.png` | 512×512 retina companion |
+| `women-only-circle-full.png` | Contact popup mark — white disc + **drawing only** (two women; no lettering) |
+| `women-only-circle-full@2x.png` | Retina companion for women-only full circle |
 | `logo-circle-on-cream.png` | Optional cream-backed circle for busy photo backgrounds |
 | `logo-circle-transparent.png` | Hero lockup (sm+): **no white disc**; **white** faces + BRANDED / hat bar in tagline mix `#d6a994` |
 | `logo-circle-transparent@2x.png` | Retina companion for transparent hero lockup |
@@ -23,3 +25,4 @@ Homepage hero:
 - **Desktop (sm+):** `logo-circle-transparent.png` (+ `@2x`) — full logo at source face:type ratio.
 
 Desktop floating chip and other chrome still use `logo-circle.png` (white disc).
+Contact popup uses `women-only-circle-full.png` (drawing only, white disc).

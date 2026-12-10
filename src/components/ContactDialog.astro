@@ -10,6 +10,8 @@ import Icons from './Icons.astro';
 const telHref = getTelHref();
 const smsHref = getSmsHref();
 const mailtoHref = getMailtoHref('Branded Hat Bar Inquiry');
+const phoneDisplay = siteConfig.phone.displayNumber;
+const emailDisplay = siteConfig.email;
 ---
 
 <div
@@ -32,51 +34,41 @@ const mailtoHref = getMailtoHref('Branded Hat Bar Inquiry');
       <Icons name="close" class="h-4 w-4" />
     </button>
 
-    <!-- Header -->
-    <div class="flex items-center gap-3 pr-10">
-      <div class="h-12 w-12 shrink-0 overflow-hidden rounded-full">
+    <!-- Header — corner mark: wrapper nudge only (no img scale/translate/overflow clip) -->
+    <div class="flex items-start gap-1 pr-10 -ml-3 -mt-3 sm:-ml-4 sm:-mt-3.5">
+      <div class="-mt-3 h-20 w-20 shrink-0 rounded-full bg-brand-white sm:-mt-4 sm:h-24 sm:w-24">
         <img
-          src="/images/brand/logo-circle.png"
-          srcset="/images/brand/logo-circle.png 1x, /images/brand/logo-circle@2x.png 2x"
+          src="/images/brand/women-only-circle-full.png"
+          srcset="/images/brand/women-only-circle-full.png 1x, /images/brand/women-only-circle-full@2x.png 2x"
           alt="Branded Hat Bar logo"
-          width="96"
-          height="96"
+          width="192"
+          height="192"
           class="h-full w-full object-contain"
           loading="lazy"
           decoding="async"
         />
       </div>
-      <div>
+      <div class="min-w-0 pt-4 sm:pt-5">
         <p class="font-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-          Call or Text Ann &amp; Nicole
+          Contact Ann &amp; Nicole
         </p>
         <h2
           id="contact-dialog-title"
           class="font-display text-2xl font-semibold text-ink sm:text-3xl"
         >
-          {siteConfig.phone.contactLabel}
+          {siteConfig.name}
         </h2>
       </div>
     </div>
 
-    <!-- Phone Number Highlight -->
-    <div class="mt-5 rounded-2xl border border-line bg-surface-soft px-4 py-3.5 text-center">
-      <p class="font-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
-        Direct Line
-      </p>
-      <p class="mt-1 font-display text-3xl font-semibold tracking-tight text-ink">
-        {siteConfig.phone.displayNumber}
-      </p>
-    </div>
-
-    <!-- Primary Call & Text Choices -->
-    <div class="mt-5 grid gap-3">
+    <!-- Call / Text / Email Us stacked -->
+    <div class="mt-4 grid gap-3">
       <a
         href={telHref}
         class="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-cta-call px-5 py-3 font-ui text-sm font-semibold tracking-wide text-cta-call-text shadow-sm transition-colors hover:bg-cta-call-hover"
       >
         <Icons name="phone" class="h-4 w-4 shrink-0" />
-        <span>Call {siteConfig.phone.displayNumber}</span>
+        <span>{siteConfig.phone.callLabel}</span>
       </a>
 
       <a
@@ -84,19 +76,117 @@ const mailtoHref = getMailtoHref('Branded Hat Bar Inquiry');
         class="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-5 py-3 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text"
       >
         <Icons name="message" class="h-4 w-4 shrink-0" />
-        <span>Text {siteConfig.phone.displayNumber}</span>
+        <span>{siteConfig.phone.textLabel}</span>
+      </a>
+
+      <a
+        href={mailtoHref}
+        class="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-brand-pine/30 bg-surface px-5 py-3 font-ui text-sm font-semibold tracking-wide text-ink shadow-sm transition-colors hover:bg-surface-soft"
+      >
+        <Icons name="mail" class="h-4 w-4 shrink-0" />
+        <span>Email Us</span>
       </a>
     </div>
 
-    <!-- Secondary Email Option -->
-    <div class="mt-5 border-t border-line pt-4 text-center">
-      <a
-        href={mailtoHref}
-        class="inline-flex items-center justify-center gap-1.5 font-ui text-xs font-medium text-ink-secondary underline decoration-current/35 underline-offset-4 transition-colors hover:text-ink"
+    <!-- Plain divider, then copy rows: phone then email -->
+    <div class="mt-4 grid gap-2.5 border-t border-line pt-4">
+      <button
+        type="button"
+        class="contact-copy relative w-full cursor-pointer rounded-xl border border-line bg-surface-soft px-2.5 py-2 transition-colors hover:border-line-strong hover:bg-surface-sand"
+        data-contact-copy={phoneDisplay}
+        aria-label={`Copy phone number ${phoneDisplay}`}
       >
-        <Icons name="mail" class="h-3.5 w-3.5 shrink-0" />
-        <span>Or email {siteConfig.email}</span>
-      </a>
+        <span class="block w-full text-center font-display text-xl font-semibold tracking-tight text-ink">
+          {phoneDisplay}
+        </span>
+        <span
+          class="contact-copy__status pointer-events-none absolute top-1/2 right-2.5 inline-grid h-5 w-14 -translate-y-1/2 place-items-center justify-items-end text-ink-muted"
+          aria-hidden="true"
+        >
+          <span class="contact-copy__idle col-start-1 row-start-1 inline-flex">
+            <Icons name="copy" class="h-4 w-4" />
+          </span>
+          <span
+            class="contact-copy__done col-start-1 row-start-1 inline-flex items-center gap-0.5 font-ui text-[11px] font-semibold text-brand-terracotta-deep"
+          >
+            <Icons name="check" class="h-3.5 w-3.5" />
+            <span>Copied</span>
+          </span>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="contact-copy relative w-full cursor-pointer rounded-xl border border-line bg-surface-soft px-2.5 py-2 transition-colors hover:border-line-strong hover:bg-surface-sand"
+        data-contact-copy={emailDisplay}
+        aria-label={`Copy email ${emailDisplay}`}
+      >
+        <span class="block w-full text-center font-display text-xl font-semibold tracking-tight text-ink">
+          {emailDisplay}
+        </span>
+        <span
+          class="contact-copy__status pointer-events-none absolute top-1/2 right-2.5 inline-grid h-5 w-14 -translate-y-1/2 place-items-center justify-items-end text-ink-muted"
+          aria-hidden="true"
+        >
+          <span class="contact-copy__idle col-start-1 row-start-1 inline-flex">
+            <Icons name="copy" class="h-4 w-4" />
+          </span>
+          <span
+            class="contact-copy__done col-start-1 row-start-1 inline-flex items-center gap-0.5 font-ui text-[11px] font-semibold text-brand-terracotta-deep"
+          >
+            <Icons name="check" class="h-3.5 w-3.5" />
+            <span>Copied</span>
+          </span>
+        </span>
+      </button>
     </div>
   </div>
 </div>
+
+<style>
+  /* State classes live on ContactDialog wrappers (not Icons SVGs) so scoped CSS applies. */
+  .contact-copy__idle,
+  .contact-copy__done {
+    transition: opacity 160ms ease;
+  }
+
+  .contact-copy__done {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .contact-copy[data-copied='true'] .contact-copy__idle {
+    opacity: 0;
+  }
+
+  .contact-copy[data-copied='true'] .contact-copy__done {
+    opacity: 1;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const bind = () => {
+      document.querySelectorAll('[data-contact-copy]').forEach((el) => {
+        if (el.dataset.copyBound === '1') return;
+        el.dataset.copyBound = '1';
+        el.addEventListener('click', async () => {
+          const value = el.getAttribute('data-contact-copy');
+          if (!value) return;
+          try {
+            await navigator.clipboard.writeText(value);
+            el.setAttribute('data-copied', 'true');
+            window.clearTimeout(el._copyReset);
+            el._copyReset = window.setTimeout(() => {
+              el.removeAttribute('data-copied');
+            }, 1600);
+          } catch {
+            /* clipboard unavailable */
+          }
+        });
+      });
+    };
+    bind();
+    document.addEventListener('astro:page-load', bind);
+  })();
+</script>
