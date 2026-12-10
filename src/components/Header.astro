@@ -4,8 +4,8 @@ import { siteConfig } from '../config/site';
 
 <!--
   Floating chrome — no header bar / announcement strip / Follow Us.
-  - Top-left brand chip (desktop md+ only): collapsed by default, expands on hover/focus
-  - Same container holds mark + name/place + IG/FB (sticky-footer social glyphs)
+  - Top-left brand chip (desktop md+ only): expanded by default
+  - Same container holds mark + name/place + IG/FB (sticky-style glyphs, smaller)
   - Mobile: Contact + social live in MobileStickyBar; hero holds brand lockup
   Desktop floating chip: women-only-circle-full.png (fills mark edge-to-edge).
 -->
@@ -42,8 +42,8 @@ import { siteConfig } from '../config/site';
         aria-label={`Instagram ${siteConfig.social.handle}`}
         class="sticky-social"
       >
-        <!-- Filled Instagram glyph with brand gradient (same as MobileStickyBar) -->
-        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
+        <!-- Filled Instagram glyph with brand gradient (same as MobileStickyBar, smaller) -->
+        <svg class="site-brand__social-icon" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="brand-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#f09433"></stop>
@@ -67,8 +67,8 @@ import { siteConfig } from '../config/site';
         aria-label="Branded Hat Bar on Facebook"
         class="sticky-social"
       >
-        <!-- Filled Facebook glyph in official blue (same as MobileStickyBar) -->
-        <svg class="h-8 w-8" viewBox="0 0 24 24" aria-hidden="true">
+        <!-- Filled Facebook glyph in official blue (same as MobileStickyBar, smaller) -->
+        <svg class="site-brand__social-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path
             fill="#1877F2"
             d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.17 2.09 15.92 2 14.6 2 11.6 2 9.5 3.79 9.5 7.15V9.5H7v4h2.5V22h4.5v-8.5z"

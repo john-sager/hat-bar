@@ -46,11 +46,10 @@
 
 /*
  * Floating chrome — no header bar / announcement strip / Follow Us.
- * Top-left brand chip (desktop md+): collapsed to logo by default;
- * hover / :focus-within expands name, place, and sticky-style social icons.
- * Logo fills the left circle edge-to-edge (full chip height); text/socials
- * stay on a fixed chip height so expand does not shift their alignment.
- * 0 client JS — CSS transitions only.
+ * Top-left brand chip (desktop md+): expanded by default (mark + name/place + socials).
+ * Logo fills the left circle edge-to-edge (full chip height); fixed chip height
+ * keeps text/socials aligned. Chip social glyphs are smaller than the mobile sticky bar.
+ * 0 client JS.
  */
 .site-chrome {
   pointer-events: none;
@@ -67,9 +66,9 @@
   height: 3.25rem;
   max-width: min(22rem, calc(100vw - 1.5rem));
   align-items: stretch;
-  gap: 0;
-  /* No padding — mark fills the pill’s left circle edge-to-edge */
-  padding: 0;
+  gap: 0.55rem;
+  /* Right pad only — mark stays flush top/bottom/left at full chip height */
+  padding: 0 0.7rem 0 0;
   border: 1px solid var(--line-subtle);
   border-radius: 9999px;
   background-color: color-mix(in srgb, var(--surface-page) 88%, transparent);
@@ -80,9 +79,6 @@
   text-decoration: none;
   overflow: hidden;
   transition:
-    gap 220ms ease,
-    padding 220ms ease,
-    max-width 220ms ease,
     background-color 180ms ease,
     border-color 180ms ease,
     box-shadow 180ms ease;
@@ -92,9 +88,6 @@
 .site-brand:focus-within {
   border-color: var(--line-strong);
   background-color: color-mix(in srgb, var(--surface-page) 96%, transparent);
-  gap: 0.55rem;
-  /* Right pad only — mark stays flush top/bottom/left at full chip height */
-  padding: 0 0.7rem 0 0;
 }
 
 .site-brand__home {
@@ -102,15 +95,9 @@
   min-width: 0;
   height: 100%;
   align-items: stretch;
-  gap: 0;
+  gap: 0.65rem;
   color: inherit;
   text-decoration: none;
-  transition: gap 220ms ease;
-}
-
-.site-brand:hover .site-brand__home,
-.site-brand:focus-within .site-brand__home {
-  gap: 0.65rem;
 }
 
 .site-brand__mark {
@@ -143,22 +130,12 @@
 .site-brand__text {
   display: flex;
   min-width: 0;
-  max-width: 0;
+  max-width: 12.5rem;
   flex-direction: column;
   justify-content: center;
   line-height: 1.05;
   overflow: hidden;
-  opacity: 0;
   white-space: nowrap;
-  transition:
-    max-width 220ms ease,
-    opacity 180ms ease;
-}
-
-.site-brand:hover .site-brand__text,
-.site-brand:focus-within .site-brand__text {
-  max-width: 12.5rem;
-  opacity: 1;
 }
 
 .site-brand__name {
@@ -181,22 +158,19 @@
 
 .site-brand__socials {
   display: flex;
-  max-width: 0;
   align-items: center;
-  gap: 0.15rem;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    max-width 220ms ease,
-    opacity 180ms ease;
+  gap: 0.1rem;
 }
 
-.site-brand:hover .site-brand__socials,
-.site-brand:focus-within .site-brand__socials {
-  max-width: 6.5rem;
-  opacity: 1;
-  pointer-events: auto;
+/* Smaller than mobile sticky glyphs; scoped so sticky bar stays untouched */
+.site-brand__socials .sticky-social {
+  min-height: 2rem;
+  min-width: 2rem;
+}
+
+.site-brand__socials .site-brand__social-icon {
+  height: 1.25rem;
+  width: 1.25rem;
 }
 
 @media (min-width: 768px) {
@@ -206,11 +180,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-brand,
-  .site-brand__home,
-  .site-brand__mark,
-  .site-brand__text,
-  .site-brand__socials {
+  .site-brand {
     transition: none !important;
   }
 }
