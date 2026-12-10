@@ -1,21 +1,46 @@
 ---
 import { siteConfig } from '../config/site';
 import Icons from './Icons.astro';
+
+const isHome =
+  Astro.url.pathname === '/' || Astro.url.pathname === '';
+/** Homepage: scroll to top. Other pages: go home. */
+const homeHref = isHome ? '#top' : '/';
 ---
 
 <!--
   Mobile-only sticky footer:
-  Left — Contact Us; Right — bare IG/FB (space-between).
-  Hero brand lockup lives in the hero (not in footer chrome).
-  Floating brand chip remains desktop-only in Header.
+  Left — overflowing black transparent mark (home link) + Contact Us;
+  Right — bare IG/FB (space-between).
+  Logo is sized larger than the bar and overflows without growing bar height.
+  Hero brand lockup lives in the hero; floating brand chip is desktop-only.
 -->
 <aside
   aria-label="Quick contact and social"
-  class="fixed inset-x-0 bottom-0 z-40 border-t border-white/35 bg-white/80 backdrop-blur-md shadow-[var(--shadow-bar)] md:hidden"
+  class="fixed inset-x-0 bottom-0 z-40 overflow-visible border-t border-white/35 bg-white/80 backdrop-blur-md shadow-[var(--shadow-bar)] md:hidden"
   style="padding-bottom: env(safe-area-inset-bottom, 0px);"
 >
-  <div class="mx-auto flex max-w-lg items-center justify-between gap-3 px-4 py-2.5">
-    <div class="flex min-w-0 flex-1 items-center">
+  <div class="mx-auto flex max-w-lg items-center justify-between gap-3 overflow-visible px-4 py-2.5">
+    <div class="flex min-w-0 flex-1 items-center gap-2 overflow-visible">
+      <!-- Slot stays button-height so the flex row (and sticky bar) do not grow;
+           the mark itself is taller and overflows the bar. -->
+      <a
+        href={homeHref}
+        class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center"
+        aria-label={`${siteConfig.name} — Home`}
+      >
+        <img
+          src="/images/brand/women-only-full-dark.png"
+          srcset="/images/brand/women-only-full-dark.png 1x, /images/brand/women-only-full-dark@2x.png 2x"
+          width="88"
+          height="88"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute left-0 top-1/2 h-[5.5rem] w-[5.5rem] max-w-none -translate-y-1/2 object-contain drop-shadow-[0_1px_2px_rgba(63,74,73,0.22)]"
+          loading="eager"
+          decoding="async"
+        />
+      </a>
       <button
         type="button"
         popovertarget="contact-dialog"
