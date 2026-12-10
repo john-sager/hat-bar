@@ -3,11 +3,13 @@ import {
   siteConfig,
   getTelHref,
   getSmsHref,
+  getMailtoHref,
 } from '../config/site';
 import Icons from './Icons.astro';
 
 const telHref = getTelHref();
 const smsHref = getSmsHref();
+const mailtoHref = getMailtoHref('Branded Hat Bar Inquiry');
 const phoneDisplay = siteConfig.phone.displayNumber;
 const emailDisplay = siteConfig.email;
 ---
@@ -59,14 +61,14 @@ const emailDisplay = siteConfig.email;
       </div>
     </div>
 
-    <!-- Phone number — tap anywhere to copy -->
+    <!-- Phone number — tap anywhere to copy; copy icon right-aligned -->
     <button
       type="button"
-      class="contact-copy mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-center transition-colors hover:border-line-strong hover:bg-surface-sand"
+      class="contact-copy mt-4 flex w-full cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface-soft px-2.5 py-2 transition-colors hover:border-line-strong hover:bg-surface-sand"
       data-contact-copy={phoneDisplay}
       aria-label={`Copy phone number ${phoneDisplay}`}
     >
-      <span class="font-display text-2xl font-semibold tracking-tight text-ink">
+      <span class="min-w-0 flex-1 text-center font-display text-2xl font-semibold tracking-tight text-ink">
         {phoneDisplay}
       </span>
       <span class="contact-copy__icon relative inline-flex h-4 w-4 shrink-0 text-ink-muted">
@@ -94,16 +96,19 @@ const emailDisplay = siteConfig.email;
       </a>
     </div>
 
-    <!-- Email — tap anywhere to copy (mirrors phone pattern) -->
+    <!-- Email: divider label, copy row, then Email Us mailto -->
     <div class="mt-4 border-t border-line pt-4">
+      <p class="text-center font-ui text-xs font-medium text-ink-muted">
+        Or email us
+      </p>
+
       <button
         type="button"
-        class="contact-copy flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent px-3 py-2 text-center transition-colors hover:border-line hover:bg-surface-soft"
+        class="contact-copy mt-3 flex w-full cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface-soft px-2.5 py-2 transition-colors hover:border-line-strong hover:bg-surface-sand"
         data-contact-copy={emailDisplay}
         aria-label={`Copy email ${emailDisplay}`}
       >
-        <Icons name="mail" class="h-4 w-4 shrink-0 text-brand-terracotta-deep" />
-        <span class="font-ui text-sm font-medium text-ink-secondary">
+        <span class="min-w-0 flex-1 text-center font-ui text-sm font-semibold tracking-tight text-ink">
           {emailDisplay}
         </span>
         <span class="contact-copy__icon relative inline-flex h-4 w-4 shrink-0 text-ink-muted">
@@ -111,6 +116,14 @@ const emailDisplay = siteConfig.email;
           <Icons name="check" class="contact-copy__check absolute inset-0 h-4 w-4 text-brand-terracotta-deep" />
         </span>
       </button>
+
+      <a
+        href={mailtoHref}
+        class="mt-3 inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-brand-pine/30 bg-surface px-5 py-3 font-ui text-sm font-semibold tracking-wide text-ink shadow-sm transition-colors hover:bg-surface-soft"
+      >
+        <Icons name="mail" class="h-4 w-4 shrink-0" />
+        <span>Email Us</span>
+      </a>
     </div>
   </div>
 </div>
