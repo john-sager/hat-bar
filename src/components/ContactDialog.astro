@@ -99,9 +99,17 @@ const emailDisplay = siteConfig.email;
         <span class="min-w-0 flex-1 text-center font-display text-xl font-semibold tracking-tight text-ink">
           {phoneDisplay}
         </span>
-        <span class="contact-copy__icon relative inline-flex h-4 w-4 shrink-0 text-ink-muted">
-          <Icons name="copy" class="contact-copy__copy h-4 w-4" />
-          <Icons name="check" class="contact-copy__check absolute inset-0 h-4 w-4 text-brand-terracotta-deep" />
+        <span class="contact-copy__status relative inline-grid h-5 w-[3.75rem] shrink-0 place-items-center justify-items-end text-ink-muted">
+          <span class="contact-copy__idle col-start-1 row-start-1 inline-flex" aria-hidden="true">
+            <Icons name="copy" class="h-4 w-4" />
+          </span>
+          <span
+            class="contact-copy__done col-start-1 row-start-1 inline-flex items-center gap-0.5 font-ui text-[11px] font-semibold text-brand-terracotta-deep"
+            aria-hidden="true"
+          >
+            <Icons name="check" class="h-3.5 w-3.5" />
+            <span>Copied</span>
+          </span>
         </span>
       </button>
 
@@ -114,9 +122,17 @@ const emailDisplay = siteConfig.email;
         <span class="min-w-0 flex-1 text-center font-display text-xl font-semibold tracking-tight text-ink">
           {emailDisplay}
         </span>
-        <span class="contact-copy__icon relative inline-flex h-4 w-4 shrink-0 text-ink-muted">
-          <Icons name="copy" class="contact-copy__copy h-4 w-4" />
-          <Icons name="check" class="contact-copy__check absolute inset-0 h-4 w-4 text-brand-terracotta-deep" />
+        <span class="contact-copy__status relative inline-grid h-5 w-[3.75rem] shrink-0 place-items-center justify-items-end text-ink-muted">
+          <span class="contact-copy__idle col-start-1 row-start-1 inline-flex" aria-hidden="true">
+            <Icons name="copy" class="h-4 w-4" />
+          </span>
+          <span
+            class="contact-copy__done col-start-1 row-start-1 inline-flex items-center gap-0.5 font-ui text-[11px] font-semibold text-brand-terracotta-deep"
+            aria-hidden="true"
+          >
+            <Icons name="check" class="h-3.5 w-3.5" />
+            <span>Copied</span>
+          </span>
         </span>
       </button>
     </div>
@@ -124,15 +140,22 @@ const emailDisplay = siteConfig.email;
 </div>
 
 <style>
-  .contact-copy__check {
+  /* State classes live on ContactDialog wrappers (not Icons SVGs) so scoped CSS applies. */
+  .contact-copy__idle,
+  .contact-copy__done {
+    transition: opacity 160ms ease;
+  }
+
+  .contact-copy__done {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .contact-copy[data-copied='true'] .contact-copy__idle {
     opacity: 0;
   }
 
-  .contact-copy[data-copied='true'] .contact-copy__copy {
-    opacity: 0;
-  }
-
-  .contact-copy[data-copied='true'] .contact-copy__check {
+  .contact-copy[data-copied='true'] .contact-copy__done {
     opacity: 1;
   }
 </style>
