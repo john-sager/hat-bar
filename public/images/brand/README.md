@@ -11,17 +11,18 @@ Circular logo from Ann’s arched BRANDED hat bar mark. **Transparent** outside 
 | `women-only-circle-full.png` | Desktop floating chip + Contact popup — white disc + **drawing only** (two women; no lettering) |
 | `women-only-circle-full@2x.png` | Retina companion for women-only full circle |
 | `logo-circle-on-cream.png` | Optional cream-backed circle for busy photo backgrounds |
-| `logo-circle-transparent.png` | Hero lockup (sm+): **no white disc**; **white** faces + BRANDED / hat bar in tagline mix `#d6a994` |
-| `logo-circle-transparent@2x.png` | Retina companion for transparent hero lockup |
-| `logo-circle-transparent-hires.png` | Pre-resize recomposed mark (optional) |
-| `logo-wordmark-transparent.png` | Hero lockup (mobile): raster extract of BRANDED / hat bar only (no drawing), `#d6a994` |
-| `logo-wordmark-transparent@2x.png` | Retina companion for mobile wordmark |
-| `logo-wordmark-transparent-hires.png` | Pre-resize wordmark extract (optional) |
+| `logo-women-lineart.png` | Desktop hero (md+): original **white** line-art women, cropped unchanged from the previous full hero logo |
+| `logo-circle-transparent.png` | Previous full transparent hero logo (retained original artwork) |
+| `logo-circle-transparent@2x.png` | Retina version and source of `logo-women-lineart.png` |
+| `logo-circle-transparent-hires.png` | Previous recomposed mark (optional) |
+| `logo-wordmark-transparent.png` | Previous mobile hero wordmark (retained original artwork) |
+| `logo-wordmark-transparent@2x.png` | Retina version of previous mobile hero wordmark |
+| `logo-wordmark-transparent-hires.png` | Previous wordmark extract (optional) |
 
 Favicons live in `public/`: `favicon.ico`, `favicon-32.png`, `favicon-16.png`, `favicon.png` (32), `apple-touch-icon.png` (cream 180).
 
 Homepage hero:
-- **Mobile:** `logo-wordmark-transparent.png` (+ `@2x`) — lettering only, scaled near tagline size.
-- **Desktop (sm+):** `logo-circle-transparent.png` (+ `@2x`) — full logo at source face:type ratio.
+- **Mobile:** single-line white Cormorant Garamond brand name as live text, with no logo.
+- **Desktop (md+):** `logo-women-lineart.png` above the same single-line brand name.
 
 Desktop floating chip and Contact popup use `women-only-circle-full.png` (drawing only, white disc).
