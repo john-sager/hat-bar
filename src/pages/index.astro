@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CallTextCta from '../components/CallTextCta.astro';
 import ServiceModals from '../components/ServiceModals.astro';
+import PrivateEvents from '../components/PrivateEvents.astro';
 import Icons from '../components/Icons.astro';
 import { siteConfig } from '../config/site';
 
@@ -215,7 +216,10 @@ const heroSlides = [
     </div>
   </section>
 
-  <!-- 3. SERVICES -->
+  <!-- 3. PRIVATE EVENTS -->
+  <PrivateEvents />
+
+  <!-- 4. SERVICES -->
   <section id="services" class="scroll-mt-24 bg-surface">
     <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div class="mx-auto max-w-2xl text-center">
@@ -271,7 +275,7 @@ const heroSlides = [
     </div>
   </section>
 
-  <!-- 4. STORY BAND (Welcome + Brand it merged) -->
+  <!-- 5. STORY BAND (Welcome + Brand it merged) -->
   <section class="bg-surface-accent text-ink-on-accent">
     <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -312,7 +316,7 @@ const heroSlides = [
     </div>
   </section>
 
-  <!-- 5. CLOSING CTA + mood photo -->
+  <!-- 6. CLOSING CTA + mood photo -->
   <section class="relative isolate overflow-hidden bg-surface-dark text-ink-on-dark">
     <img
       src="/images/home/vineyard-hat-post.jpg"

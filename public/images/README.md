@@ -15,6 +15,7 @@ repo under `public/images/` so Astro can serve them as static assets
 | `services/popup/` | Pop-up tile |
 | `services/online/` | Online order tile |
 | `how-it-works/` | Steps 1–3 |
+| `private-events/weddings/` | Private events wedding gallery |
 
 ## Inventory
 
@@ -47,4 +48,9 @@ repo under `public/images/` so Astro can serve them as static assets
 - `step-02-style.jpg` — styling feathers / accessories
 - `step-03-brand.jpg` — branding with smoke
 
-Updated: 2026-12-08 (America/Chicago)
+### private-events/weddings/
+- `wedding-01.jpg` through `wedding-07.jpg` — seven wedding photos, displayed in filename order
+
+The Bachelorette and Corporate events galleries reuse existing photos as temporary fillers. All Private events photo selections are in `src/components/PrivateEvents.astro`.
+
+Updated: 2026-12-27 (America/Chicago)
