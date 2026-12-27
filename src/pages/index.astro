@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CallTextCta from '../components/CallTextCta.astro';
 import ServiceModals from '../components/ServiceModals.astro';
 import Icons from '../components/Icons.astro';
-import { hatPricingTiers, siteConfig } from '../config/site';
+import { siteConfig } from '../config/site';
 
 const serviceCards = [
   {
@@ -177,7 +177,45 @@ const heroSlides = [
     </div>
   </section>
 
-  <!-- 2. SERVICES -->
+  <!-- 2. HOW IT WORKS -->
+  <section class="bg-surface-soft">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
+          The Experience
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
+          How it works
+        </h2>
+      </div>
+
+      <ol class="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
+        {howItWorks.map((item) => (
+          <li class="flex flex-col">
+            <div class="overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                width={640}
+                height={800}
+                class="aspect-[4/5] w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <span class="mt-4 font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
+              {item.step} &middot; {item.title}
+            </span>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              {item.copy}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES -->
   <section id="services" class="scroll-mt-24 bg-surface">
     <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div class="mx-auto max-w-2xl text-center">
@@ -233,44 +271,6 @@ const heroSlides = [
     </div>
   </section>
 
-  <!-- 3. HOW IT WORKS -->
-  <section class="bg-surface-soft">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
-          The Experience
-        </p>
-        <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
-          How it works
-        </h2>
-      </div>
-
-      <ol class="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
-        {howItWorks.map((item) => (
-          <li class="flex flex-col">
-            <div class="overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
-              <img
-                src={item.image}
-                alt={item.imageAlt}
-                width={640}
-                height={800}
-                class="aspect-[4/5] w-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <span class="mt-4 font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
-              {item.step} &middot; {item.title}
-            </span>
-            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-              {item.copy}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <!-- 4. STORY BAND (Welcome + Brand it merged) -->
   <section class="bg-surface-accent text-ink-on-accent">
     <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
@@ -312,125 +312,7 @@ const heroSlides = [
     </div>
   </section>
 
-  <!-- 5. PRICING (compact) -->
-  <section id="pricing" class="scroll-mt-24 bg-surface">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-      <div class="max-w-2xl">
-        <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
-          Transparent Menu
-        </p>
-        <h2 class="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
-          Custom hat pricing
-        </h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-secondary">
-          Every build includes the hat, 3 bands, 2 feathers, 1 brooch, and a simple custom brand.
-        </p>
-      </div>
-
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {hatPricingTiers.map((tier) => {
-          const isPopular = tier.name === 'Wool Hats';
-          return (
-            <div
-              class:list={[
-                'flex flex-col rounded-[var(--radius-card)] border p-5',
-                isPopular
-                  ? 'border-brand-pine bg-brand-pine text-brand-white shadow-[var(--shadow-card)]'
-                  : 'border-line bg-surface-soft text-ink',
-              ]}
-            >
-              <span
-                class:list={[
-                  'inline-block w-fit rounded-full px-2.5 py-1 font-ui text-[11px] font-semibold uppercase tracking-[0.14em]',
-                  isPopular
-                    ? 'bg-brand-terracotta text-brand-pine'
-                    : 'border border-line bg-surface text-ink-secondary',
-                ]}
-              >
-                {tier.badge}
-              </span>
-              <h3 class="mt-3 font-display text-xl font-semibold">{tier.name}</h3>
-              <p class="mt-1 font-display text-3xl font-semibold">{tier.price}</p>
-              <p
-                class:list={[
-                  'mt-3 text-xs leading-relaxed',
-                  isPopular ? 'text-ink-on-dark-muted' : 'text-ink-muted',
-                ]}
-              >
-                {tier.fitNote}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-
-      <p class="mt-5 text-sm leading-relaxed text-ink-secondary">
-        Wide-brim, cowboy, and straw styles in wool/felt, suede, and straw — plus women’s feathered truckers and men’s truckers with brandable leather patches. Extra embellishments or intricate branding are à la carte.
-      </p>
-
-      <div id="byoh" class="mt-8 grid scroll-mt-24 gap-4 md:grid-cols-2">
-        <div class="rounded-[var(--radius-card)] border border-line bg-surface-soft p-5 sm:p-6">
-          <h3 class="font-display text-2xl font-semibold text-ink">Bring Your Own Hat</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-            Decorating fee $50 · embellishments $5 each · branding $5–$100 by detail. Only 100% wool, suede, and select straw can be branded.
-          </p>
-        </div>
-        <div class="rounded-[var(--radius-card)] border border-line bg-surface-soft p-5 sm:p-6">
-          <h3 class="font-display text-2xl font-semibold text-ink">Leather branding</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-            Boots, gloves, wallets, purses — bring genuine leather pieces and we’ll brand them at your event. Text us designs ahead when you can.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. BOOK STRIP -->
-  <section id="book" class="scroll-mt-24 bg-surface-sand">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
-      <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-        <div class="lg:col-span-5">
-          <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
-            Book with us
-          </p>
-          <h2 class="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
-            Ready to reserve
-          </h2>
-          <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-            Call or text Ann &amp; Nicole with your dates, location, and guest count — no forms required.
-          </p>
-          <div class="mt-6">
-            <CallTextCta
-              variant="default"
-              showEmail={false}
-              smsMessage="Hi Ann & Nicole! I'd like to book Branded Hat Bar. Dates, location, and guest count: "
-            />
-          </div>
-        </div>
-
-        <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-          <li class="rounded-[var(--radius-card)] border border-line bg-surface/80 p-4">
-            <p class="font-ui text-xs font-semibold uppercase tracking-[0.16em] text-brand-terracotta-deep">Minimum</p>
-            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">Private parties need an <strong class="text-ink">8-hat minimum</strong>.</p>
-          </li>
-          <li class="rounded-[var(--radius-card)] border border-line bg-surface/80 p-4">
-            <p class="font-ui text-xs font-semibold uppercase tracking-[0.16em] text-brand-terracotta-deep">Deposits</p>
-            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary"><strong class="text-ink">$200</strong> holds a party date · <strong class="text-ink">$50</strong> starts an online build. Both apply to your total.</p>
-          </li>
-          <li class="rounded-[var(--radius-card)] border border-line bg-surface/80 p-4">
-            <p class="font-ui text-xs font-semibold uppercase tracking-[0.16em] text-brand-terracotta-deep">Host needs</p>
-            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">A gathering spot, <strong class="text-ink">electricity</strong>, and <strong class="text-ink">ventilation</strong> for open-flame branding.</p>
-          </li>
-          <li class="rounded-[var(--radius-card)] border border-line bg-surface/80 p-4">
-            <p class="font-ui text-xs font-semibold uppercase tracking-[0.16em] text-brand-terracotta-deep">What to text</p>
-            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">Preferred dates, location or venue, and estimated guest count.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. CLOSING CTA + mood photo -->
+  <!-- 5. CLOSING CTA + mood photo -->
   <section class="relative isolate overflow-hidden bg-surface-dark text-ink-on-dark">
     <img
       src="/images/home/vineyard-hat-post.jpg"

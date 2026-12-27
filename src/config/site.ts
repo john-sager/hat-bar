@@ -18,7 +18,6 @@ export const siteConfig = {
   location: {
     city: 'Cypress, TX',
     serviceArea: 'Greater Houston metro (travel available further for a travel fee; nationwide via Online Hat Build)',
-    shortArea: 'Cypress & Greater Houston, TX',
   },
 
   /**
@@ -57,17 +56,6 @@ export const siteConfig = {
 
   /** Top chrome is the desktop floating brand chip only — no secondary page links. */
   nav: [] as readonly { label: string; href: string }[],
-
-  /** Footer-only destinations (brochure homepage + light utility pages). */
-  footerNav: [
-    { label: 'Home', href: '/' },
-    { label: 'Services', href: '/#services' },
-    { label: 'Pricing', href: '/#pricing' },
-    { label: 'Book', href: '/#book' },
-    { label: 'About', href: '/about' },
-    { label: 'FAQs & Policies', href: '/faqs' },
-    { label: 'Contact', href: '/contact' },
-  ],
 } as const;
 
 /** Returns a ready-to-use `tel:` URI from `siteConfig.phone.e164`. */
@@ -89,42 +77,6 @@ export function getMailtoHref(subject?: string): string {
   if (!subject) return `mailto:${siteConfig.email}`;
   return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}`;
 }
-
-/** Transparent pricing tiers extracted from Branded Hat Bar FAQs. */
-export const hatPricingTiers = [
-  {
-    name: 'Kids Hats',
-    price: '$75',
-    badge: 'For Little Ones',
-    fitNote: 'Fun, custom-styled hats sized for kids',
-    description:
-      'Includes hat + 3 bands + 2 feathers + 1 brooch + simple brand.',
-  },
-  {
-    name: 'Suede Hats',
-    price: '$150',
-    badge: 'Soft & Classic',
-    fitNote: 'Includes inner elastic band for added security',
-    description:
-      'Includes hat + 3 bands + 2 feathers + 1 brooch + simple brand.',
-  },
-  {
-    name: 'Wool Hats',
-    price: '$200',
-    badge: 'Most Popular',
-    fitNote: '100% wool/felt, one size fits most with adjustable inner band',
-    description:
-      'Includes hat + 3 bands + 2 feathers + 1 brooch + simple brand.',
-  },
-  {
-    name: 'Premium Hats',
-    price: '$250+',
-    badge: 'Tailored Fit',
-    fitNote: 'Sized S, M, L (special-order fitted hats available with ~2 weeks notice)',
-    description:
-      'Includes hat + 3 bands + 2 feathers + 1 brooch + simple brand.',
-  },
-] as const;
 
 /** Verbatim FAQ content from Branded Hat Bar's site inventory. */
 export const faqItems = [
