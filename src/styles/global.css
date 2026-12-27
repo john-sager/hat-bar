@@ -320,66 +320,61 @@ summary::-webkit-details-marker {
  * 3 slides × ~5s = 15s loop. Dissolves overlap ~1.2s so frames never dip to flat pine.
  * prefers-reduced-motion: first slide only, no animation.
  */
-/*
- * Hero brand lockup:
- *   Mobile — raster extract of BRANDED / hat bar only (#d6a994, no drawing),
- *            scaled up into space freed by dropping faces.
- *   sm+    — full original logo (women + lettering) at source face:type ratio.
- */
+/* Hero brand lockup: original line art above a single-line white brand name.
+   Mobile shows the brand name only. */
 .hero-brand-lockup {
   align-self: flex-start;
-  /*
-   * Mobile text-only mark — sized so BRANDED reads near the tagline
-   * (text-4xl ≈ 2.25rem), not the earlier oversized wordmark.
-   */
-  width: min(62vw, 11.5rem);
-  height: auto;
-  overflow: visible;
-}
-
-.hero-brand-lockup__wordmark,
-.hero-brand-lockup__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
   width: 100%;
-  height: auto;
-  object-fit: contain;
-  object-position: left bottom;
-  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
+  max-width: 100%;
+  margin: 0.75rem 0 0.75rem;
+  overflow: visible;
+  container-type: inline-size;
 }
-
-.hero-brand-lockup__wordmark {
-  display: block;
-  margin-bottom: -0.35rem;
-  padding-top: 0.2rem;
-}
-
-/* Full logo hidden on mobile */
 .hero-brand-lockup__logo {
   display: none;
-  margin-bottom: -0.55rem;
+  flex: 0 0 auto;
+  width: min(14rem, 100%);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--brand-pine) 45%, transparent));
 }
-
-@media (min-width: 640px) {
+.hero-brand-lockup__name {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: min(3.5rem, 13.5cqi);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--brand-white);
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--brand-pine) 65%, transparent);
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
   .hero-brand-lockup {
-    width: 15rem;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
   }
-
-  .hero-brand-lockup__wordmark {
-    display: none;
-  }
-
   .hero-brand-lockup__logo {
     display: block;
-    margin-bottom: -0.55rem;
+  }
+  .hero-brand-lockup__name {
+    font-size: min(4.5rem, 13.5cqi);
   }
 }
-
 @media (min-width: 1024px) {
-  .hero-brand-lockup {
-    width: 17rem;
-  }
-
   .hero-brand-lockup__logo {
-    margin-bottom: -0.65rem;
+    width: min(17rem, 100%);
+  }
+  .hero-brand-lockup__name {
+    font-size: min(5.5rem, 13.5cqi);
+    line-height: 1.1;
   }
 }
 
