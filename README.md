@@ -1,6 +1,6 @@
 # Branded Hat Bar
 
-Mobile-first brochure website for **Branded Hat Bar** (Cypress & Greater Houston, TX), built with **Astro** and **Tailwind CSS v4** — shipping **0 KB of client-side JavaScript** and a photo-first homepage.
+Mobile-first brochure website for **Branded Hat Bar** (Cypress & Greater Houston, TX), built with **Astro** and **Tailwind CSS v4** — shipping **minimal client-side JavaScript** and a photo-first homepage.
 
 ## Local Development
 
@@ -52,7 +52,7 @@ All colors, semantic tokens, typography, and radii live in **`src/styles/theme.c
 
 ## Routes Included
 
-- `/` — Photo-first brochure home (hero, how-it-works, services modals, story, closing CTA)
+- `/` — Photo-first brochure home (hero, how-it-works, private events galleries, services modals, story, closing CTA)
 - `/about` — Founders story & bio cards
 - `/faqs` — FAQs + Policies (affiliates, collaborations, booking guidelines)
 - `/contact` — Direct Call, Text, Email & social hub

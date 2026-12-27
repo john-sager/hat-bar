@@ -1,0 +1,527 @@
+---
+import { siteConfig } from '../config/site';
+import Icons from './Icons.astro';
+
+const weddings = [
+  { width: 1320, height: 1760, alt: 'Bride customizing a white wedding hat at the hat bar' },
+  { width: 1024, height: 682, alt: 'Bride wearing a personalized white hat and showing her engagement ring' },
+  { width: 768, height: 1024, alt: 'White wedding hat branded with a wedding date and decorated with a ribbon' },
+  { width: 1024, height: 682, alt: 'Groom dipping his bride outdoors, both wearing custom hats' },
+  { width: 768, height: 1024, alt: 'Wedding couple wearing matching custom hats at an outdoor venue' },
+  { width: 768, height: 1024, alt: 'Bride and groom visiting the hat bar during their wedding celebration' },
+  { width: 768, height: 1024, alt: 'Custom wedding hats displayed on a table while guests celebrate' },
+].map((photo, index) => ({
+  ...photo,
+  src: `/images/private-events/weddings/wedding-${String(index + 1).padStart(2, '0')}.jpg`,
+}));
+
+const events = [
+  {
+    id: 'weddings',
+    title: 'Weddings',
+    tag: 'A keepsake from your day',
+    summary: 'Give your wedding guests a hands-on experience and a custom hat to remember the day.',
+    description:
+      'Bring Branded Hat Bar to your wedding, rehearsal dinner, or welcome party. Guests choose their hats, add bands, scarves, and feathers, and personalize them with live branding — a keepsake they can wear long after the celebration.',
+    cover: weddings[3],
+    photos: weddings,
+  },
+  {
+    id: 'bachelorette',
+    title: 'Bachelorette',
+    tag: 'Celebrate with your crew',
+    summary: 'Gather your friends to design and personalize hats together before the big day.',
+    description:
+      'Celebrate the bride-to-be with a private hat bar at your home, rental, or favorite venue. Ann & Nicole bring the hats, accessories, and branding tools, and help everyone create a hat in their own style.',
+    // Bachelorette and corporate galleries use existing site photos until event-specific photos are available.
+    cover: null,
+    photos: [
+      { src: '/images/about/group-black-hats.jpg', width: 1024, height: 682, alt: 'Group of friends wearing matching black custom hats' },
+      { src: '/images/services/private/private-party-table.jpg', width: 1024, height: 768, alt: 'Guests gathered around an indoor private party hat bar' },
+      { src: '/images/home/hero-party-branding.jpg', width: 1024, height: 682, alt: 'Friends enjoying live hat branding at an evening party' },
+      { src: '/images/services/private/private-group-winery.jpg', width: 1014, height: 1024, alt: 'Group celebrating together under a winery pavilion' },
+      { src: '/images/home/accessories-mirror.jpg', width: 1024, height: 682, alt: 'Ribbons and hat accessories beside a decorative mirror' },
+    ],
+  },
+  {
+    id: 'corporate',
+    title: 'Corporate events',
+    tag: 'Teams & company gatherings',
+    summary: 'Bring your team together for a creative, interactive experience with personalized hats.',
+    description:
+      'Add an interactive hat bar to your company party, client appreciation event, or team gathering. We set up at your office or venue, where guests style their own hats and watch them get branded on the spot.',
+    cover: null,
+    photos: [
+      { src: '/images/services/popup/popup-expo-booth.jpg', width: 768, height: 1024, alt: 'Branded Hat Bar setup at an expo with hats and accessories' },
+      { src: '/images/services/popup/popup-boutique-booth.jpg', width: 1180, height: 1572, alt: 'Guests visiting a Branded Hat Bar booth with a branded banner' },
+      { src: '/images/services/private/private-branding-torch.jpg', width: 1024, height: 682, alt: 'Live custom branding on a hat at an outdoor event' },
+      { src: '/images/about/founders-brand-shirts.jpg', width: 986, height: 1595, alt: 'Ann and Nicole wearing custom hats and Branded shirts' },
+      { src: '/images/how-it-works/step-02-style.jpg', width: 1024, height: 682, alt: 'Hands adding feathers and accessories to a custom hat' },
+    ],
+  },
+];
+---
+
+<section id="private-events" aria-labelledby="private-events-title" class="scroll-mt-24 bg-surface">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-ui text-xs font-semibold uppercase tracking-[0.22em] text-brand-terracotta-deep">
+        Your Celebration, Your Style
+      </p>
+      <h2 id="private-events-title" class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
+        Private events
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+        Tap a tile to explore weddings, bachelorette parties, or corporate events.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-3 lg:gap-7">
+      {events.map((event) => {
+        const cover = event.cover ?? event.photos[0];
+        return (
+          <button
+            id={`private-event-${event.id}`}
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls={`private-event-modal-${event.id}`}
+            data-event-open={`private-event-modal-${event.id}`}
+            class="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface-soft text-left shadow-[var(--shadow-card)] transition-all duration-300 md:hover:-translate-y-1 md:hover:border-line-strong md:hover:shadow-[0_24px_48px_-14px_rgba(63,74,73,0.28)]"
+          >
+            <div class="w-full overflow-hidden bg-surface-sand">
+              <img
+                src={cover.src}
+                alt={cover.alt}
+                width={cover.width}
+                height={cover.height}
+                class:list={[
+                  'aspect-[4/3] w-full object-cover transition-transform duration-500 md:group-hover:scale-105',
+                  event.id === 'corporate' && 'object-top',
+                ]}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
+              <span class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-brand-terracotta-deep">
+                {event.tag}
+              </span>
+              <h3 class="mt-2 font-display text-2xl font-semibold text-ink sm:text-3xl">
+                {event.title}
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
+                {event.summary}
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1.5 border-t border-line pt-4 font-ui text-xs font-semibold uppercase tracking-wider text-ink transition-colors group-hover:text-brand-terracotta-deep">
+                <span>View details</span>
+                <Icons name="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+{events.map((event) => (
+  <dialog
+    id={`private-event-modal-${event.id}`}
+    class="event-dialog"
+    aria-labelledby={`private-event-modal-${event.id}-title`}
+    aria-describedby={`private-event-modal-${event.id}-description`}
+    data-event-dialog
+  >
+    <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-surface px-4 py-2 sm:px-6">
+      <h2 id={`private-event-modal-${event.id}-title`} class="font-display text-2xl font-semibold text-ink sm:text-3xl">
+        {event.title}
+      </h2>
+      <button
+        type="button"
+        data-event-close
+        autofocus
+        aria-label={`Close ${event.title} details`}
+        class="event-control"
+      >
+        <Icons name="close" class="h-4 w-4" />
+      </button>
+    </div>
+
+    <div role="region" aria-roledescription="carousel" aria-label={`${event.title} photos`} data-event-gallery>
+      <div
+        id={`private-event-gallery-${event.id}`}
+        class="event-track"
+        tabindex="0"
+        role="group"
+        aria-label={`${event.title} photo gallery. Use left and right arrow keys to change photos.`}
+        data-event-track
+      >
+        {event.photos.map((photo, index) => (
+          <div
+            class="event-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${event.photos.length}`}
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div class="flex items-center justify-between gap-4 px-4 py-2 sm:px-6">
+        <button
+          type="button"
+          class="event-control"
+          data-event-prev
+          aria-label="Previous photo"
+          aria-controls={`private-event-gallery-${event.id}`}
+          aria-disabled="true"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <p class="font-ui text-sm tabular-nums text-ink-secondary" aria-live="polite" aria-atomic="true" data-event-counter>
+          1 / {event.photos.length}
+        </p>
+        <button
+          type="button"
+          class="event-control"
+          data-event-next
+          aria-label="Next photo"
+          aria-controls={`private-event-gallery-${event.id}`}
+          aria-disabled="false"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="hidden justify-center gap-2 px-6 pb-3 md:flex" role="group" aria-label={`Choose a ${event.title.toLowerCase()} photo`}>
+        {event.photos.map((photo, index) => (
+          <button
+            type="button"
+            class="event-thumb"
+            data-event-thumb={index}
+            aria-label={`Show photo ${index + 1} of ${event.photos.length}`}
+            aria-controls={`private-event-gallery-${event.id}`}
+            aria-current={index === 0 ? 'true' : 'false'}
+          >
+            <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="border-t border-line px-4 py-4 sm:px-6 sm:py-5">
+      <p id={`private-event-modal-${event.id}-description`} class="text-sm leading-relaxed text-ink-secondary sm:text-base">
+        {event.description}
+      </p>
+      <div class="mt-4 flex justify-end">
+        <button
+          type="button"
+          data-event-contact
+          aria-haspopup="dialog"
+          class="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-brand-terracotta-darker/35 bg-cta-contact px-6 py-2.5 font-ui text-sm font-semibold tracking-wide text-cta-contact-text shadow-sm transition-colors hover:bg-cta-contact-hover hover:text-cta-contact-hover-text sm:w-auto"
+        >
+          <Icons name="phone" class="h-4 w-4 shrink-0" />
+          <span>{siteConfig.phone.contactLabel}</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+))}
+
+<style>
+  .event-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100vw - 1.5rem), 46rem);
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    background: var(--surface-page);
+    color: var(--ink-primary);
+    box-shadow: 0 24px 60px -16px color-mix(in srgb, var(--brand-pine) 36%, transparent);
+  }
+
+  .event-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--brand-pine) 54%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  :global(html:has(dialog.event-dialog[open])) {
+    overflow: hidden;
+  }
+
+  .event-track {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: min(52dvh, 34rem);
+    min-height: 12rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y pinch-zoom;
+    scrollbar-width: none;
+    background: var(--surface-soft);
+  }
+
+  .event-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .event-track:focus-visible {
+    outline: 2px solid var(--brand-terracotta-deep);
+    outline-offset: -3px;
+  }
+
+  .event-slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .event-slide img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .event-control {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-page);
+    color: var(--ink-primary);
+    transition: background-color 150ms ease;
+  }
+
+  .event-control:hover {
+    background: var(--surface-soft);
+  }
+
+  .event-control[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .event-thumb {
+    width: 4.5rem;
+    min-width: 0;
+    height: 3.5rem;
+    padding: 2px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    background: var(--surface-soft);
+    opacity: 0.7;
+  }
+
+  .event-thumb:hover {
+    opacity: 1;
+    border-color: var(--line-strong);
+  }
+
+  .event-thumb[aria-current='true'] {
+    opacity: 1;
+    border-color: var(--brand-terracotta-deep);
+  }
+
+  .event-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .event-track {
+      height: clamp(14rem, calc(100dvh - 25.5rem), 34rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .event-control {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-event-open]').forEach((trigger) => {
+    const dialog = document.getElementById(trigger.dataset.eventOpen ?? '') as HTMLDialogElement | null;
+    if (!dialog) return;
+
+    const track = dialog.querySelector<HTMLElement>('[data-event-track]')!;
+    const prev = dialog.querySelector<HTMLButtonElement>('[data-event-prev]')!;
+    const next = dialog.querySelector<HTMLButtonElement>('[data-event-next]')!;
+    const counter = dialog.querySelector<HTMLElement>('[data-event-counter]')!;
+    const thumbs = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-event-thumb]'));
+    const count = track.children.length;
+    let current = 0;
+    let target: number | null = null;
+    let timer = 0;
+    let backdropPress = false;
+    let openingContact = false;
+
+    const render = (index: number) => {
+      current = index;
+      const label = `${index + 1} / ${count}`;
+      if (counter.textContent !== label) counter.textContent = label;
+      prev.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === count - 1));
+      thumbs.forEach((thumb, i) => thumb.setAttribute('aria-current', String(i === index)));
+    };
+
+    const clearTarget = () => {
+      target = null;
+      window.clearTimeout(timer);
+    };
+
+    const goTo = (index: number, instant = false) => {
+      const destination = Math.max(0, Math.min(count - 1, index));
+      target = destination;
+      window.clearTimeout(timer);
+      track.scrollTo({
+        left: destination * track.clientWidth,
+        behavior:
+          instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+      });
+      if (instant) {
+        render(destination);
+        clearTarget();
+      } else {
+        timer = window.setTimeout(clearTarget, 800);
+      }
+    };
+
+    const step = (direction: number) => goTo((target ?? current) + direction);
+
+    trigger.addEventListener('click', () => {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      goTo(0, true);
+    });
+
+    dialog.querySelector('[data-event-close]')!.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('close', () => {
+      clearTarget();
+      if (openingContact) {
+        openingContact = false;
+        const contact = document.getElementById('contact-dialog');
+        contact?.showPopover();
+        contact?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+        return;
+      }
+      trigger.focus({ preventScroll: true });
+    });
+
+    const isBackdrop = (event: MouseEvent) => {
+      if (event.target !== dialog) return false;
+      const rect = dialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+
+    dialog.addEventListener('pointerdown', (event) => {
+      backdropPress = isBackdrop(event);
+    });
+    dialog.addEventListener('click', (event) => {
+      if (backdropPress && isBackdrop(event)) dialog.close();
+      backdropPress = false;
+    });
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (!dialog.open || !track.clientWidth) return;
+        const index = Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / track.clientWidth)));
+        render(index);
+        if (index === target && Math.abs(track.scrollLeft - index * track.clientWidth) < 1) {
+          clearTarget();
+        }
+      },
+      { passive: true },
+    );
+
+    track.addEventListener('pointerdown', clearTarget, { passive: true });
+    track.addEventListener('touchstart', clearTarget, { passive: true });
+    track.addEventListener('wheel', clearTarget, { passive: true });
+
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => goTo(index)));
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(event.key === 'ArrowLeft' ? -1 : 1);
+      } else if (
+        (event.key === 'Home' || event.key === 'End') &&
+        (event.target as HTMLElement).closest('[data-event-gallery]')
+      ) {
+        event.preventDefault();
+        goTo(event.key === 'Home' ? 0 : count - 1);
+      } else if (event.key === 'Tab') {
+        const focusable = Array.from(
+          dialog.querySelectorAll<HTMLElement>('button, a[href], [tabindex="0"]'),
+        ).filter((element) => element.getClientRects().length > 0);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    dialog.querySelector('[data-event-contact]')!.addEventListener('click', () => {
+      openingContact = true;
+      dialog.close();
+    });
+  });
+</script>
