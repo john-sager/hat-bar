@@ -37,7 +37,7 @@ phone: {
 },
 ```
 
-Email (`brandedhatbar@gmail.com`), social links (`@brandedhatbar`), footer navigation, pricing tiers, founder bios, and FAQs are also centralized in `src/config/site.ts`.
+Email (`brandedhatbar@gmail.com`), social links (`@brandedhatbar`), founder bios, and FAQs are also centralized in `src/config/site.ts`.
 
 ### 2. Swap the Color Palette or Fonts (`src/styles/theme.css`)
 
@@ -52,9 +52,9 @@ All colors, semantic tokens, typography, and radii live in **`src/styles/theme.c
 
 ## Routes Included
 
-- `/` — Photo-first brochure home (hero, services modals, how-it-works, story, pricing, book strip, closing CTA)
-- `/about` — Founders story & bio cards (footer-linked)
+- `/` — Photo-first brochure home (hero, how-it-works, services modals, story, closing CTA)
+- `/about` — Founders story & bio cards
 - `/faqs` — FAQs + Policies (affiliates, collaborations, booking guidelines)
-- `/contact` — Direct Call, Text, Email & social hub (footer-linked)
-- `/events` → 301 redirect to `/#book`
+- `/contact` — Direct Call, Text, Email & social hub
+- `/events` → redirect to `/#services`
 - `/policies` → 301 redirect to `/faqs`
