@@ -46,7 +46,7 @@ All colors, semantic tokens, typography, and radii live in **`src/styles/theme.c
 ### 3. Photos & Future Asset Swaps
 
 - **Homepage / service photos:** Ann’s labeled catalog lives under `public/images/` (see `public/images/README.md`).
-- **Circular logo:** Transparent mark at `public/images/brand/logo-circle.png` (+ `@2x`). Used in Header, Footer, Contact dialog, and favicons (`favicon.ico` / 16 / 32 / apple-touch).
+- **Circular logo:** Desktop chip + Contact dialog + favicons use `public/images/brand/women-only-circle-full.png` (+ `@2x`; drawing only). Legacy BRANDED circle: `logo-circle.png` (+ `@2x`). Favicons: `favicon.ico` / 16 / 32 / `apple-touch-icon.png`.
 - **Individual Founder Portraits:** Look for the `PORTRAIT SWAP SLOT` comment in `src/pages/about.astro`.
 - **Amazon Storefront Link:** Set `amazonStorefrontUrl` in `src/config/site.ts` to link “our Amazon storefront” on `/faqs` (Policies section).
 

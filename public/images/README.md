@@ -8,7 +8,7 @@ repo under `public/images/` so Astro can serve them as static assets
 
 | Folder | Use |
 |---|---|
-| `brand/` | Circular transparent logo + icon sizes |
+| `brand/` | Circle marks (women-only chip, hero lockups) — site favicons derive from women-only full circle |
 | `home/` | Hero + homepage extras |
 | `about/` | Founders / About / story band |
 | `services/private/` | Private Events tile |
